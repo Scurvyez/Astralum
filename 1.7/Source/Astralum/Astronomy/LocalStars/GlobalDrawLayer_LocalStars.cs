@@ -4,7 +4,6 @@ using Astralum.API;
 using Astralum.Materials;
 using Astralum.Settings;
 using Astralum.WorldComponents;
-using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -14,7 +13,7 @@ namespace Astralum.Astronomy.LocalStars
   public class GlobalDrawLayer_LocalStars : WorldDrawLayerBase
   {
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => Quaternion.LookRotation(GenCelestial.CurSunPositionInWorldSpace());
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
     
     public override IEnumerable Regenerate()
     {

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using Verse;
+using Astralum.API;
 
 namespace Astralum.Astronomy.SkyGrid
 {
@@ -57,28 +58,29 @@ namespace Astralum.Astronomy.SkyGrid
       }
     }
 
-    public static void PrintEquatorTicks(LayerSubMesh subMesh, Vector3 pole, int tickCount,
-      float tickLength, float width, Vector3 meridianA, Vector3 meridianB)
+    /// <summary>
+    /// Prints evenly spaced tick marks along the canonical celestial equator, aligned with astronomical longitude.
+    /// </summary>
+    public static void PrintEquatorTicks(LayerSubMesh subMesh, int tickCount, float tickLength, float width)
     {
-      GetCircleBasis(pole, out Vector3 a, out Vector3 b);
+      if (tickCount <= 0)
+        return;
 
-      Vector3 meridianDirA = Vector3.ProjectOnPlane(meridianA, pole).normalized;
-      Vector3 meridianDirB = Vector3.ProjectOnPlane(meridianB, pole).normalized;
-      
+      Vector3 pole = CelestialBasis.NorthPole;
+      Vector3 meridianDirA = CelestialBasis.ZeroLongitude;
+      Vector3 meridianDirB = CelestialBasis.PositiveLongitude90;
+
       for (int i = 0; i < tickCount; i++)
       {
-        float angle = i / (float)tickCount * Mathf.PI * 2f;
+        float raHours = i / (float)tickCount * 24f;
+        Vector3 equatorDir = SkyCoordUtil.SkyCoordToDirection(new SkyCoord(raHours, 0f));
 
-        Vector3 equatorDir = DirectionOnCircle(a, b, angle);
-        
-        if (OverlapsMeridian(equatorDir, meridianDirA) 
-            || OverlapsMeridian(equatorDir,  meridianDirB))
+        if (OverlapsMeridian(equatorDir, meridianDirA)
+            || OverlapsMeridian(equatorDir, meridianDirB))
           continue;
-        
-        Vector3 tickDir = pole.normalized;
 
-        Vector3 start = (equatorDir - tickDir * tickLength * 0.5f).normalized * CelestialObjectDataUtil.SkyDistance;
-        Vector3 end = (equatorDir + tickDir * tickLength * 0.5f).normalized * CelestialObjectDataUtil.SkyDistance;
+        Vector3 start = (equatorDir - pole * tickLength * 0.5f).normalized * CelestialObjectDataUtil.SkyDistance;
+        Vector3 end = (equatorDir + pole * tickLength * 0.5f).normalized * CelestialObjectDataUtil.SkyDistance;
 
         PrintLineSegment(subMesh, start, end, width);
       }
@@ -107,7 +109,7 @@ namespace Astralum.Astronomy.SkyGrid
       PrintGreatCircle(subMesh, meridianNormal, width);
     }
 
-    private static void GetCircleBasis(Vector3 normal, out Vector3 a, out Vector3 b)
+    public static void GetCircleBasis(Vector3 normal, out Vector3 a, out Vector3 b)
     {
       normal.Normalize();
 
@@ -120,7 +122,7 @@ namespace Astralum.Astronomy.SkyGrid
       b = Vector3.Cross(normal, a).normalized;
     }
 
-    private static Vector3 DirectionOnCircle(Vector3 a, Vector3 b, float angle)
+    public static Vector3 DirectionOnCircle(Vector3 a, Vector3 b, float angle)
     {
       return (Mathf.Cos(angle) * a + Mathf.Sin(angle) * b).normalized;
     }

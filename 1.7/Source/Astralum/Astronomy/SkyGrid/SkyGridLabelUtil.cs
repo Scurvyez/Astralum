@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿
+using System.Collections.Generic;
 using Astralum.API;
+using Astralum.Debugging;
 using UnityEngine;
 using Verse;
 
@@ -15,54 +17,44 @@ namespace Astralum.Astronomy.SkyGrid
     {
       List<SkyGridLabel> labels = [];
 
-      Vector3 pole = CelestialTransformUtil.GalacticPole.normalized;
-      GetCircleBasis(pole, out Vector3 a, out Vector3 b);
-
-      // RA hour labels around the equator
+      // RA hour labels around the canonical celestial equator
       for (int hour = 0; hour < 24; hour++)
       {
-        float angle = hour / 24f * Mathf.PI * 2f;
-        Vector3 dir = (Mathf.Cos(angle) * a + Mathf.Sin(angle) * b).normalized;
+        Vector3 dir = SkyCoordUtil.SkyCoordToDirection(new SkyCoord(hour, 0f));
 
-        labels.Add(new SkyGridLabel($"{hour:00}h",
+        labels.Add(new SkyGridLabel($"{hour:00}h", 
           dir * CelestialObjectDataUtil.SkyDistance, DefaultOffset, 1.5f));
       }
 
-      // declination labels
-      AddDeclinationLabels(labels, pole, a, b, 60f, DefaultOffset);
-      AddDeclinationLabels(labels, pole, a, b, 30f, DefaultOffset);
-      AddDeclinationLabels(labels, pole, a, b, 0f, EquatorDeclinationOffset);
-      AddDeclinationLabels(labels, pole, a, b, -30f, DefaultOffset);
-      AddDeclinationLabels(labels, pole, a, b, -60f, DefaultOffset);
+      // Declination labels
+      AddDeclinationLabels(labels, 60f, DefaultOffset);
+      AddDeclinationLabels(labels, 30f, DefaultOffset);
+      AddDeclinationLabels(labels, 0f, EquatorDeclinationOffset);
+      AddDeclinationLabels(labels, -30f, DefaultOffset);
+      AddDeclinationLabels(labels, -60f, DefaultOffset);
 
+      // Celestial hemisphere labels
       labels.Add(new SkyGridLabel("Astra_Hemisphere_NorthernSky".Translate(),
-        pole * CelestialObjectDataUtil.SkyDistance, NorthSkyOffset, 1.85f));
-      labels.Add(new SkyGridLabel("Astra_Hemisphere_SouthernSky".Translate(), 
-        -pole * CelestialObjectDataUtil.SkyDistance, DefaultOffset, 1.85f));
+        CelestialBasis.NorthPole * CelestialObjectDataUtil.SkyDistance, NorthSkyOffset, 1.85f));
+
+      labels.Add(new SkyGridLabel("Astra_Hemisphere_SouthernSky".Translate(),
+        CelestialBasis.SouthPole * CelestialObjectDataUtil.SkyDistance, DefaultOffset, 1.85f));
 
       return labels;
     }
 
-    private static Vector3 LatitudeDirection(Vector3 pole, Vector3 equatorDir, float degrees)
-    {
-      float height = Mathf.Sin(degrees * Mathf.Deg2Rad);
-      float radius = Mathf.Cos(degrees * Mathf.Deg2Rad);
-
-      return (pole.normalized * height + equatorDir.normalized * radius).normalized;
-    }
-
-    private static void AddDeclinationLabels(List<SkyGridLabel> labels, Vector3 pole, Vector3 a, Vector3 b,
-      float degrees, Vector2 offset)
+    private static void AddDeclinationLabels(List<SkyGridLabel> labels, float degrees, Vector2 offset)
     {
       string text = FormatDeclinationLabel(degrees);
 
       for (int i = 0; i < 4; i++)
       {
-        float angle = i / 4f * Mathf.PI * 2f;
-        Vector3 equatorDir = DirectionOnCircle(a, b, angle);
-        Vector3 dir = LatitudeDirection(pole, equatorDir, degrees);
+        float raHours = i * 6f;
 
-        labels.Add(new SkyGridLabel(text, dir * CelestialObjectDataUtil.SkyDistance, offset, 1.5f));
+        Vector3 dir = SkyCoordUtil.SkyCoordToDirection(new SkyCoord(raHours, degrees));
+
+        labels.Add(new SkyGridLabel(text,
+          dir * CelestialObjectDataUtil.SkyDistance, offset, 1.5f));
       }
     }
 
@@ -75,23 +67,107 @@ namespace Astralum.Astronomy.SkyGrid
         ? $"+{Mathf.RoundToInt(degrees)}°"
         : $"{Mathf.RoundToInt(degrees)}°";
     }
-
-    private static Vector3 DirectionOnCircle(Vector3 a, Vector3 b, float angle)
+    
+    public static void DebugValidateLabels()
     {
-      return (Mathf.Cos(angle) * a + Mathf.Sin(angle) * b).normalized;
-    }
+      const float tolerance = 1e-4f;
 
-    private static void GetCircleBasis(Vector3 normal, out Vector3 a, out Vector3 b)
-    {
-      normal.Normalize();
+      List<SkyGridLabel> labels = BuildLabels();
 
-      a = Vector3.Cross(normal, Vector3.up);
+      float[] declinations = { 60f, 30f, 0f, -30f, -60f };
 
-      if (a.sqrMagnitude < 0.001f)
-        a = Vector3.Cross(normal, Vector3.right);
+      int expectedCount = 24 + declinations.Length * 4 + 2;
 
-      a.Normalize();
-      b = Vector3.Cross(normal, a).normalized;
+      if (labels.Count != expectedCount)
+      {
+        AstraLog.Error($"Unexpected sky grid label count. " + $"Expected: {expectedCount}, Actual: {labels.Count}");
+        return;
+      }
+
+      int failures = 0;
+      float maxRaError = 0f;
+      float maxDecError = 0f;
+      float maxRadiusError = 0f;
+
+      for (int i = 0; i < labels.Count; i++)
+      {
+        SkyGridLabel label = labels[i];
+
+        float expectedRa;
+        float expectedDec;
+        string expectedText;
+
+        if (i < 24)
+        {
+          expectedRa = i;
+          expectedDec = 0f;
+          expectedText = $"{i:00}h";
+        }
+        else if (i < 44)
+        {
+          int declinationIndex = (i - 24) / 4;
+          int longitudeIndex = (i - 24) % 4;
+
+          expectedRa = longitudeIndex * 6f;
+          expectedDec = declinations[declinationIndex];
+          expectedText = FormatDeclinationLabel(expectedDec);
+        }
+        else
+        {
+          expectedRa = 0f;
+          expectedDec = i == 44 ? 90f : -90f;
+
+          expectedText = i == 44
+            ? "Astra_Hemisphere_NorthernSky".Translate().ToString()
+            : "Astra_Hemisphere_SouthernSky".Translate().ToString();
+        }
+
+        SkyCoord coord = SkyCoordUtil.DirectionToSkyCoord(label.localSkyPos);
+
+        float raError = Mathf.Abs(Mathf.DeltaAngle(expectedRa * 15f, coord.RightAscensionHours * 15f)) / 15f;
+
+        // Longitude is undefined at the celestial poles.
+        if (Mathf.Abs(expectedDec) == 90f)
+          raError = 0f;
+
+        float decError = Mathf.Abs(expectedDec - coord.DeclinationDegrees);
+        float radiusError = Mathf.Abs(label.localSkyPos.magnitude - CelestialObjectDataUtil.SkyDistance);
+
+        maxRaError = Mathf.Max(maxRaError, raError);
+        maxDecError = Mathf.Max(maxDecError, decError);
+        maxRadiusError = Mathf.Max(maxRadiusError, radiusError);
+
+        bool passed =
+          raError <= tolerance &&
+          decError <= tolerance &&
+          radiusError <= tolerance &&
+          label.text == expectedText;
+
+        if (!passed)
+        {
+          failures++;
+
+          AstraLog.Warning(
+            $"FAIL | Label: {label.text} | " +
+            $"Expected: {expectedText} | " +
+            $"RA: {coord.RightAscensionHours:F6}h | " +
+            $"Dec: {coord.DeclinationDegrees:F6}° | " +
+            $"RA error: {raError:E3} | " +
+            $"Dec error: {decError:E3} | " +
+            $"Radius error: {radiusError:E3}"
+          );
+        }
+      }
+
+      AstraLog.Message(
+        $"SKY GRID LABEL VALIDATION\n" +
+        $"Labels: {labels.Count}\n" +
+        $"Passed: {labels.Count - failures}\n" +
+        $"Failed: {failures}\n" +
+        $"Maximum RA error: {maxRaError:E3}h\n" +
+        $"Maximum declination error: {maxDecError:E3}°\n" +
+        $"Maximum radius error: {maxRadiusError:E3}"
+      );
     }
   }
 }

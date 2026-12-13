@@ -57,8 +57,8 @@ namespace Astralum.WorldComponents
         return;
       }
       
-      Vector3 localHit = Quaternion.Inverse(CelestialTransformUtil.GetCurrentRotationForWorldSpace()) 
-                         * (hitWorld - skyboxCamera.transform.position);
+      Vector3 localHit = CelestialTransformUtil
+        .WorldToCelestialSpace(hitWorld - skyboxCamera.transform.position);
       
       FindHoveredObjects(objects, localHit);
       

@@ -19,7 +19,7 @@ namespace Astralum.Harmony
 {
   public static class HarmonyPatchesUtil
   {
-    public const float ConstellationReportChance = 0.2f; // TODO: extension somewhere?
+    public const float ConstellationReportChance = 1f; // TODO: extension somewhere?
     
     public static readonly ConditionalWeakTable<Job, TelescopeReportData> TelescopeReports = new();
     
@@ -95,10 +95,9 @@ namespace Astralum.Harmony
       bool hasOneStar = stars is { Count: >= 1 };
       bool hasTwoStars = stars is { Count: >= 2 };
 
-      Vector3 dir = CelestialTransformUtil.GetCurrentRotationForWorldSpace() * constellation.centerDir.normalized;
+      Vector3 dir = constellation.centerDir.normalized;
 
       string hemisphere = SkyCoordUtil.SkyHemisphere(dir);
-      
       SkyCoord coord = SkyCoordUtil.DirectionToSkyCoord(dir);
       string ra = SkyCoordUtil.FormatRightAscension(coord.RightAscensionHours);
       string dec = SkyCoordUtil.FormatDeclination(coord.DeclinationDegrees);
@@ -110,46 +109,39 @@ namespace Astralum.Harmony
       {
         case 0:
           return "Astra_TelescopeReport_Constellation".Translate(constellation.DisplayName);
-        
         case 1:
           return "Astra_TelescopeReport_ConstellationHemisphere".Translate(constellation.DisplayName, hemisphere);
-        
         case 2:
           return "Astra_TelescopeReport_ConstellationCoords".Translate(constellation.DisplayName, ra, dec);
-        
         case 3:
         {
           SavedConstellationStar star = stars.RandomElement();
           return "Astra_TelescopeReport_ConstellationStar".Translate(constellation.DisplayName, star.DisplayName);
         }
-        
         case 4:
         {
           SavedConstellationStar star = stars.RandomElement();
           return "Astra_TelescopeReport_TracesStar".Translate(constellation.DisplayName, star.DisplayName);
         }
-        
         case 5:
         {
           SavedConstellationStar star = stars.RandomElement();
           return "Astra_TelescopeReport_StarClass".Translate(constellation.DisplayName, star.DisplayName,
             star.spectralClass.ToString());
         }
-        
         case 6:
         {
           SavedConstellationStar star = stars.RandomElement();
-          return "Astra_TelescopeReport_StarHemisphere".Translate(constellation.DisplayName, star.DisplayName,
-            hemisphere);
+          string starHemisphere = SkyCoordUtil.SkyHemisphere(star.LocalSkyPosition);
+          return "Astra_TelescopeReport_StarHemisphere".Translate(constellation.DisplayName,
+            star.DisplayName, starHemisphere);
         }
-        
         case 7:
         {
           GetTwoDifferentStars(stars, out SavedConstellationStar a, out SavedConstellationStar b);
           return "Astra_TelescopeReport_ConstellationTwoStars".Translate(constellation.DisplayName, 
             a.DisplayName, b.DisplayName);
         }
-        
         default:
         {
           GetTwoDifferentStars(stars, out SavedConstellationStar a, out SavedConstellationStar b);

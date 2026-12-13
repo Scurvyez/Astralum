@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- testing for Ael -->
+
+  <ShaderDef>
+    <defName>EccentricAdd</defName>
+    <shaderProgram>
+      <fragmentShaderFileName>EccentricAdd.frag.glsl</fragmentShaderFileName>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>One</blendDstFactor>
+      <depthWrite>false</depthWrite>
+      <renderQueue>2900</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderTypeDef>
+    <defName>EccentricAdd</defName>
+    <shaderPath>Map/EccentricAdd</shaderPath>
+  </ShaderTypeDef>
+  
+</Defs>

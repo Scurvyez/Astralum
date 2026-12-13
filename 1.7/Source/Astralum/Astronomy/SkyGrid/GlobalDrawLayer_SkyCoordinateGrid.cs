@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using Astralum.API;
+using Astralum.Debugging;
 using Astralum.DefOfs;
-using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -20,7 +20,7 @@ namespace Astralum.Astronomy.SkyGrid
     private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
     
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => Quaternion.LookRotation(GenCelestial.CurSunPositionInWorldSpace());
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
     
     public override bool ShouldRegenerate
     {
@@ -53,7 +53,7 @@ namespace Astralum.Astronomy.SkyGrid
       Material mat = MaterialPool.MatFrom(InternalDefOf.Astra_SkyCoordinateGrid01.Shader);
       LayerSubMesh subMesh = GetSubMesh(mat);
 
-      Vector3 pole = CelestialTransformUtil.GalacticPole.normalized;
+      Vector3 pole = CelestialBasis.NorthPole;
 
       // galactic plane
       SkyGridDrawUtil.PrintGreatCircle(subMesh, pole, MajorWidth);
@@ -62,19 +62,20 @@ namespace Astralum.Astronomy.SkyGrid
       SkyGridDrawUtil.PrintLatitudeCircle(subMesh, pole, SkyCoordUtil.NorthernSkyThreshold, MediumWidth);
       SkyGridDrawUtil.PrintLatitudeCircle(subMesh, pole, SkyCoordUtil.SouthernSkyThreshold, MediumWidth);
 
-      // declination lines
+      // latitude circles
       SkyGridDrawUtil.PrintLatitudeCircle(subMesh, pole, SkyCoordUtil.SkyLatitudeHeight(30f), MinorWidth);
       SkyGridDrawUtil.PrintLatitudeCircle(subMesh, pole, SkyCoordUtil.SkyLatitudeHeight(-30f), MinorWidth);
       SkyGridDrawUtil.PrintLatitudeCircle(subMesh, pole, SkyCoordUtil.SkyLatitudeHeight(60f), MinorWidth);
       SkyGridDrawUtil.PrintLatitudeCircle(subMesh, pole, SkyCoordUtil.SkyLatitudeHeight(-60f), MinorWidth);
 
-      // RA / longitude meridians
-      SkyGridDrawUtil.PrintMeridian(subMesh, pole, Vector3.forward, MediumWidth);
-      SkyGridDrawUtil.PrintMeridian(subMesh, pole, Vector3.right, MediumWidth);
+      // 0h / 12h longitude meridian
+      SkyGridDrawUtil.PrintMeridian(subMesh, pole, CelestialBasis.ZeroLongitude, MediumWidth);
 
-      // tick marks along the equator
-      SkyGridDrawUtil.PrintEquatorTicks(subMesh, pole, 24, 0.045f, MajorWidth,
-        Vector3.forward, Vector3.right);
+      // 6h / 18h longitude meridian
+      SkyGridDrawUtil.PrintMeridian(subMesh, pole, CelestialBasis.PositiveLongitude90, MediumWidth);
+
+      // one tick per hour of celestial longitude
+      SkyGridDrawUtil.PrintEquatorTicks(subMesh, 24, 0.045f, MajorWidth);
 
       _calculatedForStaticRotation = UseStaticRotation;
       _calculatedForDrawGrid = CelestialDisplaySettings.DrawSkyCoordGrid;

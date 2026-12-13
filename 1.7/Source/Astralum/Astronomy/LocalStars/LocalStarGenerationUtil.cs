@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Astralum.Astronomy.Physics;
 using Astralum.WorldComponents;
 using UnityEngine;
 using Verse;
@@ -11,9 +12,6 @@ namespace Astralum.Astronomy.LocalStars
   {
     private const double MillionYears = 1_000_000d;
     private const double BillionYears = 1_000_000_000d;
-    private const float SolRadiusMeters = 695_700_000.0f;
-    private const float StefanBoltzmannConstant = 5.670373E-8f;
-    private const float SolLuminosityWatts = 3.828e+26f;
     private const float BaseLocalStarRenderSize = 7.5f;
     
     public static void EnsureGenerated()
@@ -267,14 +265,13 @@ namespace Astralum.Astronomy.LocalStars
     
     private static float GetLuminosity(float radius, float temperatureKelvin)
     {
-      float starRadiusInMeters = radius * SolRadiusMeters;
-      float luminosity = StefanBoltzmannConstant
-                         * (4 * Mathf.PI * Mathf.Pow(starRadiusInMeters, 2)
-                            * Mathf.Pow(temperatureKelvin, 4));
-      
-      luminosity /= SolLuminosityWatts;
-      
-      return luminosity;
+      double radiusMeters = AstronomicalUnits.SolarRadiiToMeters(radius);
+
+      double luminosityWatts =
+        4d * Math.PI * radiusMeters * radiusMeters * 
+        AstronomicalConstants.StefanBoltzmannConstant * Math.Pow(temperatureKelvin, 4d);
+
+      return (float)AstronomicalUnits.WattsToSolarLuminosities(luminosityWatts);
     }
     
     public static float GenerateLuminosity(float radius, float temperatureKelvin)
@@ -416,21 +413,28 @@ namespace Astralum.Astronomy.LocalStars
       return $"{metallicity:0.##}%";
     }
     
+    public static string FormatComposition(Dictionary<string, float> elements, int elementsPerLine = 4)
+    {
+      return string.Join("\n", FormatCompositionLines(elements, elementsPerLine));
+    }
+    
     public static List<string> FormatCompositionLines(Dictionary<string, float> elements, int elementsPerLine = 4)
     {
       if (elements == null || elements.Count == 0)
         return ["Astra_NameGenerator_Unknown".Translate()];
-      
+
+      elementsPerLine = Math.Max(1, elementsPerLine);
+
       List<string> parts = elements
         .OrderByDescending(kvp => kvp.Value)
         .Select(kvp => $"{kvp.Key} {kvp.Value:0.#}%")
         .ToList();
-      
+
       List<string> lines = [];
-      
+
       for (int i = 0; i < parts.Count; i += elementsPerLine)
         lines.Add(string.Join(", ", parts.Skip(i).Take(elementsPerLine)));
-      
+
       return lines;
     }
 

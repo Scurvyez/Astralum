@@ -39,7 +39,7 @@ namespace Astralum.API
       
       Vector3 tileNormal = Find.WorldGrid.GetTileCenter(tile).normalized;
       Vector3 localSkyPosition = CurrentLocalSkyPositionFor(celestialObject);
-      Vector3 objectDirection = CelestialTransformUtil.GetCurrentRotationForWorldSpace() * localSkyPosition.normalized;
+      Vector3 objectDirection = CelestialTransformUtil.CelestialToWorldSpace(localSkyPosition.normalized);
       
       float dot = Mathf.Clamp(Vector3.Dot(tileNormal, objectDirection), -1f, 1f);
       

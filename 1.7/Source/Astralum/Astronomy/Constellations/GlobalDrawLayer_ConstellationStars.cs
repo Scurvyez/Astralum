@@ -4,7 +4,6 @@ using Astralum.API;
 using Astralum.Materials;
 using Astralum.Settings;
 using Astralum.WorldComponents;
-using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -18,7 +17,7 @@ namespace Astralum.Astronomy.Constellations
     private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
     
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => Quaternion.LookRotation(GenCelestial.CurSunPositionInWorldSpace());
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
 
     public override bool ShouldRegenerate
     {

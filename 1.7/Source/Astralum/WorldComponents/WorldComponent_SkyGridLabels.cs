@@ -40,8 +40,8 @@ namespace Astralum.WorldComponents
 
     private static void DrawLabel(Camera skyboxCamera, SkyGridLabel label)
     {
-      Vector3 worldPos = skyboxCamera.transform.position +
-                         CelestialTransformUtil.GetCurrentRotationForWorldSpace() * label.localSkyPos;
+      Vector3 worldPos = skyboxCamera.transform.position + 
+                         CelestialTransformUtil.CelestialToWorldSpace(label.localSkyPos);
 
       Vector3 screen = skyboxCamera.WorldToScreenPoint(worldPos);
 

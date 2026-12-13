@@ -1,10 +1,10 @@
 ﻿using System.Collections;
+using Astralum.API;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Debugging;
 using Astralum.DefOfs;
 using Astralum.Materials;
 using Astralum.Settings;
-using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -25,7 +25,7 @@ namespace Astralum.Astronomy.BackgroundStars
     private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
     
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => Quaternion.LookRotation(GenCelestial.CurSunPositionInWorldSpace());
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
     
     public override bool ShouldRegenerate
     {
@@ -80,8 +80,6 @@ namespace Astralum.Astronomy.BackgroundStars
           
           _useNonUniformGalacticPlaneBand = generationData.UseNonUniformGalacticPlaneBand;
           _galacticPlaneBandMaskOffset = generationData.GalacticPlaneBandMaskOffset;
-          
-          AstraLog.Message($"Final star count: {generationData.StarCount}");
           
           for (int i = 0; i < generationData.StarCount; i++) 
             PrintColoredStar();
