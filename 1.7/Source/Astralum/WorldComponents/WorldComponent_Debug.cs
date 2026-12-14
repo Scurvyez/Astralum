@@ -36,6 +36,18 @@ namespace Astralum.WorldComponents
       //PhysicalStellarSystemPersistenceValidationUtil.DebugValidatePhysicalSystemPersistence();
       //PhysicalStellarSystemPersistenceValidationUtil.DebugValidateLocalStarSystemIntegration();
       //PhysicalStellarSystemPersistenceValidationUtil.DebugValidatePhysicalSystemLifecycle(world);
+      
+      //KeplerianOrbitValidationUtil.DebugValidateOrbitalPhase();
+      //KeplerianOrbitValidationUtil.DebugValidateOrbitalElements();
+      //KeplerianOrbitValidationUtil.DebugValidateKeplerSolver();
+      //KeplerianOrbitValidationUtil.DebugValidateOrbitalPlane();
+      //KeplerianOrbitValidationUtil.DebugValidateOrbitalOrientation();
+      
+      //BinaryOrbitValidationUtil.DebugValidateBinaryOrbits();
+      //StellarHierarchySolverValidationUtil.DebugValidateHierarchySolver();
+      //PlanetaryOrbitSolverValidationUtil.DebugValidatePlanetaryOrbitSolver();
+      //PhysicalStellarSystemSolverValidationUtil.DebugValidatePhysicalSystemSolver();
+      //PhysicalSystemNumericalValidationUtil.DebugValidateNumericalBehavior();
     }
   }
 }

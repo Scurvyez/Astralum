@@ -55,21 +55,12 @@ namespace Astralum.Astronomy.Physics.Orbits
       return !double.IsNaN(value) && !double.IsInfinity(value);
     }
 
+    
     private static double NormalizeAngle(double radians, string parameterName)
     {
-      if (!IsFinite(radians))
-        throw new ArgumentOutOfRangeException(parameterName, "Orbital angles must be finite.");
-
-      double normalized = radians % AstronomicalConstants.TwoPi;
-
-      if (normalized < 0d)
-        normalized += AstronomicalConstants.TwoPi;
-
-      // protect against rounding to exactly 2*pi
-      if (normalized >= AstronomicalConstants.TwoPi)
-        normalized = 0d;
-
-      return normalized == 0d ? 0d : normalized;
+      return !IsFinite(radians) 
+        ? throw new ArgumentOutOfRangeException(parameterName, "Orbital angles must be finite.") 
+        : KeplerianOrbitUtil.NormalizeAngleRadians(radians);
     }
 
     public override string ToString()
