@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.Physics.Observer;
 using Astralum.Astronomy.Physics.Systems;
 using Astralum.Astronomy.Physics.Systems.Reference;
 using Astralum.Astronomy.Physics.Time;
@@ -68,7 +69,8 @@ namespace Astralum.Astronomy.Physics.Persistence
             .Capture(reference.Planet)
             .Restore(root);
 
-        return new PhysicalStellarSystem(reference.SystemId, root, planet, reference.Epoch);
+        return new PhysicalStellarSystem(reference.SystemId, root, planet, reference.Epoch, 
+          new ObserverFrameData(0d, 0d, 0d));
       }
 
       // 1. complete round trips across all five configurations

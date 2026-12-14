@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Astralum.Astronomy.Physics.Observer;
 using Astralum.Astronomy.Physics.Orbits;
 using Astralum.Astronomy.Physics.Systems.Reference;
 using Astralum.Astronomy.Physics.Time;
@@ -112,7 +113,8 @@ namespace Astralum.Astronomy.Physics.Systems
             : "analytical_planetary_triple",
           outer,
           planet,
-          epoch);
+          epoch,
+          new ObserverFrameData(0d, 0d, 0d));
       }
 
       // 1. Stationary host.

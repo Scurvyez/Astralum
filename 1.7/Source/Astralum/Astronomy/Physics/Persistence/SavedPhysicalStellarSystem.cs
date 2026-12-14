@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.Physics.Observer;
 using Astralum.Astronomy.Physics.Systems;
 using Astralum.Astronomy.Physics.Time;
 using Verse;
@@ -14,12 +15,13 @@ namespace Astralum.Astronomy.Physics.Persistence
   /// </summary>
   public sealed class SavedPhysicalStellarSystem : IExposable
   {
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
 
     public int schemaVersion;
     public string systemId;
     public long epochAbsoluteTicks = long.MinValue;
-
+    
+    public SavedObserverFrameData observer;
     public SavedStellarNode root;
     public SavedPlanetaryOrbitalData planet;
 
@@ -38,7 +40,8 @@ namespace Astralum.Astronomy.Physics.Persistence
         systemId = system.SystemId,
         epochAbsoluteTicks = system.Epoch.AbsoluteTicks,
         root = SavedStellarNode.Capture(system.Root),
-        planet = SavedPlanetaryOrbitalData.Capture(system.Planet)
+        planet = SavedPlanetaryOrbitalData.Capture(system.Planet),
+        observer = SavedObserverFrameData.Capture(system.Observer)
       };
     }
 
@@ -62,6 +65,13 @@ namespace Astralum.Astronomy.Physics.Persistence
       if (root == null || planet == null)
         throw new InvalidOperationException("Saved physical stellar system is incomplete.");
 
+      if (observer == null)
+      {
+        throw new InvalidOperationException("The saved physical stellar system has no observer definition.");
+      }
+      
+      ObserverFrameData restoredObserver = observer.Restore();
+      
       Dictionary<string, SavedLocalStar> starsById = new(StringComparer.Ordinal);
 
       foreach (SavedLocalStar star in localStars)
@@ -87,7 +97,7 @@ namespace Astralum.Astronomy.Physics.Persistence
       PlanetaryOrbitalData restoredPlanet = planet.Restore(restoredRoot);
 
       PhysicalStellarSystem restored = new(systemId, restoredRoot, restoredPlanet,
-        new AstronomicalEpoch(epochAbsoluteTicks));
+        new AstronomicalEpoch(epochAbsoluteTicks), restoredObserver);
 
       if (restored.StarCount != starsById.Count)
         throw new InvalidOperationException(
@@ -102,6 +112,7 @@ namespace Astralum.Astronomy.Physics.Persistence
       Scribe_Values.Look(ref systemId, "systemId");
       Scribe_Values.Look(ref epochAbsoluteTicks, "epochAbsoluteTicks", long.MinValue, true);
 
+      Scribe_Deep.Look(ref observer, "observer");
       Scribe_Deep.Look(ref root, "root");
       Scribe_Deep.Look(ref planet, "planet");
     }

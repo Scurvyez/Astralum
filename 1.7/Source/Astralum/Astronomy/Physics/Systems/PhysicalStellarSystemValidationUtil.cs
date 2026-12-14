@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Astralum.Astronomy.Physics.Observer;
 using Astralum.Astronomy.Physics.Orbits;
 using Astralum.Astronomy.Physics.Time;
 using Astralum.Debugging;
@@ -74,7 +75,8 @@ namespace Astralum.Astronomy.Physics.Systems
 
       PlanetaryOrbitalData planet = PlanetaryOrbitalData
         .FromHierarchy(root, "node_ab", CreateOrbit(1.8d, 0.1d));
-      PhysicalStellarSystem system = new("system_reference", root, planet, epoch);
+      PhysicalStellarSystem system = new("system_reference", root, planet, epoch,
+        new ObserverFrameData(0d, 0d, 0d));
 
       // 1. container identity and references
       Report(system.SystemId == "system_reference", "System identity retained");
@@ -142,7 +144,8 @@ namespace Astralum.Astronomy.Physics.Systems
       PhysicalStellarSystem CreateSystem(StellarNode systemRoot, string hostNodeId, double planetaryAxis)
       {
         return new PhysicalStellarSystem("system_test", systemRoot, PlanetaryOrbitalData
-          .FromHierarchy(systemRoot, hostNodeId, CreateOrbit(planetaryAxis)), epoch);
+          .FromHierarchy(systemRoot, hostNodeId, CreateOrbit(planetaryAxis)), epoch,
+          new ObserverFrameData(0d, 0d, 0d));
       }
 
       void CheckConfiguration(string name, PhysicalStellarSystem actual, StellarSystemConfiguration expected)
@@ -188,25 +191,31 @@ namespace Astralum.Astronomy.Physics.Systems
 
       // 7. invalid system construction
       CheckRejected<ArgumentException>("Empty system identity", () => 
-        new PhysicalStellarSystem("", root, planet, epoch));
+        new PhysicalStellarSystem("", root, planet, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
       CheckRejected<ArgumentException>("Whitespace system identity", () => 
-        new PhysicalStellarSystem(" ", root, planet, epoch));
+        new PhysicalStellarSystem(" ", root, planet, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
       CheckRejected<ArgumentNullException>("Missing stellar hierarchy", () => 
-        new PhysicalStellarSystem("invalid", null, planet, epoch));
+        new PhysicalStellarSystem("invalid", null, planet, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
       CheckRejected<ArgumentNullException>("Missing planetary orbital data", () => 
-        new PhysicalStellarSystem("invalid", root, null, epoch));
+        new PhysicalStellarSystem("invalid", root, null, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
 
       StellarBodyNode externalStar = new("node_external", "star_external", 1d);
       PlanetaryOrbitalData externalPlanet = new(externalStar, CreateOrbit(1d));
 
       CheckRejected<ArgumentException>("Planetary host outside hierarchy", () =>
-        new PhysicalStellarSystem("invalid", root, externalPlanet, epoch));
+        new PhysicalStellarSystem("invalid", root, externalPlanet, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
 
       StellarBodyNode impostor = new("node_a", "star_a", 5d);
       PlanetaryOrbitalData impostorPlanet = new(impostor, CreateOrbit(1d));
 
       CheckRejected<ArgumentException>("Matching host identity but different instance", () => 
-        new PhysicalStellarSystem("invalid", root, impostorPlanet, epoch));
+        new PhysicalStellarSystem("invalid", root, impostorPlanet, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
 
       // 8. duplicate hierarchy identities
       StellarBodyNode duplicateNode = new("node_a", "star_duplicate", 0.5d);
@@ -214,19 +223,22 @@ namespace Astralum.Astronomy.Physics.Systems
         CreateOrbit(12d));
 
       CheckRejected<ArgumentException>("Duplicate nested node identity", () => 
-        new PhysicalStellarSystem("invalid", duplicateNodeRoot, planet, epoch));
+        new PhysicalStellarSystem("invalid", duplicateNodeRoot, planet, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
 
       StellarBodyNode duplicateStar = new("node_duplicate", "star_a", 0.5d);
       StellarBinaryNode duplicateStarRoot = new("duplicate_root", innerBinary, duplicateStar, 
         CreateOrbit(12d));
 
       CheckRejected<ArgumentException>("Duplicate nested star identity", () => 
-        new PhysicalStellarSystem("invalid", duplicateStarRoot, planet, epoch));
+        new PhysicalStellarSystem("invalid", duplicateStarRoot, planet, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
 
       StellarBinaryNode reusedNodeRoot = new("reused_root", innerBinary, starA, CreateOrbit(12d));
 
       CheckRejected<ArgumentException>("Reused nested stellar node", () => 
-        new PhysicalStellarSystem("invalid", reusedNodeRoot, planet, epoch));
+        new PhysicalStellarSystem("invalid", reusedNodeRoot, planet, epoch,
+          new ObserverFrameData(0d, 0d, 0d)));
 
       // 9. physical period relationships
       double innerGameDays = 60d * innerBinary.OrbitalPeriodYears / system.PlanetaryPeriodYears;
@@ -283,7 +295,8 @@ namespace Astralum.Astronomy.Physics.Systems
       Check("Alternate system clock planetary period",
         alternateSystem.Clock.PlanetaryOrbitalPeriodYears, alternateSystem.PlanetaryPeriodYears);
 
-      PhysicalStellarSystem reconstructedSystem = new(system.SystemId, system.Root, system.Planet, system.Epoch);
+      PhysicalStellarSystem reconstructedSystem = new(system.SystemId, system.Root, system.Planet, system.Epoch,
+        new ObserverFrameData(0d, 0d, 0d));
 
       Check("Reconstructed system clock determinism",
         reconstructedSystem.Clock.ElapsedPhysicalYearsAt(epochTicks + 1_234_567L),

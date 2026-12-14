@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Astralum.Astronomy.Physics.Observer;
 using Astralum.Astronomy.Physics.Orbits;
 using Astralum.Astronomy.Physics.Time;
 
@@ -119,6 +120,14 @@ namespace Astralum.Astronomy.Physics.Systems.Reference
         CreateOrbit(semiMajorAxisAU, 0.05d, 0d)
       );
     }
+    
+    private static ObserverFrameData CreateObserver()
+    {
+      return new ObserverFrameData(
+        23.44d * AstronomicalConstants.DegreesToRadians,
+        Math.PI / 4d,
+        Math.PI / 2d);
+    }
 
     // 1. single circumstellar
     public static PhysicalStellarSystem CreateSingleCircumstellar(AstronomicalEpoch epoch)
@@ -127,7 +136,7 @@ namespace Astralum.Astronomy.Physics.Systems.Reference
 
       return new PhysicalStellarSystem("reference_single_circumstellar", 
         a, 
-        CreatePlanet(a, 1d), epoch);
+        CreatePlanet(a, 1d), epoch, CreateObserver());
     }
 
     // 2. binary circumstellar
@@ -137,7 +146,7 @@ namespace Astralum.Astronomy.Physics.Systems.Reference
 
       return new PhysicalStellarSystem("reference_binary_circumstellar", 
         ab, 
-        CreatePlanet(ab.Primary, 1d), epoch);
+        CreatePlanet(ab.Primary, 1d), epoch, CreateObserver());
     }
 
     // 3. binary circumbinary
@@ -147,7 +156,7 @@ namespace Astralum.Astronomy.Physics.Systems.Reference
 
       return new PhysicalStellarSystem("reference_binary_circumbinary", 
         ab, 
-        CreatePlanet(ab, 1.2d), epoch);
+        CreatePlanet(ab, 1.2d), epoch, CreateObserver());
     }
 
     // 4. triple circumstellar
@@ -158,7 +167,7 @@ namespace Astralum.Astronomy.Physics.Systems.Reference
 
       return new PhysicalStellarSystem("reference_triple_circumstellar",
         abc,
-        CreatePlanet(ab.Primary, 1d), epoch);
+        CreatePlanet(ab.Primary, 1d), epoch, CreateObserver());
     }
 
     // 5. triple circumbinary
@@ -169,7 +178,7 @@ namespace Astralum.Astronomy.Physics.Systems.Reference
 
       return new PhysicalStellarSystem("reference_triple_circumbinary",
         abc, 
-        CreatePlanet(ab, 1.2d), epoch);
+        CreatePlanet(ab, 1.2d), epoch, CreateObserver());
     }
   }
 }

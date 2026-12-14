@@ -1,4 +1,6 @@
-﻿namespace Astralum.Astronomy.Physics.Systems
+﻿using Astralum.Astronomy.Physics.Observer;
+
+namespace Astralum.Astronomy.Physics.Systems
 {
   /// <summary>
   /// Complete instantaneous physical state of a stellar system and its planet in the root barycentric frame.
@@ -22,11 +24,18 @@
     public CartesianState RootState => StellarState.RootState;
 
     public CartesianState PlanetState =>PlanetaryState.BarycentricState;
+    public ObserverFrameTransform ObserverTransform { get; }
 
     internal PhysicalStellarSystemState(PlanetaryOrbitalState planetaryState, long? absoluteTicks)
     {
       PlanetaryState = planetaryState;
       AbsoluteTicks = absoluteTicks;
+      
+      double rotationalPhase = AbsoluteTicks.HasValue
+        ? ObserverRotationUtil.RotationalPhaseAtAbsoluteTicks(System.Observer, System.Epoch, AbsoluteTicks.Value)
+        : ObserverRotationUtil.RotationalPhaseAtPhysicalTime(System.Observer, System.Clock, ElapsedPhysicalYears);
+
+      ObserverTransform = new ObserverFrameTransform(System.ObserverOrientation, rotationalPhase);
     }
 
     public CartesianState GetNodeState(string nodeId)

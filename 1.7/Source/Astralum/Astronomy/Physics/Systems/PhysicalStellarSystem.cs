@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Astralum.Astronomy.Physics.Observer;
 using Astralum.Astronomy.Physics.Time;
 
 namespace Astralum.Astronomy.Physics.Systems
@@ -15,6 +16,9 @@ namespace Astralum.Astronomy.Physics.Systems
     public PlanetaryOrbitalData Planet { get; }
     public AstronomicalEpoch Epoch { get; }
     public AstronomicalClock Clock { get; }
+    public ObserverFrameData Observer { get; }
+
+    public ObserverFrameOrientation ObserverOrientation { get; }
     public StellarSystemConfiguration Configuration { get; }
 
     // derived system properties
@@ -34,7 +38,8 @@ namespace Astralum.Astronomy.Physics.Systems
     private readonly Dictionary<string, StellarNode> nodesById = new(StringComparer.Ordinal);
     private readonly Dictionary<string, StellarBodyNode> starsById = new(StringComparer.Ordinal);
 
-    public PhysicalStellarSystem(string systemId, StellarNode root, PlanetaryOrbitalData planet, AstronomicalEpoch epoch)
+    public PhysicalStellarSystem(string systemId, StellarNode root, PlanetaryOrbitalData planet,
+      AstronomicalEpoch epoch, ObserverFrameData observer)
     {
       if (string.IsNullOrWhiteSpace(systemId))
         throw new ArgumentException("A physical stellar system must have a valid identity.", nameof(systemId));
@@ -43,6 +48,12 @@ namespace Astralum.Astronomy.Physics.Systems
       Root = root ?? throw new ArgumentNullException(nameof(root));
       Planet = planet ?? throw new ArgumentNullException(nameof(planet));
       Epoch = epoch;
+      Observer = observer ?? throw new ArgumentNullException(nameof(observer));
+
+      if (Observer.ObliquityRadians >= Math.PI / 2d)
+      {
+        throw new NotSupportedException("Only prograde observer rotation is supported.");
+      }
       
       StellarSystemValidationResult validation = StellarSystemValidator.ValidateSystem(Root, Planet);
 
@@ -105,6 +116,7 @@ namespace Astralum.Astronomy.Physics.Systems
 
       // the planetary orbit determines the shared// physical timescale of the entire system
       Clock = new AstronomicalClock(Epoch, PlanetaryPeriodYears);
+      ObserverOrientation = new ObserverFrameOrientation(Observer, Planet.Orbit);
     }
 
     private static StellarSystemConfiguration DetermineConfiguration(StellarNode root, PlanetaryOrbitalData planet)
