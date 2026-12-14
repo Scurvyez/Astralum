@@ -45,6 +45,20 @@ void main()
     vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
 
     vec2 centeredUv = uv - vec2(0.5);
+
+    // photospheric coverage in unscaled UV space
+    const float photosphereRadiusFactor = 0.11;
+    const float photosphereRadius = photosphereRadiusFactor * 0.5;
+
+    float photosphereDistance = length(centeredUv);
+    float photosphereEdge = max(fwidth(photosphereDistance), 0.00001);
+
+    float photosphereCoverage = 1.0 - smoothstep(
+            photosphereRadius - photosphereEdge,
+            photosphereRadius + photosphereEdge,
+            photosphereDistance
+    );
+    
     centeredUv /= max(u._ScalingFactor, 0.0001);
 
     // basic radial star shape
@@ -125,10 +139,15 @@ void main()
 
     finalColor = mix(finalColor, shimmerTarget, shimmerStrength);
 
-    // final coverage
+    // luminous coverage
     float coronaAlpha = visibleCoronaMask * u._Corona.a;
-    float alpha = max(coreAlpha, coronaAlpha);
+    float luminousAlpha = max(coreAlpha, coronaAlpha);
 
-    vec3 outputColor = finalColor * alpha;
+    // photospheric occlusion
+    float alpha = max(luminousAlpha, photosphereCoverage);
+
+    // preserve existing emitted light
+    vec3 outputColor = finalColor * luminousAlpha;
+
     outColor = vec4(clamp(outputColor * 1.25, 0.0, 1.0), alpha);
 }

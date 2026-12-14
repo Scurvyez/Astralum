@@ -101,7 +101,7 @@
       <useTexture>false</useTexture>
       <blendMode>Custom</blendMode>
       <blendSrcFactor>One</blendSrcFactor>
-      <blendDstFactor>OneMinusSrcColor</blendDstFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
       <transparent>true</transparent>
       <depthTest>false</depthTest>
       <depthWrite>false</depthWrite>

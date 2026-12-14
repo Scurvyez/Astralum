@@ -25,6 +25,10 @@ namespace Astralum.Settings
     private const float MaxCameraPanDuration = 1.5f;
     private const float CameraPanDurationStep = 0.05f;
     
+    private const float MinStellarVisualScale = 1f;
+    private const float MaxStellarVisualScale = 20f;
+    private const float StellarVisualScaleStep = 0.5f;
+    
     public static AstraSettings Settings { get; private set; }
     
     public override string SettingsCategory() => "Astra_ModName".Translate();
@@ -135,7 +139,22 @@ namespace Astralum.Settings
         "Astra_OverrideVanillaSun".Translate(),
         ref _settings._overrideVanillaSun,
         "Astra_OverrideVanillaSunDesc".Translate());
+
       list.SubLabel("Astra_GameRestartRequired".Translate(), 1f);
+
+      list.Gap(NewSectionGap);
+
+      Rect scaleRect = list.GetRect(SliderHeight);
+
+      string scaleLabel = "Astra_StellarVisualScale".Translate() + $": {_settings._stellarVisualScale:F1}x";
+
+      float scale = Widgets.HorizontalSlider(scaleRect, _settings._stellarVisualScale,
+        MinStellarVisualScale, MaxStellarVisualScale, false, scaleLabel);
+
+      _settings._stellarVisualScale = Mathf.Round(scale / StellarVisualScaleStep) * StellarVisualScaleStep;
+
+      TooltipHandler.TipRegion(scaleRect, "Astra_StellarVisualScaleDesc".Translate());
+
       list.Gap(Spacing);
     }
     

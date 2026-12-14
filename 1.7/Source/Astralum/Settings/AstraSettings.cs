@@ -91,12 +91,16 @@ namespace Astralum.Settings
     
     #region Local star settings
     
+    public const float DefaultStellarVisualScale = 10f;
+    
     public static bool OverrideVanillaSun => _instance._overrideVanillaSun;
     public static bool UseLocalStarLighting => _instance._useLocalStarLighting;
     public static bool UseLocalStarLightForMapGlow => _instance._useLocalStarLightForMapGlow;
+    public static float StellarVisualScale => _instance._stellarVisualScale;
     public bool _overrideVanillaSun = true;
     public bool _useLocalStarLighting = true;
     public bool _useLocalStarLightForMapGlow = true;
+    public float _stellarVisualScale = DefaultStellarVisualScale;
     
     #endregion
 
@@ -143,6 +147,7 @@ namespace Astralum.Settings
       Scribe_Values.Look(ref _overrideVanillaSun, "_overrideVanillaSun", true);
       Scribe_Values.Look(ref _useLocalStarLighting, "_useLocalStarLighting", true);
       Scribe_Values.Look(ref _useLocalStarLightForMapGlow, "_useLocalStarLightForMapGlow", true);
+      Scribe_Values.Look(ref _stellarVisualScale, "_stellarVisualScale", DefaultStellarVisualScale);
       Scribe_Values.Look(ref _cameraPanEasing, "cameraPanEasing", CameraPanEasing.Sine);
       Scribe_Values.Look(ref _cameraPanAnimationDuration, "cameraPanAnimationDuration", 0.5f);
       Scribe_Values.Look(ref _renderWorldAuroras, "renderWorldAuroras", true);

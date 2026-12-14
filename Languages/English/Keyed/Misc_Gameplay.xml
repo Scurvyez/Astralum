@@ -70,7 +70,9 @@
   <!-- MOD SETTINGS (local stars) -->
   <Astra_OverrideVanillaSun>Override Vanilla Sun</Astra_OverrideVanillaSun>
   <Astra_OverrideVanillaSunDesc>Replaces the vanilla sun with up to three procedurally generated local stars system using realistic, randomized stellar properties. Systems may contain main-sequence stars of any spectral class: O, B, A, F, G, K, or M.</Astra_OverrideVanillaSunDesc>
-
+  <Astra_StellarVisualScale>Stellar Visual Scale</Astra_StellarVisualScale>
+  <Astra_StellarVisualScaleDesc>Adjusts the apparent size of local stars in the sky. This setting is purely visual and does not affect physical stellar properties, orbital motion, or planetary illumination. Changes take effect immediately.</Astra_StellarVisualScaleDesc>
+  
   <!-- MOD SETTINGS (local map lighting) -->
   <Astra_AllowLocalStarLighting>Allow Local Star Lighting</Astra_AllowLocalStarLighting>
   <Astra_AllowLocalStarLightingDesc>Allows local maps to use the combined light colors of the planet's host star or stars.\n\nDisabling this setting also disables local star eclipses and local starlight map glow calculations.\n\nChanges take effect within 2,000 ticks.</Astra_AllowLocalStarLightingDesc>
