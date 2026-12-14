@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using Astralum.API;
-using Astralum.Debugging;
 using Astralum.DefOfs;
 using RimWorld.Planet;
 using UnityEngine;
@@ -15,26 +14,12 @@ namespace Astralum.Astronomy.SkyGrid
     private const float MinorWidth = 0.0125f;
 
     private bool _calculatedForDrawGrid;
-    private bool _calculatedForStaticRotation;
-    
-    private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
     
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentObserverRotation();
     
-    public override bool ShouldRegenerate
-    {
-      get
-      {
-        if (base.ShouldRegenerate)
-          return true;
-        
-        if (UseStaticRotation != _calculatedForStaticRotation)
-          return true;
-        
-        return CelestialDisplaySettings.DrawSkyCoordGrid != _calculatedForDrawGrid;
-      }
-    }
+    public override bool ShouldRegenerate =>
+      base.ShouldRegenerate || CelestialDisplaySettings.DrawSkyCoordGrid != _calculatedForDrawGrid;
 
     public override IEnumerable Regenerate()
     {
@@ -43,7 +28,6 @@ namespace Astralum.Astronomy.SkyGrid
 
       if (!CelestialDisplaySettings.DrawSkyCoordGrid)
       {
-        _calculatedForStaticRotation = UseStaticRotation;
         _calculatedForDrawGrid = CelestialDisplaySettings.DrawSkyCoordGrid;
 
         FinalizeMesh(MeshParts.All);
@@ -77,7 +61,6 @@ namespace Astralum.Astronomy.SkyGrid
       // one tick per hour of celestial longitude
       SkyGridDrawUtil.PrintEquatorTicks(subMesh, 24, 0.045f, MajorWidth);
 
-      _calculatedForStaticRotation = UseStaticRotation;
       _calculatedForDrawGrid = CelestialDisplaySettings.DrawSkyCoordGrid;
 
       FinalizeMesh(MeshParts.All);

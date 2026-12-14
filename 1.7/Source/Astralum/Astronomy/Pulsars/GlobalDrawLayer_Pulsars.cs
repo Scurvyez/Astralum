@@ -16,8 +16,6 @@ namespace Astralum.Astronomy.Pulsars
   {
     private readonly ModExt_Pulsars _ext;
 
-    private bool _calculatedForStaticRotation;
-
     private readonly float _pulsarCanvasScale = 1f;
     private readonly float _pulsarChance = 0.05f;
     private IntRange _pulsarCount = new(0, 1);
@@ -47,21 +45,9 @@ namespace Astralum.Astronomy.Pulsars
       );
     }
 
-    private bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentObserverRotation();
 
-    public override bool ShouldRegenerate
-    {
-      get
-      {
-        if (base.ShouldRegenerate)
-          return true;
-        
-        return UseStaticRotation != _calculatedForStaticRotation;
-      }
-    }
-    
     public override IEnumerable Regenerate()
     {
       foreach (object item in base.Regenerate())
@@ -92,7 +78,6 @@ namespace Astralum.Astronomy.Pulsars
       finally
       {
         Rand.PopState();
-        _calculatedForStaticRotation = UseStaticRotation;
         FinalizeMesh(MeshParts.All);
       }
     }

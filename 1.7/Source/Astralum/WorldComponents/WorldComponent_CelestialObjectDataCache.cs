@@ -39,6 +39,13 @@ namespace Astralum.WorldComponents
     public WorldComponent_CelestialObjectDataCache(World world) : base(world)
     {
     }
+    
+    public override void FinalizeInit(bool fromLoad)
+    {
+      base.FinalizeInit(fromLoad);
+
+      LocalStarGenerationUtil.EnsureGenerated();
+    }
 
     /// <summary>
     /// Captures and publishes a new physical stellar system. The existing local stars remain authoritative.

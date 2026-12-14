@@ -17,28 +17,13 @@ namespace Astralum.Astronomy.Nebulae
   {
     private readonly ModExt_Nebulae _ext;
     
-    private bool _calculatedForStaticRotation = true;
-    
     private IntRange _nebulaCount = new(10, 13);
     private FloatRange _galacticPlaneBounds = new(-0.18f, 0.18f);
     private FloatRange _nebulaSizeRange = new(6f, 18f);
 
-    private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
-    
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentObserverRotation();
 
-    public override bool ShouldRegenerate
-    {
-      get
-      {
-        if (base.ShouldRegenerate)
-          return true;
-        
-        return UseStaticRotation != _calculatedForStaticRotation;
-      }
-    }
-    
     public GlobalDrawLayer_Nebulae()
     {
       if (!AstraSettings.RenderNebulae)
@@ -87,7 +72,6 @@ namespace Astralum.Astronomy.Nebulae
       finally
       {
         Rand.PopState();
-        _calculatedForStaticRotation = UseStaticRotation;
         FinalizeMesh(MeshParts.All);
       }
     }

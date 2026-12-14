@@ -22,14 +22,11 @@ namespace Astralum.Astronomy.BlackHoles
     private readonly FloatRange _blackHoleSize = new(0.5f, 2f);
     private readonly FloatRange _galacticPlaneBounds = new(-0.18f, 0.18f);
     private IntRange _blackHoleCount = new(0, 1);
-    private bool _calculatedForStaticRotation = true;
-    private Quaternion _calculatedForCameraRotation = Quaternion.identity;
+    private Quaternion _calculatedForRelativeCameraRotation = Quaternion.identity;
     private bool _hasCalculatedCameraRotation;
     
-    private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
-    
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentObserverRotation();
     
     public override bool ShouldRegenerate
     {
@@ -37,22 +34,21 @@ namespace Astralum.Astronomy.BlackHoles
       {
         if (base.ShouldRegenerate)
           return true;
-        
+
         if (CelestialObjectInteractionRegistry.Dirty)
           return true;
-        
-        if (UseStaticRotation != _calculatedForStaticRotation)
-          return true;
-        
+
         Camera camera = WorldCameraManager.WorldSkyboxCamera ?? Find.WorldCamera;
-        
+
         if (camera == null)
           return false;
-        
+
         if (!_hasCalculatedCameraRotation)
           return true;
-        
-        float angle = Quaternion.Angle(_calculatedForCameraRotation, camera.transform.rotation);
+
+        Quaternion relativeCameraRotation = Quaternion.Inverse(Rotation) * camera.transform.rotation;
+        float angle = Quaternion.Angle(_calculatedForRelativeCameraRotation, relativeCameraRotation);
+
         return angle > CameraRotationRegenerateThreshold;
       }
     }
@@ -118,15 +114,14 @@ namespace Astralum.Astronomy.BlackHoles
         
         if (camera != null)
         {
-          _calculatedForCameraRotation = camera.transform.rotation;
+          _calculatedForRelativeCameraRotation = Quaternion.Inverse(Rotation) * camera.transform.rotation;
           _hasCalculatedCameraRotation = true;
         }
         else
         {
           _hasCalculatedCameraRotation = false;
         }
-        
-        _calculatedForStaticRotation = UseStaticRotation;
+
         FinalizeMesh(MeshParts.All);
       }
     }

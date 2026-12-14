@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Astralum.API;
-using Astralum.WorldComponents;
 using UnityEngine;
 using Verse;
 
@@ -61,10 +60,12 @@ namespace Astralum.Astronomy.ShootingStars
       if (Rand.Value < 0.5f)
         tangent = -tangent;
       
+      Quaternion observerRotation = CelestialTransformUtil.GetCurrentObserverRotation();
+      
       ShootingStar star = new()
       {
-        origin = origin,
-        travelDir = tangent,
+        origin = observerRotation * origin,
+        travelDir = observerRotation * tangent,
         age = 0f,
         lifetime = ext.lifetime.RandomInRange,
         travelDistance = ext.travelDistance.RandomInRange,

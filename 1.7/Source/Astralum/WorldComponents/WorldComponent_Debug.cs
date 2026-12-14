@@ -1,4 +1,5 @@
 ﻿using System;
+using Astralum.API;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Physics;
 using Astralum.Astronomy.Physics.Observation;
@@ -9,6 +10,7 @@ using Astralum.Astronomy.Physics.Time;
 using Astralum.Debugging;
 using LudeonTK;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace Astralum.WorldComponents

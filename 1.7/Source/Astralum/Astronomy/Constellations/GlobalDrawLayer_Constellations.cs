@@ -13,26 +13,12 @@ namespace Astralum.Astronomy.Constellations
   public class GlobalDrawLayer_Constellations : WorldDrawLayerBase
   {
     private bool _calculatedForDrawConstellationLines;
-    private bool _calculatedForStaticRotation;
 
-    private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
-    
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentObserverRotation();
 
-    public override bool ShouldRegenerate
-    {
-      get
-      {
-        if (base.ShouldRegenerate)
-          return true;
-
-        if (UseStaticRotation != _calculatedForStaticRotation)
-          return true;
-
-        return CelestialDisplaySettings.DrawConstellationLines != _calculatedForDrawConstellationLines;
-      }
-    }
+    public override bool ShouldRegenerate =>
+      base.ShouldRegenerate || CelestialDisplaySettings.DrawConstellationLines != _calculatedForDrawConstellationLines;
 
     public override IEnumerable Regenerate()
     {
@@ -63,9 +49,7 @@ namespace Astralum.Astronomy.Constellations
       }
       finally
       {
-        _calculatedForStaticRotation = UseStaticRotation;
         _calculatedForDrawConstellationLines = CelestialDisplaySettings.DrawConstellationLines;
-        
         FinalizeMesh(MeshParts.All);
       }
     }

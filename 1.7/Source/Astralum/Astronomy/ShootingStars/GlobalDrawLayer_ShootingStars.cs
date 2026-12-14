@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using Astralum.API;
 using Astralum.DefOfs;
 using Astralum.Settings;
 using RimWorld.Planet;
@@ -10,23 +9,9 @@ namespace Astralum.Astronomy.ShootingStars
 {
   public class GlobalDrawLayer_ShootingStars : WorldDrawLayerBase
   {
-    private bool _calculatedForStaticRotation;
-    
-    private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
-    
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
     
-    public override bool ShouldRegenerate
-    {
-      get
-      {
-        if (base.ShouldRegenerate)
-          return true;
-        
-        return UseStaticRotation != _calculatedForStaticRotation || ShootingStarManager.Dirty;
-      }
-    }
+    public override bool ShouldRegenerate => base.ShouldRegenerate || ShootingStarManager.Dirty;
     
     public override IEnumerable Regenerate()
     {
@@ -44,8 +29,6 @@ namespace Astralum.Astronomy.ShootingStars
 
       ShootingStarManager.ClearDirty();
 
-      _calculatedForStaticRotation = UseStaticRotation;
-
       FinalizeMesh(MeshParts.All);
     }
 
@@ -53,13 +36,9 @@ namespace Astralum.Astronomy.ShootingStars
     {
       float progress = star.Progress;
 
-      Vector3 head =
-        star.origin +
-        star.travelDir * star.travelDistance * progress;
+      Vector3 head = star.origin + star.travelDir * star.travelDistance * progress;
 
-      Vector3 tail =
-        head -
-        star.travelDir * star.length;
+      Vector3 tail = head - star.travelDir * star.length;
 
       Vector3 normal = head.normalized;
       Vector3 side = Vector3.Cross(normal, star.travelDir).normalized;

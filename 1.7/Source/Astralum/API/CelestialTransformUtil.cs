@@ -1,4 +1,7 @@
-﻿using Astralum.Debugging;
+﻿using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.Physics.Observation;
+using Astralum.Astronomy.Physics.Observer;
+using Astralum.Debugging;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -167,5 +170,39 @@ namespace Astralum.API
       );
     }
 
+    /// <summary>
+    /// Converts an astronomical observer frame into an inertial-to-observer rendering quaternion.
+    /// </summary>
+    public static Quaternion ObserverRotationFor(ObserverFrameTransform observer)
+    {
+      Quaternion observerToInertial = Quaternion.LookRotation(
+        observer.ZDirection.ToVector3(),
+        observer.YDirection.ToVector3());
+
+      return Quaternion.Inverse(observerToInertial);
+    }
+    
+    /// <summary>
+    /// Returns the current inertial-to-observer rotation used by physical celestial rendering.
+    /// Returns identity when no physical system is available.
+    /// </summary>
+    public static Quaternion GetCurrentObserverRotation()
+    {
+      ObservedStellarSystemState observed = LocalStarDataUtil.Data?.GetCurrentObservedState();
+
+      return observed == null
+        ? Quaternion.identity
+        : ObserverRotationFor(observed.PhysicalState.ObserverTransform);
+    }
+    
+    public static Vector3 InertialToObserverSpace(Vector3 inertialVector)
+    {
+      return GetCurrentObserverRotation() * inertialVector;
+    }
+
+    public static Vector3 ObserverToInertialSpace(Vector3 observerVector)
+    {
+      return Quaternion.Inverse(GetCurrentObserverRotation()) * observerVector;
+    }
   }
 }

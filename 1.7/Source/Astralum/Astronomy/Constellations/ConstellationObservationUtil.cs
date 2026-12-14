@@ -17,7 +17,7 @@ namespace Astralum.Astronomy.Constellations
         return null;
       
       Vector3 observerDir = ObserverWorldDirection(pawn);
-      Quaternion skyRotation = CelestialTransformUtil.GetCurrentRotationForWorldSpace();
+      Quaternion skyRotation = CelestialTransformUtil.GetCurrentObserverRotation();
       
       SavedConstellation bestVisible = null;
       float bestVisibleScore = float.MinValue;

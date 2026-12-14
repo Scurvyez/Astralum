@@ -31,18 +31,18 @@ namespace Astralum.WorldComponents
       Text.Font = GameFont.Tiny;
       Text.Anchor = TextAnchor.MiddleCenter;
 
+      Quaternion observerRotation = CelestialTransformUtil.GetCurrentObserverRotation();
+
       foreach (SkyGridLabel label in _cachedLabels)
-        DrawLabel(skyboxCamera, label);
+        DrawLabel(skyboxCamera, label, observerRotation);
 
       Text.Anchor = TextAnchor.UpperLeft;
       GUI.color = Color.white;
     }
 
-    private static void DrawLabel(Camera skyboxCamera, SkyGridLabel label)
+    private static void DrawLabel(Camera skyboxCamera, SkyGridLabel label, Quaternion observerRotation)
     {
-      Vector3 worldPos = skyboxCamera.transform.position + 
-                         CelestialTransformUtil.CelestialToWorldSpace(label.localSkyPos);
-
+      Vector3 worldPos = skyboxCamera.transform.position + observerRotation * label.localSkyPos;
       Vector3 screen = skyboxCamera.WorldToScreenPoint(worldPos);
 
       if (screen.z <= 0f)

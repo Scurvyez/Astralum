@@ -15,28 +15,14 @@ namespace Astralum.Astronomy.BackgroundStars
   {
     private readonly ModExt_BackgroundStars _ext;
     
-    private bool _calculatedForStaticRotation;
     private bool _useNonUniformGalacticPlaneBand;
     private float _galacticPlaneBandMaskOffset;
     private FloatRange _galacticPlaneBounds = new(-0.16f, 0.16f);
     private FloatRange _starSizeRange = new(0.085f, 0.85f);
     private IntRange _starCount = new(5000, 250000);
     
-    private static bool UseStaticRotation => Current.ProgramState == ProgramState.Entry;
-    
     protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
-    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentRotationForWorldSpace();
-    
-    public override bool ShouldRegenerate
-    {
-      get
-      {
-        if (base.ShouldRegenerate)
-          return true;
-        
-        return UseStaticRotation != _calculatedForStaticRotation;
-      }
-    }
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentObserverRotation();
     
     public GlobalDrawLayer_BackgroundStars()
     {
@@ -91,7 +77,6 @@ namespace Astralum.Astronomy.BackgroundStars
       }
       finally
       {
-        _calculatedForStaticRotation = UseStaticRotation;
         FinalizeMesh(MeshParts.All);
       }
     }
