@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Astralum.Astronomy.Physics;
+using Astralum.Astronomy.Physics.Generation;
+using Astralum.Astronomy.Physics.Systems;
+using Astralum.Astronomy.Physics.Time;
 using Astralum.WorldComponents;
 using UnityEngine;
 using Verse;
@@ -21,20 +24,35 @@ namespace Astralum.Astronomy.LocalStars
       if (data == null)
         return;
       
-      if (data.HasGeneratedLocalStars)
+      if (!data.HasGeneratedLocalStars)
+      {
+        Rand.PushState();
+
+        try
+        {
+          Rand.Seed = Find.World.info.Seed ^ 0x57A410CA;
+          GenerateAndSave(data);
+        }
+        finally
+        {
+          Rand.PopState();
+        }
+      }
+
+      EnsurePhysicalSystemGenerated(data);
+    }
+    
+    private static void EnsurePhysicalSystemGenerated(WorldComponent_CelestialObjectDataCache data)
+    {
+      if (data.HasSavedPhysicalSystem)
         return;
-      
-      Rand.PushState();
-      
-      try
-      {
-        Rand.Seed = Find.World.info.Seed ^ 0x57A410CA;
-        GenerateAndSave(data);
-      }
-      finally
-      {
-        Rand.PopState();
-      }
+
+      string systemId = $"localsystem_{Find.World.info.seedString}";
+
+      PhysicalStellarSystem system = PhysicalStellarSystemGenerator.Generate(systemId, data.LocalStars,
+          Find.World.info.Seed, new AstronomicalEpoch(0L));
+
+      data.SetPhysicalSystem(system);
     }
     
     public static void GenerateAndSave(WorldComponent_CelestialObjectDataCache data)
