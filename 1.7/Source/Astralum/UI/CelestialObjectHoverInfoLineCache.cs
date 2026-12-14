@@ -60,10 +60,7 @@ namespace Astralum.UI
       {
         return
         [
-          new CelestialObjectHoverInfoLine(displayName.NullOrEmpty() ? "Astra_Stars_Unknown".Translate() : displayName),
-          new CelestialObjectHoverInfoLine("Astra_Objects_Region".Translate() + $" {obj.Hemisphere}"),
-          new CelestialObjectHoverInfoLine("Astra_Objects_RightAscension".Translate() + $" {obj.RightAscension}"),
-          new CelestialObjectHoverInfoLine("Astra_Objects_Declination".Translate() + $" {obj.Declination}")
+          new CelestialObjectHoverInfoLine(displayName.NullOrEmpty() ? "Astra_Stars_Unknown".Translate() : displayName)
         ];
       }
       

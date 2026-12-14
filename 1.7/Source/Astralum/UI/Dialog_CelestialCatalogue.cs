@@ -88,7 +88,7 @@ namespace Astralum.UI
         _lastSavedRect = windowRect;
       }
       
-      CelestialCatalogueCameraUtil.Update();
+      CelestialCatalogueCameraUtil.Update(windowRect);
       
       _entries = CelestialCatalogueRegistry.BuildEntries();
       
@@ -287,10 +287,7 @@ namespace Astralum.UI
       if (Widgets.ButtonText(new Rect(inner.x + (buttonWidth + 6f) * 2f, buttonY, buttonWidth, 28f),
             "Astra_UI_CelestialNames_View".Translate()))
       {
-        CelestialCatalogueCameraUtil.FocusObject(
-          _selected.Value.LocalSkyPos,
-          windowRect
-        );
+        FocusEntry(_selected.Value);
       }
     }
     
@@ -299,11 +296,16 @@ namespace Astralum.UI
       _selected = entry;
 
       _nameBuffer = entry.Object.PlayerSetName.NullOrEmpty()
-          ? entry.Object.GeneratedName
-          : entry.Object.PlayerSetName;
-      
+        ? entry.Object.GeneratedName
+        : entry.Object.PlayerSetName;
+
       CelestialCatalogueFocusVisualUtil.Focus(entry.Object);
-      CelestialCatalogueCameraUtil.FocusObject(entry.LocalSkyPos, windowRect);
+      FocusEntry(entry);
+    }
+    
+    private void FocusEntry(CelestialCatalogueObjectEntry entry)
+    {
+      CelestialCatalogueCameraUtil.FocusObject(entry);
     }
     
     private float CalculateViewHeight()

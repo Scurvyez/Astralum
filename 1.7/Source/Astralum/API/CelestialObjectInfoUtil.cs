@@ -34,8 +34,9 @@ namespace Astralum.API
     }
     
     /// <summary>
-    /// Creates a <see cref="CelestialObjectInfo"/> descriptor from a <see cref="SavedLocalStar"/>,
-    /// calculating its dynamic orbital position in the local sky.
+    /// Creates a celestial object descriptor using the legacy local star orbital position.
+    /// Retained for compatibility with existing consumers.
+    /// Use CelestialSpatialUtil for physical spatial information.
     /// </summary>
     /// <param name="localStar">The saved local star model.</param>
     /// <returns>A <see cref="CelestialObjectInfo"/> containing the star's metadata and evaluated sky position.</returns>

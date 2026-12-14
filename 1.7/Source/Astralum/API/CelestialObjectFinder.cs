@@ -265,7 +265,8 @@ namespace Astralum.API
     }
     
     /// <summary>
-    /// Resolves the current local sky direction vector for the specified celestial object, evaluating dynamic orbital positions if applicable.
+    /// Resolves a celestial object's legacy local sky position.
+    /// Local stars use the legacy orbital model for compatibility with existing illumination and observation consumers.
     /// </summary>
     /// <param name="celestialObject">The celestial object whose local sky position is being resolved.</param>
     /// <returns>The local sky position vector in celestial coordinates.</returns>

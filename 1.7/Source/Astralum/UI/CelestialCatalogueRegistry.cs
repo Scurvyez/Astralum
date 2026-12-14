@@ -5,7 +5,7 @@ using Astralum.Astronomy.Constellations;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Nebulae;
 using Astralum.Astronomy.Pulsars;
-using UnityEngine;
+using Astralum.Settings;
 using Verse;
 
 namespace Astralum.UI
@@ -17,8 +17,12 @@ namespace Astralum.UI
       List<CelestialCatalogueObjectEntry> entries = [];
       
       // TODO: finalize the best order for these...
-      AddEntries(entries, LocalStarDataUtil.Data?.LocalStars,
-        "Astra_UI_CelestialNamingLocalStarsCategory".Translate());
+      if (AstraSettings.OverrideVanillaSun)
+      {
+        AddEntries(entries, LocalStarDataUtil.Data?.LocalStars,
+          "Astra_UI_CelestialNamingLocalStarsCategory".Translate());
+      }
+      
       AddConstellations(entries);
       AddEntries(entries, NebulaDataUtil.Data?.Nebulae,
         "Astra_UI_CelestialNamingNebulaeCategory".Translate());
@@ -30,29 +34,21 @@ namespace Astralum.UI
       return entries;
     }
     
-    private static void AddEntries<T>(List<CelestialCatalogueObjectEntry> entries, IList<T> objects, string categoryLabel)
+    private static void AddEntries<T>(List<CelestialCatalogueObjectEntry> entries, IList<T> objects,
+      string categoryLabel)
       where T : SavedPlayerNameableCelestialObject
     {
       if (objects == null || objects.Count == 0)
         return;
-      
+
       for (int i = 0; i < objects.Count; i++)
       {
         T celestialObject = objects[i];
-        
+
         if (celestialObject == null)
           continue;
-        
-        Vector3 position = celestialObject is SavedLocalStar localStar
-          ? LocalStarOrbitUtil.PositionFor(localStar)
-          : celestialObject.LocalSkyPosition;
-        
-        entries.Add(new CelestialCatalogueObjectEntry(
-            categoryLabel,
-            celestialObject.Id,
-            celestialObject,
-            position)
-        );
+
+        entries.Add(new CelestialCatalogueObjectEntry(categoryLabel, celestialObject.Id, celestialObject));
       }
     }
     
@@ -70,12 +66,7 @@ namespace Astralum.UI
       {
         SavedConstellation constellation = constellations[i];
         
-        entries.Add(new CelestialCatalogueObjectEntry(
-          constellationCategory,
-          constellation.Id,
-          constellation,
-          constellation.LocalSkyPosition
-        ));
+        entries.Add(new CelestialCatalogueObjectEntry(constellationCategory, constellation.Id, constellation));
         
         if (constellation.stars.NullOrEmpty())
           continue;
@@ -84,12 +75,7 @@ namespace Astralum.UI
         {
           SavedConstellationStar star = constellation.stars[j];
           
-          entries.Add(new CelestialCatalogueObjectEntry(
-            starCategory,
-            star.Id,
-            star,
-            star.LocalSkyPosition,
-            constellation.Id));
+          entries.Add(new CelestialCatalogueObjectEntry(starCategory, star.Id, star, constellation.Id));
         }
       }
     }

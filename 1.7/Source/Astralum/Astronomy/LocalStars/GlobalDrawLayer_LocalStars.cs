@@ -142,7 +142,28 @@ namespace Astralum.Astronomy.LocalStars
         PrepareStellarQuad(material);
 
         stellarDraws.Add((star, material));
+        
+        RegisterLocalStarForInteraction(star);
       }
+    }
+    
+    private static void RegisterLocalStarForInteraction(SavedLocalStar star)
+    {
+      if (!CelestialSpatialUtil.TryResolveLocalStar(star.Id, out var spatial))
+        return;
+
+      Vector3 direction = spatial.InertialPosition.normalized;
+      SkyCoord coord = SkyCoordUtil.DirectionToSkyCoord(direction);
+
+      CelestialObjectInteractionRegistry.Register(
+        CelestialObjectType.LocalStar,
+        star.Id,
+        star.DisplayName,
+        spatial.InertialPosition,
+        spatial.RenderSize,
+        SkyCoordUtil.SkyHemisphere(direction),
+        SkyCoordUtil.FormatRightAscension(coord.RightAscensionHours),
+        SkyCoordUtil.FormatDeclination(coord.DeclinationDegrees));
     }
   }
 }

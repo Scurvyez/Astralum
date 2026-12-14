@@ -12,7 +12,6 @@ namespace Astralum
       AstraLog.Message($"{DateTime.Now.Date.ToShortDateString()} " + "[Nothing to report...]");
       
       // initial release?
-      // TODO: move nebula colors to XML so folks can easily add their own with patches
       // TODO: more varied/frequent stone/mineral chunk falling events?
       // TODO: new weathers?
       // TODO: actual solar flares visible on the local star if one is active for the map?

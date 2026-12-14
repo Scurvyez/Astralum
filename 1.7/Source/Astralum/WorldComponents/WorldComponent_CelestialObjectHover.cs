@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Astralum.API;
 using Astralum.Astronomy;
+using Astralum.Settings;
 using Astralum.UI;
 using RimWorld.Planet;
 using UnityEngine;
@@ -57,10 +58,10 @@ namespace Astralum.WorldComponents
         return;
       }
       
-      Vector3 localHit = CelestialTransformUtil
-        .WorldToCelestialSpace(hitWorld - skyboxCamera.transform.position);
-      
-      FindHoveredObjects(objects, localHit);
+      Vector3 observerHit = hitWorld - skyboxCamera.transform.position;
+      Quaternion observerRotation = CelestialTransformUtil.GetCurrentObserverRotation();
+
+      FindHoveredObjects(objects, observerHit, observerRotation);
       
       if (_hoveredObjects.Count == 0 || WorldUtils.MouseIsOverPlanetDisk())
       {
@@ -75,23 +76,29 @@ namespace Astralum.WorldComponents
     }
     
     private void FindHoveredObjects(IReadOnlyList<CelestialObjectInteractionRegistry.HoverCelestialObject> objects,
-      Vector3 localHit)
+      Vector3 observerHit, Quaternion observerRotation)
     {
       _hoveredObjects.Clear();
-      
+
       for (int i = 0; i < objects.Count; i++)
       {
         CelestialObjectInteractionRegistry.HoverCelestialObject obj = objects[i];
-        
+
         if (!ShouldShowInfo(obj.Type))
           continue;
-        
-        float hoverRadius = Mathf.Max(MinHoverRadiusFor(obj.Type), obj.Size * HoverRadiusMultiplierFor(obj.Type));
-        float distance = Vector3.Distance(localHit, obj.LocalSkyPos);
-        
+
+        if (!CelestialSpatialUtil.TryResolve(obj.Type, obj.ID, obj.LocalSkyPos, obj.Size, observerRotation,
+              out var spatial))
+          continue;
+
+        float hoverRadius = Mathf.Max(MinHoverRadiusFor(obj.Type),
+          spatial.RenderSize * HoverRadiusMultiplierFor(obj.Type));
+
+        float distance = Vector3.Distance(observerHit, spatial.ObserverPosition);
+
         if (distance > hoverRadius)
           continue;
-        
+
         _hoveredObjects.Add(new HoveredCelestialObject(obj, distance));
       }
     }
@@ -100,7 +107,7 @@ namespace Astralum.WorldComponents
     {
       return type switch
       {
-        CelestialObjectType.LocalStar => CelestialDisplaySettings.ShowLocalStarInfo,
+        CelestialObjectType.LocalStar => AstraSettings.OverrideVanillaSun && CelestialDisplaySettings.ShowLocalStarInfo,
         CelestialObjectType.BlackHole => CelestialDisplaySettings.DrawBlackHoleInfo,
         CelestialObjectType.Pulsar => CelestialDisplaySettings.DrawPulsarInfo,
         CelestialObjectType.ConstellationStar => CelestialDisplaySettings.DrawConstellationLines,
@@ -178,14 +185,30 @@ namespace Astralum.WorldComponents
       List<CelestialObjectHoverInfoLine> lines)
     {
       List<CelestialObjectHoverInfoLine> objectLines = CelestialObjectHoverInfoLineCache.GetLines(obj);
-      
+
       if (objectLines.NullOrEmpty())
         return;
-      
+
       if (lines.Count > 0)
         lines.Add(new CelestialObjectHoverInfoLine(string.Empty));
-      
+
       lines.AddRange(objectLines);
+
+      if (obj.Type == CelestialObjectType.LocalStar)
+        AddDynamicLocalStarLines(obj.ID, lines);
+    }
+    
+    private static void AddDynamicLocalStarLines(string starId, List<CelestialObjectHoverInfoLine> lines)
+    {
+      if (!CelestialSpatialUtil.TryResolveLocalStar(starId, out var spatial))
+        return;
+
+      Vector3 direction = spatial.InertialPosition.normalized;
+      SkyCoord coord = SkyCoordUtil.DirectionToSkyCoord(direction);
+
+      lines.Add(new CelestialObjectHoverInfoLine("Astra_Objects_Region".Translate() + $" {SkyCoordUtil.SkyHemisphere(direction)}"));
+      lines.Add(new CelestialObjectHoverInfoLine("Astra_Objects_RightAscension".Translate() + $" {SkyCoordUtil.FormatRightAscension(coord.RightAscensionHours)}"));
+      lines.Add(new CelestialObjectHoverInfoLine("Astra_Objects_Declination".Translate() + $" {SkyCoordUtil.FormatDeclination(coord.DeclinationDegrees)}"));
     }
     
     private static void DrawTooltipLine(Rect rect, CelestialObjectHoverInfoLine line)
