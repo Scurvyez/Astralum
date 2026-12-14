@@ -19,10 +19,12 @@ namespace Astralum.Astronomy.Physics.Systems
       }
 
       Dictionary<string, CartesianState> nodeStates = new(system.NodeCount, StringComparer.Ordinal);
+      Dictionary<string, CartesianState> parentRelativeStates = new(system.NodeCount, StringComparer.Ordinal);
 
-      ResolveNode(system.Root, CartesianState.Zero, elapsedPhysicalYears, nodeStates);
+      ResolveNode(system.Root, CartesianState.Zero, CartesianState.Zero, elapsedPhysicalYears, nodeStates, 
+        parentRelativeStates);
 
-      return new StellarHierarchyState(system, elapsedPhysicalYears, nodeStates);
+      return new StellarHierarchyState(system, elapsedPhysicalYears, nodeStates, parentRelativeStates);
     }
 
     public static StellarHierarchyState SolveAtAbsoluteTicks(PhysicalStellarSystem system, long absoluteTicks)
@@ -35,21 +37,24 @@ namespace Astralum.Astronomy.Physics.Systems
       return SolveAtPhysicalTime(system, elapsedPhysicalYears);
     }
 
-    private static void ResolveNode(StellarNode node, CartesianState nodeState, double elapsedPhysicalYears,
-      Dictionary<string, CartesianState> nodeStates)
+    private static void ResolveNode(StellarNode node, CartesianState nodeState, CartesianState parentRelativeState,
+      double elapsedPhysicalYears, Dictionary<string, CartesianState> nodeStates, 
+      Dictionary<string, CartesianState> parentRelativeStates)
     {
       nodeStates.Add(node.NodeId, nodeState);
+
+      parentRelativeStates.Add(node.NodeId, parentRelativeState);
 
       if (node is not StellarBinaryNode binary)
         return;
 
       BinaryOrbitalState binaryState = BinaryOrbitSolver.SolveAtPhysicalTime(binary, elapsedPhysicalYears);
 
-      ResolveNode(binary.Primary, nodeState + binaryState.PrimaryState, elapsedPhysicalYears,
-        nodeStates);
+      ResolveNode(binary.Primary, nodeState + binaryState.PrimaryState, binaryState.PrimaryState,
+        elapsedPhysicalYears, nodeStates, parentRelativeStates);
 
-      ResolveNode(binary.Secondary, nodeState + binaryState.SecondaryState, elapsedPhysicalYears,
-        nodeStates);
+      ResolveNode(binary.Secondary, nodeState + binaryState.SecondaryState, binaryState.SecondaryState,
+        elapsedPhysicalYears, nodeStates, parentRelativeStates);
     }
   }
 }

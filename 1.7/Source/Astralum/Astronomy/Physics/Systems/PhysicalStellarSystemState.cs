@@ -1,4 +1,5 @@
 ﻿using Astralum.Astronomy.Physics.Observer;
+using System.Collections.Generic;
 
 namespace Astralum.Astronomy.Physics.Systems
 {
@@ -56,6 +57,23 @@ namespace Astralum.Astronomy.Physics.Systems
     public bool TryGetStarState(string starId, out CartesianState state)
     {
       return StellarState.TryGetStarState(starId, out state);
+    }
+    
+    /// <summary>
+    /// Returns a star's physical position and velocity relative to the planetary observer, expressed along inertial axes.
+    /// </summary>
+    public CartesianState GetPlanetRelativeStarState(string starId)
+    {
+      StellarBodyNode star = System.FindStar(starId);
+
+      if (star == null)
+      {
+        throw new KeyNotFoundException($"No stellar state exists for '{starId}'.");
+      }
+
+      CartesianState hostRelativeState = StellarState.GetRelativeNodeState(star.NodeId, PlanetaryState.HostNodeId);
+
+      return hostRelativeState - PlanetaryState.RelativeState;
     }
   }
 }

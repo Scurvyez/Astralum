@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using Astralum.Astronomy.BlackHoles;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Nebulae;
+using Astralum.Astronomy.Physics.Observation;
 using Astralum.Astronomy.Physics.Persistence;
 using Astralum.Astronomy.Physics.Systems;
+using Astralum.Astronomy.Physics.Time;
 using Astralum.Astronomy.Pulsars;
 using Astralum.Debugging;
 using RimWorld.Planet;
@@ -22,6 +24,7 @@ namespace Astralum.WorldComponents
 
     // reconstructed runtime astronomical system
     public PhysicalStellarSystem PhysicalSystem { get; private set; }
+    private ObservedStellarSystemState cachedObservedState;
 
     public bool HasGeneratedLocalStars => !LocalStars.NullOrEmpty();
 
@@ -63,6 +66,8 @@ namespace Astralum.WorldComponents
       // publish only after successful reconstruction
       LocalStarSystem.physicalSystem = saved;
       PhysicalSystem = restored;
+      
+      InvalidateObservedState();
     }
 
     /// <summary>
@@ -71,6 +76,7 @@ namespace Astralum.WorldComponents
     public bool RebuildPhysicalSystem()
     {
       PhysicalSystem = null;
+      InvalidateObservedState();
 
       if (!HasSavedPhysicalSystem)
         return false;
@@ -89,10 +95,52 @@ namespace Astralum.WorldComponents
         return false;
       }
     }
+    
+    /// <summary>
+    /// Returns the observational snapshot at the specified absolute tick, reusing the most recent evaluation when possible.
+    /// </summary>
+    public ObservedStellarSystemState GetObservedStateAtAbsoluteTicks(long absoluteTicks)
+    {
+      PhysicalStellarSystem system = PhysicalSystem;
+
+      if (system == null)
+        return null;
+
+      if (cachedObservedState != null && ReferenceEquals(cachedObservedState.System, system) &&
+          cachedObservedState.AbsoluteTicks == absoluteTicks)
+      {
+        return cachedObservedState;
+      }
+
+      PhysicalStellarSystemState physicalState = PhysicalStellarSystemSolver.SolveAtAbsoluteTicks(system, absoluteTicks);
+
+      cachedObservedState = StellarObservationSolver.Solve(physicalState, LocalStars);
+
+      return cachedObservedState;
+    }
+    
+    /// <summary>
+    /// Returns the current observational snapshot, using the astronomical epoch when live game time is unavailable.
+    /// </summary>
+    public ObservedStellarSystemState GetCurrentObservedState()
+    {
+      if (PhysicalSystem == null)
+        return null;
+
+      long absoluteTicks = AstronomicalTimeUtil.CurrentAbsoluteTicksOrEpoch(PhysicalSystem.Epoch);
+
+      return GetObservedStateAtAbsoluteTicks(absoluteTicks);
+    }
+    
+    private void InvalidateObservedState()
+    {
+      cachedObservedState = null;
+    }
 
     public void ClearLocalStars()
     {
       PhysicalSystem = null;
+      InvalidateObservedState();
 
       LocalStars.Clear();
       LocalStarSystem = null;
@@ -107,7 +155,10 @@ namespace Astralum.WorldComponents
       base.ExposeData();
 
       if (Scribe.mode == LoadSaveMode.LoadingVars)
+      {
         PhysicalSystem = null;
+        InvalidateObservedState();
+      }
 
       Scribe_Deep.Look(ref LocalStarSystem, "LocalStarSystem");
       Scribe_Collections.Look(ref LocalStars, "LocalStars", LookMode.Deep);
