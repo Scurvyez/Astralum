@@ -1,7 +1,7 @@
 ﻿using Astralum.Astronomy;
 using Verse;
 
-namespace Astralum.UI
+namespace Astralum.UI.Catalogue
 {
   public readonly struct CelestialCatalogueObjectEntry
   {

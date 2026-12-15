@@ -1,7 +1,6 @@
 ﻿
 using System.Collections.Generic;
 using Astralum.API;
-using Astralum.Debugging;
 using UnityEngine;
 using Verse;
 
@@ -66,108 +65,6 @@ namespace Astralum.Astronomy.SkyGrid
       return degrees > 0f
         ? $"+{Mathf.RoundToInt(degrees)}°"
         : $"{Mathf.RoundToInt(degrees)}°";
-    }
-    
-    public static void DebugValidateLabels()
-    {
-      const float tolerance = 1e-4f;
-
-      List<SkyGridLabel> labels = BuildLabels();
-
-      float[] declinations = { 60f, 30f, 0f, -30f, -60f };
-
-      int expectedCount = 24 + declinations.Length * 4 + 2;
-
-      if (labels.Count != expectedCount)
-      {
-        AstraLog.Error($"Unexpected sky grid label count. " + $"Expected: {expectedCount}, Actual: {labels.Count}");
-        return;
-      }
-
-      int failures = 0;
-      float maxRaError = 0f;
-      float maxDecError = 0f;
-      float maxRadiusError = 0f;
-
-      for (int i = 0; i < labels.Count; i++)
-      {
-        SkyGridLabel label = labels[i];
-
-        float expectedRa;
-        float expectedDec;
-        string expectedText;
-
-        if (i < 24)
-        {
-          expectedRa = i;
-          expectedDec = 0f;
-          expectedText = $"{i:00}h";
-        }
-        else if (i < 44)
-        {
-          int declinationIndex = (i - 24) / 4;
-          int longitudeIndex = (i - 24) % 4;
-
-          expectedRa = longitudeIndex * 6f;
-          expectedDec = declinations[declinationIndex];
-          expectedText = FormatDeclinationLabel(expectedDec);
-        }
-        else
-        {
-          expectedRa = 0f;
-          expectedDec = i == 44 ? 90f : -90f;
-
-          expectedText = i == 44
-            ? "Astra_Hemisphere_NorthernSky".Translate().ToString()
-            : "Astra_Hemisphere_SouthernSky".Translate().ToString();
-        }
-
-        SkyCoord coord = SkyCoordUtil.DirectionToSkyCoord(label.localSkyPos);
-
-        float raError = Mathf.Abs(Mathf.DeltaAngle(expectedRa * 15f, coord.RightAscensionHours * 15f)) / 15f;
-
-        // Longitude is undefined at the celestial poles.
-        if (Mathf.Abs(expectedDec) == 90f)
-          raError = 0f;
-
-        float decError = Mathf.Abs(expectedDec - coord.DeclinationDegrees);
-        float radiusError = Mathf.Abs(label.localSkyPos.magnitude - CelestialObjectDataUtil.SkyDistance);
-
-        maxRaError = Mathf.Max(maxRaError, raError);
-        maxDecError = Mathf.Max(maxDecError, decError);
-        maxRadiusError = Mathf.Max(maxRadiusError, radiusError);
-
-        bool passed =
-          raError <= tolerance &&
-          decError <= tolerance &&
-          radiusError <= tolerance &&
-          label.text == expectedText;
-
-        if (!passed)
-        {
-          failures++;
-
-          AstraLog.Warning(
-            $"FAIL | Label: {label.text} | " +
-            $"Expected: {expectedText} | " +
-            $"RA: {coord.RightAscensionHours:F6}h | " +
-            $"Dec: {coord.DeclinationDegrees:F6}° | " +
-            $"RA error: {raError:E3} | " +
-            $"Dec error: {decError:E3} | " +
-            $"Radius error: {radiusError:E3}"
-          );
-        }
-      }
-
-      AstraLog.Message(
-        $"SKY GRID LABEL VALIDATION\n" +
-        $"Labels: {labels.Count}\n" +
-        $"Passed: {labels.Count - failures}\n" +
-        $"Failed: {failures}\n" +
-        $"Maximum RA error: {maxRaError:E3}h\n" +
-        $"Maximum declination error: {maxDecError:E3}°\n" +
-        $"Maximum radius error: {maxRadiusError:E3}"
-      );
     }
   }
 }

@@ -7,7 +7,7 @@ using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Pulsars;
 using Verse;
 
-namespace Astralum.UI
+namespace Astralum.UI.Hover
 {
   public static class CelestialObjectHoverInfoLineCache
   {

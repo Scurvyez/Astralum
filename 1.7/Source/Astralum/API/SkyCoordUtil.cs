@@ -134,39 +134,5 @@ namespace Astralum.API
     {
       return Mathf.FloorToInt((value - wholeUnits) * 60f);
     }
-    
-    public static void DebugValidateCoordinates()
-    {
-      Vector3[] directions =
-      {
-        Vector3.right,
-        Vector3.forward,
-        Vector3.left,
-        Vector3.back,
-        Vector3.up,
-        Vector3.down,
-        new Vector3(1f, 1f, 0f).normalized,
-        new Vector3(1f, 0f, 1f).normalized,
-        new Vector3(-1f, -1f, -1f).normalized
-      };
-
-      foreach (Vector3 original in directions)
-      {
-        SkyCoord coordinate = DirectionToSkyCoord(original);
-        Vector3 reconstructed = SkyCoordToDirection(coordinate);
-
-        float error = Vector3.Distance(original, reconstructed);
-        bool passed = error < 1e-5f;
-
-        Log.Message(
-          $"[Astralum] {(passed ? "PASS" : "FAIL")} | " +
-          $"Direction: {original.ToString("F6")} | " +
-          $"RA: {coordinate.RightAscensionHours:F4}h | " +
-          $"Dec: {coordinate.DeclinationDegrees:F4}° | " +
-          $"Reconstructed: {reconstructed.ToString("F6")} | " +
-          $"Error: {error:E3}"
-        );
-      }
-    }
   }
 }

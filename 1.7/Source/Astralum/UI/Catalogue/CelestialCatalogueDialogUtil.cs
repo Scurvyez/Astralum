@@ -2,7 +2,7 @@
 using RimWorld.Planet;
 using Verse;
 
-namespace Astralum.UI
+namespace Astralum.UI.Catalogue
 {
   public static class CelestialCatalogueDialogUtil
   {
@@ -23,13 +23,12 @@ namespace Astralum.UI
       Find.WindowStack.Add(_window);
     }
     
-    private static void Close()
+    public static void Close()
     {
-      if (_window == null)
-        return;
-      
-      _window.Close(false);
+      Dialog_CelestialCatalogue window = _window;
       _window = null;
+
+      window?.Close(false);
     }
     
     private static bool ShouldShow(bool requirePlaying)

@@ -2,10 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using Astralum.Astronomy;
+using Astralum.Astronomy.ShootingStars;
 using Astralum.DefOfs;
 using Astralum.Materials;
 using Astralum.Settings;
 using Astralum.UI;
+using Astralum.UI.Catalogue;
+using Astralum.UI.Hover;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -107,7 +111,7 @@ namespace Astralum.Harmony
     private static void PatchMemoryUtility(HarmonyLib.Harmony harmony)
     {
       MethodInfo clearAllMapsAndWorld = HarmonyPatchesUtil.Method(typeof(MemoryUtility), 
-        "ClearAllMapsAndWorld", "Clear all custom Unity Materials patch");
+        "ClearAllMapsAndWorld", "Clear Astralum world resources patch");
       
       if (HarmonyPatchesUtil.Missing(clearAllMapsAndWorld))
         return;
@@ -262,6 +266,17 @@ namespace Astralum.Harmony
     
     public static void MemoryUtility_ClearAllMapsAndWorld_Postfix()
     {
+      // release world-specific UI state before destroying materials
+      CelestialCatalogueDialogUtil.Close();
+      CelestialCatalogueCameraUtil.StopAnimation();
+      CelestialCatalogueFocusVisualUtil.Clear();
+
+      // clear transient celestial data
+      CelestialObjectInteractionRegistry.Clear();
+      CelestialObjectHoverInfoLineCache.Clear();
+      ShootingStarManager.Clear();
+
+      // destroy world-specific materials
       LocalStarsMatsUtil.Clear();
       BlackHoleMatsUtil.Clear();
       ConstellationsMatsUtil.Clear();

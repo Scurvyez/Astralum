@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Astralum.UI
+namespace Astralum.UI.Hover
 {
   public readonly struct CelestialObjectHoverInfoLine
   {

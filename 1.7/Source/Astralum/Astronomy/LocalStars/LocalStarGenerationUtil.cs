@@ -20,42 +20,39 @@ namespace Astralum.Astronomy.LocalStars
     public static void EnsureGenerated()
     {
       WorldComponent_CelestialObjectDataCache data = LocalStarDataUtil.Data;
-      
-      if (data == null)
-        return;
-      
-      if (!data.HasGeneratedLocalStars)
-      {
-        Rand.PushState();
 
-        try
-        {
-          Rand.Seed = Find.World.info.Seed ^ 0x57A410CA;
-          GenerateAndSave(data);
-        }
-        finally
-        {
-          Rand.PopState();
-        }
+      if (data == null || data.HasGeneratedLocalStars)
+        return;
+
+      Rand.PushState();
+
+      try
+      {
+        Rand.Seed = Find.World.info.Seed ^ 0x57A410CA;
+        GenerateAndSave(data);
+      }
+      finally
+      {
+        Rand.PopState();
       }
 
-      EnsurePhysicalSystemGenerated(data);
+      GeneratePhysicalSystem(data);
     }
     
-    private static void EnsurePhysicalSystemGenerated(WorldComponent_CelestialObjectDataCache data)
+    private static void GeneratePhysicalSystem(WorldComponent_CelestialObjectDataCache data)
     {
-      if (data.HasSavedPhysicalSystem)
-        return;
-
       string systemId = $"localsystem_{Find.World.info.seedString}";
 
-      PhysicalStellarSystem system = PhysicalStellarSystemGenerator.Generate(systemId, data.LocalStars,
-          Find.World.info.Seed, new AstronomicalEpoch(0L));
+      PhysicalStellarSystem system = PhysicalStellarSystemGenerator.Generate(
+          systemId,
+          data.LocalStars,
+          Find.World.info.Seed,
+          new AstronomicalEpoch(0L));
 
       data.SetPhysicalSystem(system);
     }
     
-    public static void GenerateAndSave(WorldComponent_CelestialObjectDataCache data)
+    private static void GenerateAndSave(WorldComponent_CelestialObjectDataCache data)
     {
       data.ClearLocalStars();
       
@@ -67,10 +64,9 @@ namespace Astralum.Astronomy.LocalStars
       for (int i = 0; i < starCount; i++)
       {
         string id = $"localstar_{Find.World.info.seedString}_{i}";
-        float rotation = GenerateRenderRotation(i);
 
         SavedLocalStar star = LocalStarDataUtil.Create(id, systemCenter, BaseLocalStarRenderSize, 
-          rotation, systemName, i);
+          0f, systemName, i);
         data.LocalStars.Add(star);
       }
       
@@ -105,11 +101,6 @@ namespace Astralum.Astronomy.LocalStars
       system.outerSeparation = Rand.Range(1.6f, 2.5f); // tweak if stars too far apart
       
       return system;
-    }
-    
-    private static float GenerateRenderRotation(int index)
-    {
-      return 0f;
     }
     
     private static readonly SpectralClassWeight[] SpectralClassWeights =

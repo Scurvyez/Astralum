@@ -15,7 +15,7 @@ namespace Astralum.Astronomy.Physics.Persistence
   /// </summary>
   public sealed class SavedPhysicalStellarSystem : IExposable
   {
-    public const int CurrentSchemaVersion = 2;
+    public const int CurrentSchemaVersion = 1;
 
     public int schemaVersion;
     public string systemId;

@@ -28,10 +28,6 @@ namespace Astralum.WorldComponents
 
     public bool HasGeneratedLocalStars => !LocalStars.NullOrEmpty();
 
-    public bool HasSavedPhysicalSystem => LocalStarSystem?.HasPhysicalSystem == true;
-
-    public bool HasPhysicalSystem => PhysicalSystem != null;
-
     public bool HasGeneratedBlackHoles => !BlackHoles.NullOrEmpty();
     public bool HasGeneratedNebulae => !Nebulae.NullOrEmpty();
     public bool HasGeneratedPulsars => !Pulsars.NullOrEmpty();
@@ -58,48 +54,37 @@ namespace Astralum.WorldComponents
       if (LocalStarSystem == null)
         throw new InvalidOperationException("Cannot assign a physical system without a local star system.");
 
-      SavedPhysicalStellarSystem saved = SavedPhysicalStellarSystem.Capture(system);
-      PhysicalStellarSystem restored = saved.Restore(LocalStars);
+      LocalStarSystem.physicalSystem = SavedPhysicalStellarSystem.Capture(system);
 
-      // ensure the supplied runtime system agrees with the authoritative saved stellar masses
-      foreach (StellarBodyNode star in system.Stars)
-      {
-        if (restored.FindStar(star.StarId).MassSolar != star.MassSolar)
-        {
-          throw new InvalidOperationException($"Physical stellar mass does not match saved star " + $"'{star.StarId}'.");
-        }
-      }
+      PhysicalSystem = system;
 
-      // publish only after successful reconstruction
-      LocalStarSystem.physicalSystem = saved;
-      PhysicalSystem = restored;
-      
       InvalidateObservedState();
     }
 
     /// <summary>
     /// Reconstructs the runtime physical system from saved data. Returns false when no valid physical system is available.
     /// </summary>
-    public bool RebuildPhysicalSystem()
+    private void RebuildPhysicalSystem()
     {
       PhysicalSystem = null;
       InvalidateObservedState();
 
-      if (!HasSavedPhysicalSystem)
-        return false;
+      if (LocalStarSystem?.physicalSystem == null)
+      {
+        if (HasGeneratedLocalStars)
+          AstraLog.Error("Saved local stars have no physical stellar system.");
+
+        return;
+      }
 
       try
       {
         PhysicalSystem = LocalStarSystem.physicalSystem.Restore(LocalStars);
-
-        return true;
       }
-      catch (Exception exception) when (
-        exception is ArgumentException or InvalidOperationException or NotSupportedException or ArithmeticException)
+      catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or
+          NotSupportedException or ArithmeticException)
       {
         AstraLog.Error("Failed to reconstruct the physical stellar system:\n" + exception);
-
-        return false;
       }
     }
     

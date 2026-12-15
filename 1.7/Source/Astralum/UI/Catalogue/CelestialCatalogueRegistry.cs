@@ -8,7 +8,7 @@ using Astralum.Astronomy.Pulsars;
 using Astralum.Settings;
 using Verse;
 
-namespace Astralum.UI
+namespace Astralum.UI.Catalogue
 {
   public static class CelestialCatalogueRegistry
   {

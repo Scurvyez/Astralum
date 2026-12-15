@@ -1,10 +1,9 @@
-﻿using Astralum.API;
-using Astralum.Settings;
+﻿using Astralum.Settings;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
-namespace Astralum.UI
+namespace Astralum.UI.Catalogue
 {
   public static class CelestialCatalogueCameraUtil
   { 

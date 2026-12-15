@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Astralum.Astronomy.Illumination.Legacy;
 using Astralum.Astronomy.LocalStars;
 using Astralum.WorldComponents;
 using RimWorld.Planet;
@@ -114,7 +115,7 @@ namespace Astralum.API
     public static float VisibleFractionFor(SavedLocalStar star, List<SavedLocalStar> stars)
     {
       float visibleFraction = 1f;
-      Vector3 starPosition = LocalStarOrbitUtil.PositionFor(star);
+      Vector3 starPosition = LegacyLocalStarOrbitUtil.PositionFor(star);
       float starAngularRadius = AngularRadiusFor(star);
       
       for (int i = 0; i < stars.Count; i++)
@@ -129,7 +130,7 @@ namespace Astralum.API
         if (!IsInFrontOf(other, star))
           continue;
         
-        Vector3 otherPosition = LocalStarOrbitUtil.PositionFor(other);
+        Vector3 otherPosition = LegacyLocalStarOrbitUtil.PositionFor(other);
         float otherAngularRadius = AngularRadiusFor(other);
         float separation = AngularSeparation(starPosition, otherPosition);
         float coveredFraction = CoveredFraction(starAngularRadius, otherAngularRadius, separation);
@@ -169,13 +170,13 @@ namespace Astralum.API
     /// <returns>The angular radius in radians.</returns>
     private static float AngularRadiusFor(SavedLocalStar star)
     {
-      Vector3 position = LocalStarOrbitUtil.PositionFor(star);
+      Vector3 position = LegacyLocalStarOrbitUtil.PositionFor(star);
       float distance = position.magnitude;
       
       if (distance <= 0.0001f)
         return 0f;
       
-      float radius = LocalStarRenderUtil.PhotosphereRadiusFor(star);
+      float radius = LegacyLocalStarOrbitUtil.PhotosphereRadiusFor(star);
       
       return Mathf.Atan(radius / distance);
     }

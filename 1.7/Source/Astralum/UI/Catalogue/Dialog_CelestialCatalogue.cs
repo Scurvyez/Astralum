@@ -1,12 +1,13 @@
 ﻿using System.Collections.Generic;
 using Astralum.Astronomy;
 using Astralum.Settings;
+using Astralum.UI.Hover;
 using Astralum.WorldComponents;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
-namespace Astralum.UI
+namespace Astralum.UI.Catalogue
 {
   public class Dialog_CelestialCatalogue : Window
   {

@@ -3,6 +3,7 @@ using Astralum.API;
 using Astralum.Astronomy;
 using Astralum.Settings;
 using Astralum.UI;
+using Astralum.UI.Hover;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -19,6 +20,7 @@ namespace Astralum.WorldComponents
     private const float TooltipMousePosOffsetY = 16f;
     
     private readonly List<HoveredCelestialObject> _hoveredObjects = [];
+    private readonly List<CelestialObjectHoverInfoLine> _tooltipLines = new(32);
     
     public WorldComponent_CelestialObjectHover(World world) : base(world)
     {
@@ -70,7 +72,7 @@ namespace Astralum.WorldComponents
       }
       
       _hoveredObjects.Sort(static (a, b) 
-        => a.Distance.CompareTo(b.Distance));
+        => a.DistanceSquared.CompareTo(b.DistanceSquared));
       
       DrawTooltip();
     }
@@ -80,6 +82,8 @@ namespace Astralum.WorldComponents
     {
       _hoveredObjects.Clear();
 
+      Vector3 inertialHit = Quaternion.Inverse(observerRotation) * observerHit;
+
       for (int i = 0; i < objects.Count; i++)
       {
         CelestialObjectInteractionRegistry.HoverCelestialObject obj = objects[i];
@@ -87,19 +91,30 @@ namespace Astralum.WorldComponents
         if (!ShouldShowInfo(obj.Type))
           continue;
 
-        if (!CelestialSpatialUtil.TryResolve(obj.Type, obj.ID, obj.LocalSkyPos, obj.Size, observerRotation,
-              out var spatial))
+        Vector3 offset;
+        float renderSize;
+
+        if (obj.Type == CelestialObjectType.LocalStar)
+        {
+          if (!CelestialSpatialUtil.TryResolveLocalStar(obj.ID, out var spatial))
+            continue;
+
+          offset = observerHit - spatial.ObserverPosition;
+          renderSize = spatial.RenderSize;
+        }
+        else
+        {
+          offset = inertialHit - obj.LocalSkyPos;
+          renderSize = obj.Size;
+        }
+
+        float hoverRadius = Mathf.Max(MinHoverRadiusFor(obj.Type), renderSize * HoverRadiusMultiplierFor(obj.Type));
+        float distanceSquared = offset.sqrMagnitude;
+
+        if (distanceSquared > hoverRadius * hoverRadius)
           continue;
 
-        float hoverRadius = Mathf.Max(MinHoverRadiusFor(obj.Type),
-          spatial.RenderSize * HoverRadiusMultiplierFor(obj.Type));
-
-        float distance = Vector3.Distance(observerHit, spatial.ObserverPosition);
-
-        if (distance > hoverRadius)
-          continue;
-
-        _hoveredObjects.Add(new HoveredCelestialObject(obj, distance));
+        _hoveredObjects.Add(new HoveredCelestialObject(obj, distanceSquared));
       }
     }
     
@@ -141,7 +156,8 @@ namespace Astralum.WorldComponents
     
     private void DrawTooltip()
     {
-      List<CelestialObjectHoverInfoLine> lines = [];
+      List<CelestialObjectHoverInfoLine> lines = _tooltipLines;
+      lines.Clear();
       
       for (int i = 0; i < _hoveredObjects.Count; i++)
       {
@@ -234,17 +250,19 @@ namespace Astralum.WorldComponents
     private void ClearHoverState()
     {
       _hoveredObjects.Clear();
+      _tooltipLines.Clear();
     }
     
     private readonly struct HoveredCelestialObject
     {
       public readonly CelestialObjectInteractionRegistry.HoverCelestialObject HoverObject;
-      public readonly float Distance;
-      
-      public HoveredCelestialObject(CelestialObjectInteractionRegistry.HoverCelestialObject hoverObject, float distance)
+      public readonly float DistanceSquared;
+
+      public HoveredCelestialObject(CelestialObjectInteractionRegistry.HoverCelestialObject hoverObject,
+        float distanceSquared)
       {
         HoverObject = hoverObject;
-        Distance = distance;
+        DistanceSquared = distanceSquared;
       }
     }
   }

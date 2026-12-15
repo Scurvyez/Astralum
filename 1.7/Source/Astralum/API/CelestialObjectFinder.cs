@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Astralum.Astronomy;
 using Astralum.Astronomy.Constellations;
+using Astralum.Astronomy.Illumination.Legacy;
 using Astralum.Astronomy.LocalStars;
 using Astralum.WorldComponents;
 using RimWorld.Planet;
@@ -39,7 +40,7 @@ namespace Astralum.API
       
       Vector3 tileNormal = Find.WorldGrid.GetTileCenter(tile).normalized;
       Vector3 localSkyPosition = CurrentLocalSkyPositionFor(celestialObject);
-      Vector3 objectDirection = CelestialTransformUtil.CelestialToWorldSpace(localSkyPosition.normalized);
+      Vector3 objectDirection = LegacyCelestialTransformUtil.CelestialToWorldSpace(localSkyPosition.normalized);
       
       float dot = Mathf.Clamp(Vector3.Dot(tileNormal, objectDirection), -1f, 1f);
       
@@ -273,7 +274,7 @@ namespace Astralum.API
     public static Vector3 CurrentLocalSkyPositionFor(ICelestialObject celestialObject)
     {
       if (celestialObject is SavedLocalStar localStar)
-        return LocalStarOrbitUtil.PositionFor(localStar);
+        return LegacyLocalStarOrbitUtil.PositionFor(localStar);
       
       return celestialObject.LocalSkyPosition;
     }

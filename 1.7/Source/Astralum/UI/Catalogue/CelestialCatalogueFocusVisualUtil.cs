@@ -6,7 +6,7 @@ using Astralum.Astronomy.Nebulae;
 using Astralum.Astronomy.Pulsars;
 using Astralum.Materials;
 
-namespace Astralum.UI
+namespace Astralum.UI.Catalogue
 {
   public static class CelestialCatalogueFocusVisualUtil
   {

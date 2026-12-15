@@ -1,6 +1,7 @@
 ﻿using Astralum.Astronomy;
 using Astralum.Astronomy.BlackHoles;
 using Astralum.Astronomy.Constellations;
+using Astralum.Astronomy.Illumination.Legacy;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Nebulae;
 using Astralum.Astronomy.Pulsars;
@@ -46,7 +47,7 @@ namespace Astralum.API
         CelestialObjectType.LocalStar,
         localStar.Id,
         localStar.DisplayName,
-        LocalStarOrbitUtil.PositionFor(localStar));
+        LegacyLocalStarOrbitUtil.PositionFor(localStar));
     }
     
     /// <summary>
