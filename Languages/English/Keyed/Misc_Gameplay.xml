@@ -17,6 +17,8 @@
   <Astra_EnableLocalStarInfoToggleLabel>Show Astralum local star info window.</Astra_EnableLocalStarInfoToggleLabel>
   <Astra_DisableCelestialNamingWindowToggleLabel>Hide Astralum celestial naming window.</Astra_DisableCelestialNamingWindowToggleLabel>
   <Astra_EnableCelestialNamingWindowToggleLabel>Show Astralum celestial naming window.</Astra_EnableCelestialNamingWindowToggleLabel>
+  <Astra_EnableLocalStarTrajectoriesToggleLabel>Show Astralum stellar trajectories</Astra_EnableLocalStarTrajectoriesToggleLabel>
+  <Astra_DisableLocalStarTrajectoriesToggleLabel>Hide Astralum stellar trajectories</Astra_DisableLocalStarTrajectoriesToggleLabel>
 
   <!-- UI / GUI -->
   <Astra_UI_CelestialOverview>Celestial Overview</Astra_UI_CelestialOverview>

@@ -168,6 +168,7 @@ namespace Astralum.Harmony
       
       // displayed sequentially in order of addition
       HarmonyPatchesUtil.AddSkyGridToggle(row);
+      HarmonyPatchesUtil.AddLocalStarTrajectoriesToggle(row);
       HarmonyPatchesUtil.AddLocalStarInfoToggle(row);
       HarmonyPatchesUtil.AddConstellationLinesToggle(row);
       HarmonyPatchesUtil.AddBlackHoleInfoToggle(row);

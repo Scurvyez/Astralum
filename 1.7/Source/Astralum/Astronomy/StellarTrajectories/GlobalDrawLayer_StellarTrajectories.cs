@@ -1,6 +1,8 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using Astralum.API;
 using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.Physics;
 using Astralum.Astronomy.Physics.Observation;
 using Astralum.Astronomy.StellarTrajectories.Geometry;
 using Astralum.Materials;
@@ -13,6 +15,9 @@ namespace Astralum.Astronomy.StellarTrajectories
 {
   public class GlobalDrawLayer_StellarTrajectories : WorldDrawLayerBase
   {
+    private const float OpenTrajectoryEndpointFade = 0.15f;
+    private const double MinimumClosureTangentDot = 0.984807753012208d;
+    
     private readonly StellarTrajectoryCache trajectoryCache = new();
 
     private readonly StellarTrajectoryGeometryOptions geometryOptions =
@@ -26,6 +31,8 @@ namespace Astralum.Astronomy.StellarTrajectories
 
     protected override Quaternion Rotation => observerRotation;
 
+    public override bool Visible => base.Visible && CelestialDisplaySettings.DrawLocalStarTrajectories;
+    
     public override void Render()
     {
       if (!AstraSettings.OverrideVanillaSun)
@@ -96,6 +103,11 @@ namespace Astralum.Astronomy.StellarTrajectories
 
         if (material == null)
           continue;
+        
+        bool isClosed = IsTrajectoryClosed(stellarGeometry.SourceTrajectory,
+          geometryOptions.RibbonWidthRadians * 0.5d);
+
+        material.SetFloat(InternalShaderPropertyIds.EndpointFade, isClosed ? 0f : OpenTrajectoryEndpointFade);
 
         for (int j = 0; j < stellarGeometry.ChunkCount; j++)
         {
@@ -150,6 +162,40 @@ namespace Astralum.Astronomy.StellarTrajectories
       {
         subMesh.tris.Add(vertexOffset + chunk.Triangles[i]);
       }
+    }
+    
+    private static bool IsTrajectoryClosed(StellarTrajectory trajectory, double closureToleranceRadians)
+    {
+      if (trajectory.SampleCount < 3)
+        return false;
+
+      AstronomicalVector3 first = trajectory.FirstSample.InertialDirection;
+      AstronomicalVector3 last = trajectory.LastSample.InertialDirection;
+
+      double endpointSeparation = Math.Atan2(
+        AstronomicalVector3.Cross(first, last).Magnitude,
+        AstronomicalVector3.Dot(first, last));
+
+      if (endpointSeparation > closureToleranceRadians)
+        return false;
+
+      AstronomicalVector3 next = trajectory.Samples[1].InertialDirection;
+      AstronomicalVector3 previous = trajectory.Samples[trajectory.SampleCount - 2].InertialDirection;
+
+      AstronomicalVector3 startTangent = next - first * AstronomicalVector3.Dot(next, first);
+      AstronomicalVector3 endTangent = last * AstronomicalVector3.Dot(previous, last) - previous;
+
+      // compare both tangents in the first endpoint's tangent plane
+      endTangent -= first * AstronomicalVector3.Dot(endTangent, first);
+
+      if (startTangent.SqrMagnitude <= 1e-24d || endTangent.SqrMagnitude <= 1e-24d)
+      {
+        return false;
+      }
+
+      double tangentAlignment = AstronomicalVector3.Dot(startTangent.Normalized, endTangent.Normalized);
+
+      return tangentAlignment >= MinimumClosureTangentDot;
     }
 
     private void ClearTrajectoryResources()

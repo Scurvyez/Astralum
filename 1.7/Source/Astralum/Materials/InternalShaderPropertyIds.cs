@@ -52,6 +52,7 @@ namespace Astralum.Materials
 
     public static readonly int MainTex = Shader.PropertyToID("_MainTex");
     public static readonly int LineColor =  Shader.PropertyToID("_LineColor");
+    public static readonly int EndpointFade = Shader.PropertyToID("_EndpointFade");
     public static readonly int BlurStrength = Shader.PropertyToID("_BlurStrength");
 
     #endregion

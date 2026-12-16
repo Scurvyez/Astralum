@@ -12,7 +12,7 @@ namespace Astralum.Materials
     private static readonly Dictionary<string, Material> MaterialsById = [];
     private static readonly Dictionary<string, Material> TrajectoryMaterialsById = [];
 
-    private const float TrajectoryOpacity = 0.25f;
+    private const float TrajectoryOpacity = 0.75f;
     
     public static Material For(SavedLocalStar star)
     {

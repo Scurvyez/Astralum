@@ -7,7 +7,7 @@
     public static bool ShowLocalStarInfo;
     public static bool DrawPulsarInfo;
     public static bool DrawSkyCoordGrid;
-    
+    public static bool DrawLocalStarTrajectories;
     public static bool ShowCatalogueWindow;
 
     private static bool _lastDrawSkyCoordGrid;
@@ -26,6 +26,7 @@
       ShowLocalStarInfo = false;
       DrawPulsarInfo = false;
       DrawSkyCoordGrid = false;
+      DrawLocalStarTrajectories = false;
 
       _lastDrawSkyCoordGrid = false;
     }

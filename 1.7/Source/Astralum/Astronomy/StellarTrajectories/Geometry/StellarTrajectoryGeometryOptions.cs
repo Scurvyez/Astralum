@@ -4,7 +4,7 @@ namespace Astralum.Astronomy.StellarTrajectories.Geometry
 {
   public sealed class StellarTrajectoryGeometryOptions : IEquatable<StellarTrajectoryGeometryOptions>
   {
-    public const double DefaultRibbonWidthDegrees = 0.12d;
+    public const double DefaultRibbonWidthDegrees = 0.16d;
 
     public const double DefaultMinimumAngularSeparationDegrees = 0.0001d;
 

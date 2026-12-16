@@ -348,5 +348,19 @@ namespace Astralum.Harmony
       if (enabled != SiderealCameraUtil.Enabled)
         SiderealCameraUtil.SetEnabled(enabled);
     }
+    
+    public static void AddLocalStarTrajectoriesToggle(WidgetRow row)
+    {
+      string tooltip = CelestialDisplaySettings.DrawLocalStarTrajectories
+        ? "Astra_DisableLocalStarTrajectoriesToggleLabel".Translate()
+        : "Astra_EnableLocalStarTrajectoriesToggleLabel".Translate();
+
+      row.ToggleableIcon(
+        ref CelestialDisplaySettings.DrawLocalStarTrajectories,
+        UIMatsUtil.ShowLocalStarTrajectoriesIcon,
+        tooltip,
+        SoundDefOf.Mouseover_ButtonToggle
+      );
+    }
   }
 }

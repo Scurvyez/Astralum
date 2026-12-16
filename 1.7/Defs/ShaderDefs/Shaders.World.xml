@@ -146,7 +146,9 @@
       <vertexShaderFileName>Skybox.vert.glsl</vertexShaderFileName>
       <fragmentShaderFileName>Astra_StellarTrajectory01.frag.glsl</fragmentShaderFileName>
       <useTexture>false</useTexture>
-      <blendMode>Additive</blendMode>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
       <transparent>true</transparent>
       <depthTest>false</depthTest>
       <depthWrite>false</depthWrite>
