@@ -8,6 +8,7 @@ using Astralum.Astronomy.Constellations;
 using Astralum.Astronomy.Nebulae;
 using Astralum.Debugging;
 using Astralum.Materials;
+using Astralum.UI;
 using Astralum.WorldComponents;
 using HarmonyLib;
 using RimWorld;
@@ -317,7 +318,7 @@ namespace Astralum.Harmony
     
     public static void AddLocalStarInfoToggle(WidgetRow row)
     {
-      string localStarInfoTooltip = CelestialDisplaySettings.ShowCatalogueWindow
+      string localStarInfoTooltip = CelestialDisplaySettings.ShowLocalStarInfo
         ? "Astra_DisableLocalStarInfoToggleLabel".Translate()
         : "Astra_EnableLocalStarInfoToggleLabel".Translate();
       
@@ -327,6 +328,25 @@ namespace Astralum.Harmony
         localStarInfoTooltip,
         SoundDefOf.Mouseover_ButtonToggle
       );
+    }
+
+    public static void AddSiderealCameraToggle(WidgetRow row)
+    {
+      bool enabled = SiderealCameraUtil.Enabled;
+
+      string siderealCameraTooltip = enabled
+        ? "Astra_DisableSiderealCameraToggleLabel".Translate()
+        : "Astra_EnableSiderealCameraToggleLabel".Translate();
+
+      row.ToggleableIcon(
+        ref enabled,
+        UIMatsUtil.SiderealCameraIcon,
+        siderealCameraTooltip,
+        SoundDefOf.Mouseover_ButtonToggle
+      );
+
+      if (enabled != SiderealCameraUtil.Enabled)
+        SiderealCameraUtil.SetEnabled(enabled);
     }
   }
 }

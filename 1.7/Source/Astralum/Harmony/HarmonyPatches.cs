@@ -36,6 +36,7 @@ namespace Astralum.Harmony
       PatchMemoryUtility(harmony);
       PatchGlobalDrawLayerSun(harmony);
       PatchGlobalDrawLayerStars(harmony);
+      PatchWorldCameraDriver(harmony);
     }
     
     private static void PatchWorldInterfaceOnGUI(HarmonyLib.Harmony harmony)
@@ -143,6 +144,17 @@ namespace Astralum.Harmony
       harmony.Patch(regenerate,
         prefix: new HarmonyMethod(typeof(HarmonyPatches), nameof(GlobalDrawLayer_Stars_Regenerate_Prefix)));
     }
+    
+    private static void PatchWorldCameraDriver(HarmonyLib.Harmony harmony)
+    {
+      MethodInfo update = HarmonyPatchesUtil.Method(typeof(WorldCameraDriver),
+        "Update", "Sidereal camera tracking patch");
+
+      if (HarmonyPatchesUtil.Missing(update))
+        return;
+
+      harmony.Patch(update, prefix: new HarmonyMethod(typeof(HarmonyPatches), nameof(WorldCameraDriver_Update_Prefix)));
+    }
 
     public static void WorldInterface_WorldInterfaceOnGUI_Postfix()
     {
@@ -160,6 +172,7 @@ namespace Astralum.Harmony
       HarmonyPatchesUtil.AddConstellationLinesToggle(row);
       HarmonyPatchesUtil.AddBlackHoleInfoToggle(row);
       HarmonyPatchesUtil.AddPulsarInfoToggle(row);
+      HarmonyPatchesUtil.AddSiderealCameraToggle(row);
     }
     
     public static IEnumerable<Gizmo> WorldGrid_GetGizmos_Postfix(IEnumerable<Gizmo> __result)
@@ -267,9 +280,11 @@ namespace Astralum.Harmony
     public static void MemoryUtility_ClearAllMapsAndWorld_Postfix()
     {
       // release world-specific UI state before destroying materials
+      CelestialCatalogueInspectorUtil.Close();
       CelestialCatalogueDialogUtil.Close();
       CelestialCatalogueCameraUtil.StopAnimation();
       CelestialCatalogueFocusVisualUtil.Clear();
+      SiderealCameraUtil.Reset();
 
       // clear transient celestial data
       CelestialObjectInteractionRegistry.Clear();
@@ -300,6 +315,11 @@ namespace Astralum.Harmony
       
       __result = Array.Empty<object>();
       return false;
+    }
+    
+    public static void WorldCameraDriver_Update_Prefix(WorldCameraDriver __instance)
+    {
+      SiderealCameraUtil.Update(__instance);
     }
   }
 }

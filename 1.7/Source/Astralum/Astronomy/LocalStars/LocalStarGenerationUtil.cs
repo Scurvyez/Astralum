@@ -57,7 +57,8 @@ namespace Astralum.Astronomy.LocalStars
       data.ClearLocalStars();
       
       string systemName = StellarNamingUtil.GenerateSystemName();
-      int starCount = GenerateStarCount();
+      //int starCount = GenerateStarCount();
+      int starCount = 3; // TODO: change back before release!!!
 
       Vector3 systemCenter = Vector3.forward * CelestialObjectDataUtil.SkyDistance;
       

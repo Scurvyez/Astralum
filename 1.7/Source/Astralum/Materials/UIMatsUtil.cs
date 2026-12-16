@@ -15,5 +15,6 @@ namespace Astralum.Materials
     public static readonly Texture2D ShowPulsarInfoIcon = ContentFinder<Texture2D>.Get("UI/Icons/ShowPulsarInfo");
     public static readonly Texture2D ShowConstellationLinesIcon = ContentFinder<Texture2D>.Get("UI/Icons/ShowConstellationLines");
     public static readonly Texture2D ShowSkyGridIcon = ContentFinder<Texture2D>.Get("UI/Icons/ShowSkyGrid");
+    public static readonly Texture2D SiderealCameraIcon = ContentFinder<Texture2D>.Get("UI/Icons/SiderealCamera");
   }
 }

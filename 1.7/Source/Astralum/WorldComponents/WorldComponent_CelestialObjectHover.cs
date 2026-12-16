@@ -2,23 +2,17 @@
 using Astralum.API;
 using Astralum.Astronomy;
 using Astralum.Settings;
-using Astralum.UI;
 using Astralum.UI.Hover;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
+using HoverLine = Astralum.UI.Hover.CelestialObjectHoverInfoLine;
+
 namespace Astralum.WorldComponents
 {
   public class WorldComponent_CelestialObjectHover : WorldComponent
   {
-    private const float TooltipPaddingX = 12f;
-    private const float TooltipPaddingY = 8f;
-    private const float TooltipMinWidth = 48f;
-    private const float TooltipMinHeight = 24f;
-    private const float TooltipMousePosOffsetX = 32f;
-    private const float TooltipMousePosOffsetY = 16f;
-    
     private readonly List<HoveredCelestialObject> _hoveredObjects = [];
     private readonly List<CelestialObjectHoverInfoLine> _tooltipLines = new(32);
     
@@ -156,45 +150,16 @@ namespace Astralum.WorldComponents
     
     private void DrawTooltip()
     {
-      List<CelestialObjectHoverInfoLine> lines = _tooltipLines;
-      lines.Clear();
-      
+      _tooltipLines.Clear();
+
       for (int i = 0; i < _hoveredObjects.Count; i++)
       {
         CelestialObjectInteractionRegistry.HoverCelestialObject obj = _hoveredObjects[i].HoverObject;
-        AddHoverLines(obj, lines);
+
+        AddHoverLines(obj, _tooltipLines);
       }
-      
-      if (lines.NullOrEmpty())
-        return;
-      
-      Vector2 mousePos = Event.current.mousePosition;
-      Vector2 tooltipPos = mousePos + new Vector2(TooltipMousePosOffsetX, TooltipMousePosOffsetY);
-      Text.Font = GameFont.Small;
-      Text.Anchor = TextAnchor.UpperLeft;
-      float lineHeight = Text.LineHeight;
-      float width = TooltipMinWidth;
-      
-      for (int i = 0; i < lines.Count; i++)
-      {
-        Vector2 textSize = Text.CalcSize(lines[i].Text);
-        width = Mathf.Max(width, textSize.x + TooltipPaddingX * 2f);
-      }
-      
-      float height = Mathf.Max(TooltipMinHeight, lines.Count * lineHeight + TooltipPaddingY * 2f);
-      Rect rect = new(tooltipPos.x, tooltipPos.y, width, height);
-      Widgets.DrawMenuSection(rect);
-      float y = rect.y + TooltipPaddingY;
-      
-      for (int i = 0; i < lines.Count; i++)
-      {
-        Rect lineRect = new(rect.x + TooltipPaddingX, y, rect.width - TooltipPaddingX * 2f, lineHeight);
-        DrawTooltipLine(lineRect, lines[i]);
-        y += lineHeight;
-      }
-      
-      Text.Anchor = TextAnchor.UpperLeft;
-      GUI.color = Color.white;
+
+      CelestialObjectHoverRenderer.Draw(_tooltipLines, Event.current.mousePosition);
     }
     
     private static void AddHoverLines(CelestialObjectInteractionRegistry.HoverCelestialObject obj,
@@ -206,45 +171,12 @@ namespace Astralum.WorldComponents
         return;
 
       if (lines.Count > 0)
-        lines.Add(new CelestialObjectHoverInfoLine(string.Empty));
+        lines.Add(HoverLine.Separator());
 
       lines.AddRange(objectLines);
 
       if (obj.Type == CelestialObjectType.LocalStar)
-        AddDynamicLocalStarLines(obj.ID, lines);
-    }
-    
-    private static void AddDynamicLocalStarLines(string starId, List<CelestialObjectHoverInfoLine> lines)
-    {
-      if (!CelestialSpatialUtil.TryResolveLocalStar(starId, out var spatial))
-        return;
-
-      Vector3 direction = spatial.InertialPosition.normalized;
-      SkyCoord coord = SkyCoordUtil.DirectionToSkyCoord(direction);
-
-      lines.Add(new CelestialObjectHoverInfoLine("Astra_Objects_Region".Translate() + $" {SkyCoordUtil.SkyHemisphere(direction)}"));
-      lines.Add(new CelestialObjectHoverInfoLine("Astra_Objects_RightAscension".Translate() + $" {SkyCoordUtil.FormatRightAscension(coord.RightAscensionHours)}"));
-      lines.Add(new CelestialObjectHoverInfoLine("Astra_Objects_Declination".Translate() + $" {SkyCoordUtil.FormatDeclination(coord.DeclinationDegrees)}"));
-    }
-    
-    private static void DrawTooltipLine(Rect rect, CelestialObjectHoverInfoLine line)
-    {
-      if (line.SwatchColor == null)
-      {
-        Widgets.Label(rect, line.Text);
-        return;
-      }
-      
-      const float swatchSize = 12f;
-      const float swatchGap = 6f;
-      
-      Rect labelRect = new(rect.x, rect.y, rect.width - swatchSize - swatchGap, rect.height);
-      Rect swatchRect = new(rect.xMax - swatchSize, rect.y + (rect.height - swatchSize) 
-        / 2f, swatchSize, swatchSize);
-      
-      Widgets.Label(labelRect, line.Text);
-      Widgets.DrawBoxSolid(swatchRect, line.SwatchColor.Value);
-      Widgets.DrawBox(swatchRect);
+        CelestialObjectHoverDynamicInfoUtil.AddLocalStarLines(obj.ID, lines);
     }
     
     private void ClearHoverState()

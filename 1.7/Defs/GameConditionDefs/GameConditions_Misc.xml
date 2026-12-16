@@ -12,7 +12,7 @@
   <GameConditionDef>
     <defName>Astra_LocalStarEclipse</defName>
     <label>stellar eclipse</label>
-    <description>One or more local stars are partially or completely obscured by another local star.</description>
+    <description>One or more local stars are visibly obscured by another local star. This astronomical event is purely informational and does not affect lighting, temperature, or gameplay.</description>
     <conditionClass>Astralum.GameConditions.GameCondition_LocalStarEclipse</conditionClass>
     <canBePermanent>true</canBePermanent>
   </GameConditionDef>
