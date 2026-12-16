@@ -10,6 +10,9 @@ namespace Astralum.Materials
   public static class LocalStarsMatsUtil
   {
     private static readonly Dictionary<string, Material> MaterialsById = [];
+    private static readonly Dictionary<string, Material> TrajectoryMaterialsById = [];
+
+    private const float TrajectoryOpacity = 0.25f;
     
     public static Material For(SavedLocalStar star)
     {
@@ -25,6 +28,36 @@ namespace Astralum.Materials
       MaterialsById[star.Id] = material;
       
       return material;
+    }
+    
+    public static Material TrajectoryFor(SavedLocalStar star)
+    {
+      if (star == null)
+        return null;
+
+      if (TrajectoryMaterialsById.TryGetValue(star.Id, out Material material) && material != null)
+      {
+        return material;
+      }
+
+      material = new Material(InternalDefOf.Astra_StellarTrajectory01.Shader)
+      {
+        name = $"Astralum_StellarTrajectory01_{star.Id}"
+      };
+
+      ApplyTrajectoryProperties(material, star);
+      Object.DontDestroyOnLoad(material);
+      TrajectoryMaterialsById[star.Id] = material;
+
+      return material;
+    }
+    
+    private static void ApplyTrajectoryProperties(Material material, SavedLocalStar star)
+    {
+      Color color = star.chromaticity;
+      color.a = TrajectoryOpacity;
+
+      material.SetColor(InternalShaderPropertyIds.LineColor, color);
     }
     
     private static Material CreateMaterial(SavedLocalStar star)
@@ -71,21 +104,32 @@ namespace Astralum.Materials
         if (material != null)
           Object.Destroy(material);
       }
-      
+
       MaterialsById.Clear();
+
+      foreach (Material material in TrajectoryMaterialsById.Values)
+      {
+        if (material != null)
+          Object.Destroy(material);
+      }
+
+      TrajectoryMaterialsById.Clear();
     }
     
     public static void Refresh(SavedLocalStar star)
     {
       if (star == null)
         return;
-      
-      if (!MaterialsById.TryGetValue(star.Id, out Material material))
+
+      if (MaterialsById.TryGetValue(star.Id, out Material material) && material != null)
       {
-        return;
+        ApplyStarProperties(material, star);
       }
-      
-      ApplyStarProperties(material, star);
+
+      if (TrajectoryMaterialsById.TryGetValue(star.Id, out Material trajectoryMaterial) && trajectoryMaterial != null)
+      {
+        ApplyTrajectoryProperties(trajectoryMaterial, star);
+      }
     }
     
     public static void SetFocused(SavedLocalStar localStar, bool focused)

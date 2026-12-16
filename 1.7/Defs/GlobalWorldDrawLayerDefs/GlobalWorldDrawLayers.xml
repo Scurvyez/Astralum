@@ -262,6 +262,12 @@
     <worldDrawLayer>Astralum.Astronomy.SkyGrid.GlobalDrawLayer_SkyCoordinateGrid</worldDrawLayer>
   </GlobalWorldDrawLayerDef>
 
+  <!-- stellar trajectories -->
+  <GlobalWorldDrawLayerDef>
+    <defName>Astra_StellarTrajectories</defName>
+    <worldDrawLayer>Astralum.Astronomy.StellarTrajectories.GlobalDrawLayer_StellarTrajectories</worldDrawLayer>
+  </GlobalWorldDrawLayerDef>
+
   <!-- pulsars -->
   <GlobalWorldDrawLayerDef>
     <defName>Astra_Pulsars</defName>

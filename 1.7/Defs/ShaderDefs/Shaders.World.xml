@@ -141,6 +141,21 @@
   </ShaderDef>
 
   <ShaderDef>
+    <defName>Astra_StellarTrajectory01</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Skybox.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Astra_StellarTrajectory01.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <blendMode>Additive</blendMode>
+      <transparent>true</transparent>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <renderQueue>1015</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
     <defName>Astra_Aurora01</defName>
     <shaderProgram>
       <vertexShaderFileName>Astra_Aurora01.vert.glsl</vertexShaderFileName>

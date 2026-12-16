@@ -45,6 +45,7 @@ namespace Astralum.DefOfs
     public static ShaderDef Astra_LocalStar01;
     public static ShaderDef Astra_ShootingStar01;
     public static ShaderDef Astra_SkyCoordinateGrid01;
+    public static ShaderDef Astra_StellarTrajectory01;
     public static ShaderDef Astra_Aurora01;
 
     #endregion

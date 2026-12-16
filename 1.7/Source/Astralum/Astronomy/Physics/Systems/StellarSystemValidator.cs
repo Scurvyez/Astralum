@@ -97,7 +97,7 @@ namespace Astralum.Astronomy.Physics.Systems
 
     private sealed class ValidationContext
     {
-      private readonly List<StellarSystemValidationIssue> issues = new();
+      private readonly List<StellarSystemValidationIssue> issues = [];
       private readonly Dictionary<string, StellarNode> nodesById = new(StringComparer.Ordinal);
       private readonly HashSet<string> starIds = new(StringComparer.Ordinal);
       private readonly HashSet<StellarNode> visitedNodes = new(new NodeReferenceComparer());

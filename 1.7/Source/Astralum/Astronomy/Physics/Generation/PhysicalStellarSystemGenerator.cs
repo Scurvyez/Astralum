@@ -15,6 +15,7 @@ namespace Astralum.Astronomy.Physics.Generation
   public static class PhysicalStellarSystemGenerator
   {
     private const int PhysicalGenerationSeedSalt = 0x4B45504C;
+    private const int OrbitalOrientationSeedSalt = 0x4F524254;
 
     private const double BinaryCircumbinaryProbability = 0.30d;
     private const double TripleCircumbinaryProbability = 0.30d;
@@ -30,8 +31,22 @@ namespace Astralum.Astronomy.Physics.Generation
 
     private const double MaximumSeparationFactor = 3d;
     private const double MaximumOrbitalSpeedFraction = 0.01d;
-    
+
     private const double MaximumObserverObliquityRadians = 35d * AstronomicalConstants.DegreesToRadians;
+
+    private const double DegreesToRadians = Math.PI / 180d;
+
+    // stellar orbital plane settings
+    // based on Andrei Tokovinin's 2026 examination 278 hierarchical triple systems
+    private const double StellarInclinationSigma = 20d * DegreesToRadians;
+    private const double MaximumStellarMutualInclination = 35d * DegreesToRadians;
+    private const double CircumstellarInclinationSigma = 10d * DegreesToRadians;
+    private const double MaximumCircumstellarMutualInclination = 30d * DegreesToRadians;
+    private const double CircumbinaryInclinationSigma = 2d * DegreesToRadians;
+    private const double MaximumCircumbinaryMutualInclination = 8d * DegreesToRadians;
+    private const double MaximumPairwiseMutualInclination = MaximumStellarMutualInclination;
+    
+    private const int MaximumOrientationAttempts = 16;
 
     private static T WithGenerationSeed<T>(int seed, Func<T> generate)
     {
@@ -304,7 +319,7 @@ namespace Astralum.Astronomy.Physics.Generation
       minimumPeriapsisAU = Math.Max(minimumPeriapsisAU,
         MinimumHierarchySeparationAU(Math.Max(extentAB, innerApoapsisAU), massAB, massC) + extentC);
 
-      minimumPeriapsisAU = Math.Max(minimumPeriapsisAU, 
+      minimumPeriapsisAU = Math.Max(minimumPeriapsisAU,
         MinimumHierarchySeparationAU(extentC, massC, massAB) + extentAB);
 
       // protect an observer orbit around an individual member of AB from the distant outer companion
@@ -318,16 +333,19 @@ namespace Astralum.Astronomy.Physics.Generation
           MinimumHierarchySeparationAU(observerApoapsisAU, hostMass, massC) + extentAB + extentC);
       }
 
-      return GenerateOrbit(0d, 
+      return GenerateOrbit(0d,
         minimumPeriapsisAU, massAB + massC, MaximumStellarEccentricity,
         inclinationRadians, ascendingNodeRadians);
     }
-    
+
     private static (StellarNode Root, PlanetaryOrbitalData Planet) GenerateOrbitalSystem(StellarBodyNode[] bodies,
-        double[] radiiAU, string hostNodeId)
+      double[] radiiAU, string hostNodeId, int seed)
     {
       double inclination = SampleIsotropicInclination();
       double ascendingNode = SampleAngleRadians();
+
+      var orientations = GenerateOrbitalOrientations(bodies.Length, hostNodeId,
+        inclination, ascendingNode, seed);
 
       KeplerianOrbitalElements observerOrbit = null;
       KeplerianOrbitalElements innerOrbit = null;
@@ -336,29 +354,29 @@ namespace Astralum.Astronomy.Physics.Generation
       // circumstellar observer orbits must exist before generating any enclosing stellar orbits
       if (hostNodeId != "node_ab")
       {
-        int hostIndex = hostNodeId[hostNodeId.Length - 1] - 'a';
+        int hostIndex = hostNodeId[^1] - 'a';
 
-        observerOrbit = GenerateCircumstellarObserverOrbit(
-          bodies[hostIndex].MassSolar, radiiAU[hostIndex], inclination, ascendingNode);
+        observerOrbit = GenerateCircumstellarObserverOrbit(bodies[hostIndex].MassSolar, radiiAU[hostIndex], 
+          orientations.Observer.InclinationRadians, orientations.Observer.AscendingNodeRadians);
       }
 
       if (bodies.Length >= 2)
       {
-        innerOrbit = GenerateInnerOrbit(
-          bodies, radiiAU, hostNodeId, observerOrbit, inclination, ascendingNode);
+        innerOrbit = GenerateInnerOrbit(bodies, radiiAU, hostNodeId, observerOrbit,
+          orientations.Inner.InclinationRadians, orientations.Inner.AscendingNodeRadians);
       }
 
       // a circumbinary observer orbit depends on the already generated inner stellar binary
       if (hostNodeId == "node_ab")
       {
-        observerOrbit = GenerateCircumbinaryObserverOrbit(
-          bodies, radiiAU, innerOrbit, inclination, ascendingNode);
+        observerOrbit = GenerateCircumbinaryObserverOrbit(bodies, radiiAU, innerOrbit,
+          orientations.Observer.InclinationRadians, orientations.Observer.AscendingNodeRadians);
       }
 
       if (bodies.Length == 3)
       {
-        outerOrbit = GenerateOuterOrbit(
-          bodies, radiiAU, hostNodeId, innerOrbit, observerOrbit, inclination, ascendingNode);
+        outerOrbit = GenerateOuterOrbit(bodies, radiiAU, hostNodeId, innerOrbit, observerOrbit,
+          orientations.Outer.InclinationRadians, orientations.Outer.AscendingNodeRadians);
       }
 
       StellarNode root = CreateStellarHierarchy(bodies, innerOrbit, outerOrbit);
@@ -366,13 +384,13 @@ namespace Astralum.Astronomy.Physics.Generation
 
       return (root, planet);
     }
-    
+
     private static ObserverFrameData GenerateObserver()
     {
       return new ObserverFrameData(SampleUniform(0d, MaximumObserverObliquityRadians),
         SampleAngleRadians(), SampleAngleRadians());
     }
-    
+
     public static PhysicalStellarSystem Generate(string systemId, IReadOnlyList<SavedLocalStar> stars, int seed,
       AstronomicalEpoch epoch)
     {
@@ -383,14 +401,14 @@ namespace Astralum.Astronomy.Physics.Generation
         StellarSystemConfiguration configuration = SelectConfiguration(bodies.Length);
         string hostNodeId = SelectHostNodeId(configuration);
 
-        var (root, planet) = GenerateOrbitalSystem(bodies, radiiAU, hostNodeId);
+        var (root, planet) = GenerateOrbitalSystem(bodies, radiiAU, hostNodeId, seed);
 
         ObserverFrameData observer = GenerateObserver();
 
         return new PhysicalStellarSystem(systemId, root, planet, epoch, observer);
       });
     }
-    
+
     public static PhysicalStellarSystem AlignObserver(PhysicalStellarSystem system, long absoluteTicks,
       AstronomicalVector3 desiredObserverDirection)
     {
@@ -398,9 +416,150 @@ namespace Astralum.Astronomy.Physics.Generation
       AstronomicalVector3 hostDirection = -snapshot.PlanetaryState.RelativeState.PositionAU;
 
       ObserverFrameData observer = ObserverFrameAlignmentUtil.AlignAtAbsoluteTicks(system.Observer, system.Planet.Orbit,
-          system.Epoch, absoluteTicks, hostDirection, desiredObserverDirection);
+        system.Epoch, absoluteTicks, hostDirection, desiredObserverDirection);
 
       return new PhysicalStellarSystem(system.SystemId, system.Root, system.Planet, system.Epoch, observer);
+    }
+
+    private static double SampleMutualInclination(double sigmaRadians, double maximumRadians)
+    {
+      double ratio = maximumRadians / sigmaRadians;
+
+      double maximumProbability = 1d - Math.Exp(-0.5d * ratio * ratio);
+      double probability = SampleUniform(0d, 1d) * maximumProbability;
+      double inclination = sigmaRadians * Math.Sqrt(-2d * Math.Log(1d - probability));
+
+      return Math.Min(inclination, maximumRadians);
+    }
+
+    private static AstronomicalVector3 GetOrbitalNormal(double inclinationRadians, double ascendingNodeRadians)
+    {
+      double sinI = Math.Sin(inclinationRadians);
+      double cosI = Math.Cos(inclinationRadians);
+
+      double sinO = Math.Sin(ascendingNodeRadians);
+      double cosO = Math.Cos(ascendingNodeRadians);
+
+      return new AstronomicalVector3(-sinI * sinO, -cosI, sinI * cosO);
+    }
+
+    private static (double InclinationRadians, double AscendingNodeRadians) OffsetOrbitalPlane(
+      double referenceInclinationRadians, double referenceAscendingNodeRadians, double mutualInclinationRadians,
+      double azimuthRadians)
+    {
+      if (mutualInclinationRadians == 0d)
+      {
+        return (referenceInclinationRadians, referenceAscendingNodeRadians);
+      }
+
+      AstronomicalVector3 normal = GetOrbitalNormal(referenceInclinationRadians, referenceAscendingNodeRadians);
+
+      double sinI = Math.Sin(referenceInclinationRadians);
+      double cosI = Math.Cos(referenceInclinationRadians);
+
+      double sinO = Math.Sin(referenceAscendingNodeRadians);
+      double cosO = Math.Cos(referenceAscendingNodeRadians);
+
+      AstronomicalVector3 u = new(-cosI * sinO, sinI, cosI * cosO);
+      AstronomicalVector3 v = AstronomicalVector3.Cross(normal, u);
+
+      AstronomicalVector3 tiltDirection = u * Math.Cos(azimuthRadians) + v * Math.Sin(azimuthRadians);
+      AstronomicalVector3 tiltedNormal = normal * Math.Cos(mutualInclinationRadians) +
+                                         tiltDirection * Math.Sin(mutualInclinationRadians);
+
+      double horizontalMagnitude = Math.Sqrt(tiltedNormal.X * tiltedNormal.X + tiltedNormal.Z * tiltedNormal.Z);
+
+      double inclination = Math.Atan2(horizontalMagnitude, -tiltedNormal.Y);
+
+      double ascendingNode = horizontalMagnitude > 1e-12d
+        ? Math.Atan2(-tiltedNormal.X, tiltedNormal.Z)
+        : referenceAscendingNodeRadians;
+
+      if (ascendingNode < 0d)
+        ascendingNode += 2d * Math.PI;
+
+      if (ascendingNode >= 2d * Math.PI)
+        ascendingNode -= 2d * Math.PI;
+
+      return (inclination, ascendingNode);
+    }
+
+    private static (double InclinationRadians, double AscendingNodeRadians) GenerateRelativeOrbitalOrientation(
+      double referenceInclinationRadians, double referenceAscendingNodeRadians, double sigmaRadians,
+      double maximumRadians)
+    {
+      double mutualInclination = SampleMutualInclination(sigmaRadians, maximumRadians);
+
+      return OffsetOrbitalPlane(referenceInclinationRadians, referenceAscendingNodeRadians, mutualInclination,
+        SampleAngleRadians());
+    }
+
+    private static ((double InclinationRadians, double AscendingNodeRadians) Observer,
+      (double InclinationRadians, double AscendingNodeRadians) Inner,
+      (double InclinationRadians, double AscendingNodeRadians) Outer)
+      GenerateOrbitalOrientations(int starCount, string hostNodeId, double inclinationRadians,
+        double ascendingNodeRadians,
+        int seed)
+    {
+      var reference =
+        (InclinationRadians: inclinationRadians, AscendingNodeRadians: ascendingNodeRadians);
+
+      if (starCount == 1)
+        return (reference, reference, reference);
+
+      return WithGenerationSeed(
+        seed ^ OrbitalOrientationSeedSalt,
+        () =>
+        {
+          var inner = reference;
+          var outer = reference;
+
+          if (starCount == 3)
+          {
+            outer = GenerateRelativeOrbitalOrientation(inner.InclinationRadians, inner.AscendingNodeRadians,
+              StellarInclinationSigma, MaximumStellarMutualInclination);
+          }
+
+          var observerReference = hostNodeId == "node_c"
+            ? outer
+            : inner;
+
+          var (sigma, maximum) = hostNodeId == "node_ab"
+            ? (CircumbinaryInclinationSigma, MaximumCircumbinaryMutualInclination)
+            : (CircumstellarInclinationSigma, MaximumCircumstellarMutualInclination);
+
+          var observer = observerReference;
+
+          var secondaryReference = hostNodeId == "node_c" ? inner : outer;
+
+          for (int attempt = 0; attempt < MaximumOrientationAttempts; attempt++)
+          {
+            var candidate = GenerateRelativeOrbitalOrientation(
+              observerReference.InclinationRadians, observerReference.AscendingNodeRadians, sigma, maximum);
+
+            if (starCount == 3 && 
+                GetMutualInclination(candidate, secondaryReference) > MaximumPairwiseMutualInclination)
+            {
+              continue;
+            }
+
+            observer = candidate;
+            break;
+          }
+
+          return (observer, inner, outer);
+        });
+    }
+    
+    private static double GetMutualInclination((double InclinationRadians, double AscendingNodeRadians) first,
+      (double InclinationRadians, double AscendingNodeRadians) second)
+    {
+      AstronomicalVector3 firstNormal = GetOrbitalNormal(first.InclinationRadians, first.AscendingNodeRadians);
+      AstronomicalVector3 secondNormal = GetOrbitalNormal(second.InclinationRadians, second.AscendingNodeRadians);
+
+      return Math.Atan2(
+        AstronomicalVector3.Cross(firstNormal, secondNormal).Magnitude,
+        AstronomicalVector3.Dot(firstNormal, secondNormal));
     }
   }
 }
