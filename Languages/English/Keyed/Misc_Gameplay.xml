@@ -19,11 +19,21 @@
   <Astra_EnableCelestialNamingWindowToggleLabel>Show Astralum celestial naming window.</Astra_EnableCelestialNamingWindowToggleLabel>
   <Astra_EnableLocalStarTrajectoriesToggleLabel>Show Astralum stellar trajectories</Astra_EnableLocalStarTrajectoriesToggleLabel>
   <Astra_DisableLocalStarTrajectoriesToggleLabel>Hide Astralum stellar trajectories</Astra_DisableLocalStarTrajectoriesToggleLabel>
+  <Astra_EnableNebulaInfoToggleLabel>Show Astralum nebula information</Astra_EnableNebulaInfoToggleLabel>
+  <Astra_DisableNebulaInfoToggleLabel>Hide Astralum nebula information</Astra_DisableNebulaInfoToggleLabel>
+  <Astra_EnableCometInfoToggleLabel>Show Astralum comet information</Astra_EnableCometInfoToggleLabel>
+  <Astra_DisableCometInfoToggleLabel>Hide Astralum comet information</Astra_DisableCometInfoToggleLabel>
 
   <!-- UI / GUI -->
   <Astra_UI_CelestialOverview>Celestial Overview</Astra_UI_CelestialOverview>
+  <Astra_UI_CelestialOverview_SpectralClasses>Spectral classes</Astra_UI_CelestialOverview_SpectralClasses>
+  <Astra_UI_CelestialOverview_PlanetaryPeriod>Planetary orbital period</Astra_UI_CelestialOverview_PlanetaryPeriod>
+  <Astra_UI_CelestialOverview_Population>Celestial population</Astra_UI_CelestialOverview_Population>
+  <Astra_UI_CelestialOverview_CometCount>{0} / {1} active</Astra_UI_CelestialOverview_CometCount>
   <Astra_UI_CelestialCatalogueLabel>Celestial Catalogue</Astra_UI_CelestialCatalogueLabel>
   <Astra_UI_CelestialCatalogueDesc>Opens a catalogue of all celestial objects in the observable universe.\n\nObjects can be renamed. Selecting an object will gently rotate the view to bring it into focus.</Astra_UI_CelestialCatalogueDesc>
+  <Astra_UI_CelestialCatalogue_HostStar>Host star</Astra_UI_CelestialCatalogue_HostStar>
+  <Astra_UI_CelestialCatalogue_CompanionStar>Companion star</Astra_UI_CelestialCatalogue_CompanionStar>
   <Astra_UI_CelestialNames_Category>Celestial Catalog for:</Astra_UI_CelestialNames_Category>
   <Astra_UI_CelestialNames_SelectionText>Select a celestial object to rename.</Astra_UI_CelestialNames_SelectionText>
   <Astra_UI_CelestialNames_GeneratedName>Generated name:</Astra_UI_CelestialNames_GeneratedName>
@@ -34,6 +44,7 @@
   <Astra_UI_CelestialNamingBlackHolesCategory>Black Holes</Astra_UI_CelestialNamingBlackHolesCategory>
   <Astra_UI_CelestialNamingPulsarsCategory>Pulsars</Astra_UI_CelestialNamingPulsarsCategory>
   <Astra_UI_CelestialNamingNebulaeCategory>Nebulae</Astra_UI_CelestialNamingNebulaeCategory>
+  <Astra_UI_CelestialNamingCometsCategory>Comets</Astra_UI_CelestialNamingCometsCategory>
   <Astra_UI_CelestialNamingConstellationsCategory>Constellations</Astra_UI_CelestialNamingConstellationsCategory>
   <Astra_UI_CelestialNamingConstellationStarsCategory>Constellation Stars</Astra_UI_CelestialNamingConstellationStarsCategory>
   <Astra_UI_CelestialInspector_Title>Celestial inspector</Astra_UI_CelestialInspector_Title>
@@ -109,6 +120,24 @@
   <Astra_Hover_CoronaColor>Corona color</Astra_Hover_CoronaColor>
   <Astra_Hover_UnknownValue>Unknown</Astra_Hover_UnknownValue>
 
+  <Astra_Hover_BlackHoleSubtitle>Black hole</Astra_Hover_BlackHoleSubtitle>
+  <Astra_Hover_PulsarSubtitle>Pulsar · Rotating neutron star</Astra_Hover_PulsarSubtitle>
+  <Astra_Hover_ConstellationStarSubtitle>Constellation star · Spectral class {0}</Astra_Hover_ConstellationStarSubtitle>
+  <Astra_Hover_ConstellationSubtitle>Constellation</Astra_Hover_ConstellationSubtitle>
+  <Astra_Hover_NebulaSubtitle>Nebula</Astra_Hover_NebulaSubtitle>
+
+  <Astra_Hover_UnknownConstellation>Unknown constellation</Astra_Hover_UnknownConstellation>
+  <Astra_Hover_UnknownNebula>Unknown nebula</Astra_Hover_UnknownNebula>
+
+  <Astra_Hover_ConstellationCharacteristics>Constellation characteristics</Astra_Hover_ConstellationCharacteristics>
+  <Astra_Hover_ConstituentStars>Constituent stars</Astra_Hover_ConstituentStars>
+  <Astra_Hover_StellarColor>Stellar color</Astra_Hover_StellarColor>
+
+  <Astra_Hover_NebulaColorA>Palette color A</Astra_Hover_NebulaColorA>
+  <Astra_Hover_NebulaColorB>Palette color B</Astra_Hover_NebulaColorB>
+  <Astra_Hover_NebulaColorC>Palette color C</Astra_Hover_NebulaColorC>
+  <Astra_Hover_NebulaColorD>Palette color D</Astra_Hover_NebulaColorD>
+
   <!-- DYNAMIC STELLAR OBSERVATIONS -->
   <Astra_Hover_CurrentObservation>Current observation</Astra_Hover_CurrentObservation>
   <Astra_Hover_Distance>Distance</Astra_Hover_Distance>
@@ -153,6 +182,9 @@
   <Astra_RenderPulsars>Render Pulsars</Astra_RenderPulsars>
   <Astra_RenderPulsarsDesc>Renders procedurally generated pulsars in the world view. Pulsars are extremely rare.</Astra_RenderPulsarsDesc>
 
+  <Astra_RenderComets>Render Comets</Astra_RenderComets>
+  <Astra_RenderCometsDesc>Renders procedurally generated comets in the world view. Comets per-system can range from none to several.</Astra_RenderCometsDesc>
+  
   <Astra_RenderShootingStars>Render Shooting Stars</Astra_RenderShootingStars>
   <Astra_RenderShootingStarsDesc>Renders intermittent shooting stars across the world view.</Astra_RenderShootingStarsDesc>
 
@@ -212,6 +244,8 @@
   <!-- CELESTIAL OBJECT TYPES -->
   <Astra_Blackholes_Type>Type: Black Hole</Astra_Blackholes_Type>
   <Astra_Pulsars_Type>Type: Rotating neutron star</Astra_Pulsars_Type>
+  <Astra_Comets_Type>Periodic comet</Astra_Comets_Type>
+  <Astra_Comets_Unknown>Unknown comet</Astra_Comets_Unknown>
 
   <!-- LOCAL STAR INFORMATION (including some graphics info) -->
   <Astra_Stars_Class>Class</Astra_Stars_Class>
@@ -241,6 +275,27 @@
   <Astra_Stars_RotationsPerDay_Two>day rotation period</Astra_Stars_RotationsPerDay_Two>
   <Astra_Stars_Variability>Variability</Astra_Stars_Variability>
   <Astra_Stars_Variability_None>None</Astra_Stars_Variability_None>
+  
+  <!-- COMET INFORMATION -->
+  <Astra_Comets_PhysicalCharacteristics>Physical characteristics</Astra_Comets_PhysicalCharacteristics>
+  <Astra_Comets_NucleusRadius>Nucleus radius</Astra_Comets_NucleusRadius>
+  <Astra_Comets_ActivityCoefficient>Activity coefficient</Astra_Comets_ActivityCoefficient>
+  <Astra_Comets_OrbitalCharacteristics>Orbital characteristics</Astra_Comets_OrbitalCharacteristics>
+  <Astra_Comets_OrbitalHost>Orbital host</Astra_Comets_OrbitalHost>
+  <Astra_Comets_Inclination>Inclination</Astra_Comets_Inclination>
+  <Astra_Comets_OrbitalMotion>Orbital motion</Astra_Comets_OrbitalMotion>
+  <Astra_Comets_Inbound>Inbound</Astra_Comets_Inbound>
+  <Astra_Comets_Outbound>Outbound</Astra_Comets_Outbound>
+  <Astra_Comets_NextPeriapsis>Next periapsis</Astra_Comets_NextPeriapsis>
+  <Astra_Comets_Activity>Activity</Astra_Comets_Activity>
+  <Astra_Comets_Dormant>Dormant</Astra_Comets_Dormant>
+  <Astra_Comets_WeaklyActive>Weakly active</Astra_Comets_WeaklyActive>
+  <Astra_Comets_Active>Active</Astra_Comets_Active>
+  <Astra_Comets_HighlyActive>Highly active</Astra_Comets_HighlyActive>
+  <Astra_Comets_HostDistance>Distance from host</Astra_Comets_HostDistance>
+  <Astra_Comets_DominantStar>Dominant illuminating star</Astra_Comets_DominantStar>
+  <Astra_Comets_GameYears>game years</Astra_Comets_GameYears>
+  <Astra_Comets_GameDays>game days</Astra_Comets_GameDays>
 
   <!-- TELESCOPE JOB REPORTING -->
   <Astra_TelescopeReport_Constellation>observing {0} through a telescope.</Astra_TelescopeReport_Constellation>

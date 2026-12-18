@@ -6,6 +6,8 @@
     public static bool DrawConstellationLines;
     public static bool ShowLocalStarInfo;
     public static bool DrawPulsarInfo;
+    public static bool DrawNebulaInfo;
+    public static bool ShowCometInfo;
     public static bool DrawSkyCoordGrid;
     public static bool DrawLocalStarTrajectories;
     public static bool ShowCatalogueWindow;
@@ -25,6 +27,8 @@
       DrawConstellationLines = false;
       ShowLocalStarInfo = false;
       DrawPulsarInfo = false;
+      DrawNebulaInfo = false;
+      ShowCometInfo = false;
       DrawSkyCoordGrid = false;
       DrawLocalStarTrajectories = false;
 

@@ -43,6 +43,7 @@ namespace Astralum.DefOfs
     public static ShaderDef Astra_BlackHole01;
     public static ShaderDef Astra_Pulsar01;
     public static ShaderDef Astra_LocalStar01;
+    public static ShaderDef Astra_Comet01;
     public static ShaderDef Astra_ShootingStar01;
     public static ShaderDef Astra_SkyCoordinateGrid01;
     public static ShaderDef Astra_StellarTrajectory01;
@@ -58,6 +59,7 @@ namespace Astralum.DefOfs
     public static GlobalWorldDrawLayerDef Astra_ConstellationStars;
     public static GlobalWorldDrawLayerDef Astra_BlackHoles;
     public static GlobalWorldDrawLayerDef Astra_Pulsars;
+    public static GlobalWorldDrawLayerDef Astra_Comets;
     public static GlobalWorldDrawLayerDef Astra_ShootingStars;
     public static GlobalWorldDrawLayerDef Astra_SkyCoordinateGrid;
 

@@ -1,4 +1,5 @@
-﻿using Astralum.Astronomy.Constellations;
+﻿using Astralum.Astronomy.Comets;
+using Astralum.Astronomy.Constellations;
 using Astralum.WorldComponents;
 using Verse;
 
@@ -63,6 +64,15 @@ namespace Astralum.API
     {
       return Find.World.GetComponent<WorldComponent_CelestialObjectDataCache>()?.Pulsars?.Count > 0;
     }
+    
+    /// <summary>
+    /// Determines whether any comets exist in the current world data cache.
+    /// </summary>
+    /// <returns><c>true</c> if at least one comet exists; otherwise, <c>false</c>.</returns>
+    public static bool HasComets()
+    {
+      return CometDataUtil.Data?.Comets?.Count > 0;
+    }
 
     /// <summary>
     /// Evaluates whether any celestial objects of the specified <see cref="CelestialObjectType"/> exist in the current world.
@@ -78,6 +88,7 @@ namespace Astralum.API
         CelestialObjectType.ConstellationStar => HasConstellationStars(),
         CelestialObjectType.Nebulae => HasNebulae(),
         CelestialObjectType.Pulsar => HasPulsars(),
+        CelestialObjectType.Comet => HasComets(),
         _ => false
       };
     }

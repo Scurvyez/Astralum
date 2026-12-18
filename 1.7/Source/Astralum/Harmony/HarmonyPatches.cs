@@ -30,7 +30,7 @@ namespace Astralum.Harmony
       PatchWorldInterfaceOnGUI(harmony);
       PatchPlaySettings(harmony);
       PatchWorldGridGizmos(harmony);
-      PatchSelectStartingSiteDoCustomBottomButtons(harmony);
+      PatchSelectStartingSiteExtraOnGUI(harmony);
       PatchJobDriverGetReport(harmony);
       PatchSkygazeMakeNewToils(harmony);
       PatchMemoryUtility(harmony);
@@ -72,17 +72,16 @@ namespace Astralum.Harmony
         postfix: new HarmonyMethod(typeof(HarmonyPatches), nameof(WorldGrid_GetGizmos_Postfix)));
     }
 
-    private static void PatchSelectStartingSiteDoCustomBottomButtons(HarmonyLib.Harmony harmony)
+    private static void PatchSelectStartingSiteExtraOnGUI(HarmonyLib.Harmony harmony)
     {
-      MethodInfo doCustomBottomButtons = HarmonyPatchesUtil.Method(typeof(Page_SelectStartingSite), 
-        "DoCustomBottomButtons", "Settlement selection screen bottom buttons patch");
+      MethodInfo extraOnGUI = HarmonyPatchesUtil.Method(typeof(Page_SelectStartingSite),
+        nameof(Page_SelectStartingSite.ExtraOnGUI), "Settlement selection screen celestial overview patch");
 
-      if (HarmonyPatchesUtil.Missing(doCustomBottomButtons))
+      if (HarmonyPatchesUtil.Missing(extraOnGUI))
         return;
 
-      harmony.Patch(doCustomBottomButtons,
-        postfix: new HarmonyMethod(typeof(HarmonyPatches),
-          nameof(Page_SelectStartingSite_DoCustomBottomButtons_Postfix)));
+      harmony.Patch(extraOnGUI,
+        postfix: new HarmonyMethod(typeof(HarmonyPatches), nameof(Page_SelectStartingSite_ExtraOnGUI_Postfix)));
     }
     
     private static void PatchJobDriverGetReport(HarmonyLib.Harmony harmony)
@@ -173,6 +172,8 @@ namespace Astralum.Harmony
       HarmonyPatchesUtil.AddConstellationLinesToggle(row);
       HarmonyPatchesUtil.AddBlackHoleInfoToggle(row);
       HarmonyPatchesUtil.AddPulsarInfoToggle(row);
+      HarmonyPatchesUtil.AddNebulaInfoToggle(row);
+      HarmonyPatchesUtil.AddCometInfoToggle(row);
       HarmonyPatchesUtil.AddSiderealCameraToggle(row);
     }
     
@@ -204,36 +205,12 @@ namespace Astralum.Harmony
       };
     }
 
-    public static void Page_SelectStartingSite_DoCustomBottomButtons_Postfix()
+    public static void Page_SelectStartingSite_ExtraOnGUI_Postfix(Page_SelectStartingSite __instance)
     {
-      const float gap = 10f;
-      const int vanillaButtonCount = 4;
-      
-      const float buttonWidth = 200f;
-      const float buttonHeight = 38f;
-      
-      float screenWidth = Screen.width / Prefs.UIScale;
-      float screenHeight = Screen.height / Prefs.UIScale;
-      
-      int rows = vanillaButtonCount < 3 || screenWidth >= 540f + vanillaButtonCount * (buttonWidth + gap) ? 1 : 2;
-      int buttonsPerRow = Mathf.CeilToInt(vanillaButtonCount / (float)rows);
-      
-      float panelWidth = buttonWidth * buttonsPerRow + gap * (buttonsPerRow + 1);
-      float panelHeight = rows * buttonHeight + gap * (rows + 1);
-      float panelX = (screenWidth - panelWidth) * 0.5f;
-      float panelY = screenHeight - panelHeight - 4f;
-      
-      Rect buttonRect = new(
-        panelX + (panelWidth - buttonWidth) * 0.5f,
-        panelY - buttonHeight - gap,
-        buttonWidth,
-        buttonHeight
-      );
-      
-      if (Widgets.ButtonText(buttonRect, "Astra_UI_CelestialOverview".Translate()))
-      {
-        Find.WindowStack.Add(new Dialog_CelestialWorldOverview(buttonRect));
-      }
+      if (Find.World == null || !Find.WindowStack.IsOpen<Page_SelectStartingSite>())
+        return;
+
+      Dialog_CelestialWorldOverview.Draw();
     }
     
     public static void JobDriver_GetReport_Postfix(JobDriver __instance, ref string __result)

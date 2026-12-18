@@ -1,4 +1,5 @@
 ﻿using Astralum.API;
+using Astralum.Astronomy.Comets;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Physics.Observation;
 using UnityEngine;
@@ -40,6 +41,9 @@ namespace Astralum.Astronomy
     {
       if (type == CelestialObjectType.LocalStar)
         return TryResolveLocalStar(id, out state);
+      
+      if (type == CelestialObjectType.Comet)
+        return TryResolveComet(id, out state);
 
       state = ResolveFixed(inertialPosition, renderSize, observerRotation);
 
@@ -60,6 +64,9 @@ namespace Astralum.Astronomy
 
       if (celestialObject is SavedLocalStar localStar)
         return TryResolveLocalStar(localStar.Id, out state);
+      
+      if (celestialObject is SavedComet comet)
+        return TryResolveComet(comet.Id, out state);
 
       state = ResolveFixed(celestialObject.LocalSkyPosition, celestialObject.RenderSize,
         CelestialTransformUtil.GetCurrentObserverRotation());
@@ -80,6 +87,35 @@ namespace Astralum.Astronomy
 
       state = null;
       return false;
+    }
+    
+    public static bool TryGetCometObservation(string cometId, out ObservedCometState state)
+    {
+      var data = CometDataUtil.Data;
+
+      if (data != null)
+        return data.TryGetObservedCometState(cometId, out state);
+
+      state = null;
+      return false;
+    }
+    
+    public static bool TryResolveComet(string cometId, out CelestialSpatialState state)
+    {
+      if (!TryGetCometObservation(cometId, out var comet))
+      {
+        state = default;
+        return false;
+      }
+
+      float radius = CelestialObjectDataUtil.SkyDistance;
+
+      state = new CelestialSpatialState(
+        comet.InertialDirection.ToVector3() * radius,
+        comet.ObserverDirection.ToVector3() * radius,
+        CometRenderUtil.RenderSizeFor(comet));
+
+      return true;
     }
   }
 }

@@ -5,6 +5,7 @@ using Astralum.Astronomy;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Physics;
 using Astralum.Astronomy.Physics.Observation;
+using Astralum.UI.Information;
 using UnityEngine;
 using Verse;
 
@@ -25,7 +26,7 @@ namespace Astralum.UI.Hover
         return;
 
       AddObservationLines(star, lines);
-      AddCoordinateLines(star, lines);
+      AddCoordinateLines(star.InertialDirection.ToVector3(), lines);
     }
 
     private static void AddObservationLines(ObservedStellarState star, List<HoverLine> lines)
@@ -51,9 +52,8 @@ namespace Astralum.UI.Hover
       lines.Add(HoverLine.Property("Astra_Hover_LightTravelTime".Translate(), FormatLightTravelTime(lightTravelSeconds)));
     }
 
-    private static void AddCoordinateLines(ObservedStellarState star, List<HoverLine> lines)
+    private static void AddCoordinateLines(Vector3 direction, List<HoverLine> lines)
     {
-      Vector3 direction = star.InertialDirection.ToVector3();
       SkyCoord coord = SkyCoordUtil.DirectionToSkyCoord(direction);
 
       lines.Add(HoverLine.Section("Astra_Hover_CelestialCoordinates".Translate()));
@@ -61,6 +61,57 @@ namespace Astralum.UI.Hover
       lines.Add(HoverLine.Property("Astra_Hover_Region".Translate(), SkyCoordUtil.SkyHemisphere(direction)));
       lines.Add(HoverLine.Property("Astra_Hover_RightAscension".Translate(), SkyCoordUtil.FormatRightAscension(coord.RightAscensionHours)));
       lines.Add(HoverLine.Property("Astra_Hover_Declination".Translate(), SkyCoordUtil.FormatDeclination(coord.DeclinationDegrees)));
+    }
+    
+    public static void AddCometLines(string cometId, List<HoverLine> lines)
+    {
+      if (!CelestialSpatialUtil.TryGetCometObservation(cometId, out var comet))
+        return;
+
+      var system = comet.PhysicalState.System;
+      var host = system.FindNode(comet.Comet.hostNodeId);
+
+      string hostName = host != null
+        ? CelestialOrbitalInfoUtil.NodeNameFor(host)
+        : "Astra_Hover_UnknownValue".Translate().ToString();
+
+      string illuminatingStar = LocalStarDataUtil.GetById(comet.DominantStarId)?.DisplayName 
+                                ?? "Astra_Hover_UnknownValue".Translate().ToString();
+
+      double periodGameYears = comet.OrbitalPeriodYears / system.PlanetaryPeriodYears;
+      double periapsisGameDays = comet.TimeUntilPeriapsisYears / system.PlanetaryPeriodYears * 60d;
+
+      string orbitalMotion = comet.IsInbound
+        ? "Astra_Comets_Inbound".Translate()
+        : "Astra_Comets_Outbound".Translate();
+
+      lines.AddRange(
+      [
+        HoverLine.Property("Astra_Comets_OrbitalHost".Translate(), hostName),
+        HoverLine.Property("Astra_Info_OrbitalPeriod".Translate(), $"{periodGameYears:G4} " + "Astra_Comets_GameYears".Translate()),
+
+        HoverLine.Section("Astra_Hover_CurrentObservation".Translate()),
+
+        HoverLine.Property("Astra_Comets_Activity".Translate(), ActivityFor(comet.Activity)),
+        HoverLine.Property("Astra_Comets_OrbitalMotion".Translate(), orbitalMotion),
+        HoverLine.Property("Astra_Hover_Distance".Translate(), $"{comet.DistanceAU:G5} AU"),
+        HoverLine.Property("Astra_Comets_HostDistance".Translate(), $"{comet.HostDistanceAU:G5} AU"),
+        HoverLine.Property("Astra_Comets_DominantStar".Translate(), illuminatingStar),
+        HoverLine.Property("Astra_Comets_NextPeriapsis".Translate(), $"{periapsisGameDays:G4} " + "Astra_Comets_GameDays".Translate())
+      ]);
+
+      AddCoordinateLines(comet.InertialDirection.ToVector3(), lines);
+    }
+    
+    private static string ActivityFor(double activity)
+    {
+      return activity switch
+      {
+        <= 0d => "Astra_Comets_Dormant".Translate(),
+        < 0.25d => "Astra_Comets_WeaklyActive".Translate(),
+        < 0.75d => "Astra_Comets_Active".Translate(),
+        _ => "Astra_Comets_HighlyActive".Translate()
+      };
     }
 
     private static string RadialMotionFor(double velocity)

@@ -240,6 +240,12 @@
     </modExtensions>
   </GlobalWorldDrawLayerDef>
 
+  <!-- comets -->
+  <GlobalWorldDrawLayerDef>
+    <defName>Astra_Comets</defName>
+    <worldDrawLayer>Astralum.Astronomy.Comets.GlobalDrawLayer_Comets</worldDrawLayer>
+  </GlobalWorldDrawLayerDef>
+
   <!-- shooting stars -->
   <GlobalWorldDrawLayerDef>
     <defName>Astra_ShootingStars</defName>

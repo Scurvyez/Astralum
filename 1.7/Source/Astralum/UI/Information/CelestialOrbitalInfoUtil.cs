@@ -150,7 +150,7 @@ namespace Astralum.UI.Information
       return node.NodeId;
     }
 
-    private static string ConfigurationFor(PhysicalStellarSystem system)
+    internal static string ConfigurationFor(PhysicalStellarSystem system)
     {
       string key = system.StarCount switch
       {
@@ -163,7 +163,7 @@ namespace Astralum.UI.Information
       return key.Translate().ToString();
     }
 
-    private static string OrbitTypeFor(PlanetaryOrbitType type)
+    internal static string OrbitTypeFor(PlanetaryOrbitType type)
     {
       string key = type switch
       {

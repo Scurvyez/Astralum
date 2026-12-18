@@ -120,6 +120,11 @@ namespace Astralum.Settings
         "Astra_RenderPulsarsDesc".Translate() + deterministic);
       list.Gap(Spacing);
       
+      list.CheckboxLabeled("Astra_RenderComets".Translate(),
+        ref _settings._renderComets,
+        "Astra_RenderCometsDesc".Translate());
+      list.Gap(Spacing);
+      
       list.CheckboxLabeled("Astra_RenderShootingStars".Translate(),
         ref _settings._renderShootingStars,
         "Astra_RenderShootingStarsDesc".Translate());

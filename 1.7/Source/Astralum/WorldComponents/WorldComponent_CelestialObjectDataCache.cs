@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Astralum.Astronomy.BlackHoles;
+using Astralum.Astronomy.Comets;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Nebulae;
 using Astralum.Astronomy.Physics.Observation;
@@ -21,16 +22,21 @@ namespace Astralum.WorldComponents
     public List<SavedBlackHole> BlackHoles = [];
     public List<SavedNebula> Nebulae = [];
     public List<SavedPulsar> Pulsars = [];
+    public List<SavedComet> Comets = [];
 
     // reconstructed runtime astronomical system
     public PhysicalStellarSystem PhysicalSystem { get; private set; }
     private ObservedStellarSystemState cachedObservedState;
+    private PhysicalStellarSystemState cachedCometPhysicalState;
+    
+    private readonly List<ObservedCometState> cachedCometStates = [];
 
     public bool HasGeneratedLocalStars => !LocalStars.NullOrEmpty();
 
     public bool HasGeneratedBlackHoles => !BlackHoles.NullOrEmpty();
     public bool HasGeneratedNebulae => !Nebulae.NullOrEmpty();
     public bool HasGeneratedPulsars => !Pulsars.NullOrEmpty();
+    public bool CometsGenerated;
 
     public WorldComponent_CelestialObjectDataCache(World world) : base(world)
     {
@@ -41,6 +47,9 @@ namespace Astralum.WorldComponents
       base.FinalizeInit(fromLoad);
 
       LocalStarGenerationUtil.EnsureGenerated();
+      
+      // comet generation requires the physical stellar system to be available first
+      CometGenerationUtil.EnsureGenerated();
     }
 
     /// <summary>
@@ -57,6 +66,9 @@ namespace Astralum.WorldComponents
       LocalStarSystem.physicalSystem = SavedPhysicalStellarSystem.Capture(system);
 
       PhysicalSystem = system;
+      
+      Comets.Clear();
+      CometsGenerated = false;
 
       InvalidateObservedState();
     }
@@ -124,9 +136,69 @@ namespace Astralum.WorldComponents
       return GetObservedStateAtAbsoluteTicks(absoluteTicks);
     }
     
+    public IReadOnlyList<ObservedCometState> GetCurrentCometStates()
+    {
+      if (Comets.NullOrEmpty() || PhysicalSystem == null)
+      {
+        cachedCometPhysicalState = null;
+        cachedCometStates.Clear();
+
+        return cachedCometStates;
+      }
+
+      ObservedStellarSystemState observed = GetCurrentObservedState();
+
+      if (observed == null)
+      {
+        cachedCometPhysicalState = null;
+        cachedCometStates.Clear();
+
+        return cachedCometStates;
+      }
+
+      PhysicalStellarSystemState physical = observed.PhysicalState;
+
+      if (ReferenceEquals(cachedCometPhysicalState, physical))
+        return cachedCometStates;
+
+      cachedCometStates.Clear();
+
+      foreach (SavedComet comet in Comets)
+      {
+        if (CometObservationUtil.TryObserve(comet, physical, LocalStars, out ObservedCometState cometState))
+        {
+          cachedCometStates.Add(cometState);
+        }
+      }
+
+      cachedCometPhysicalState = physical;
+
+      return cachedCometStates;
+    }
+    
+    public bool TryGetObservedCometState(string cometId, out ObservedCometState state)
+    {
+      IReadOnlyList<ObservedCometState> states = GetCurrentCometStates();
+
+      for (int i = 0; i < states.Count; i++)
+      {
+        if (states[i].CometId == cometId)
+        {
+          state = states[i];
+          return true;
+        }
+      }
+
+      state = null;
+      return false;
+    }
+    
     private void InvalidateObservedState()
     {
       cachedObservedState = null;
+
+      cachedCometPhysicalState = null;
+      cachedCometStates.Clear();
     }
 
     public void ClearLocalStars()
@@ -136,6 +208,9 @@ namespace Astralum.WorldComponents
 
       LocalStars.Clear();
       LocalStarSystem = null;
+      
+      Comets.Clear();
+      CometsGenerated = false;
     }
 
     public void ClearBlackHoles() => BlackHoles.Clear();
@@ -157,6 +232,8 @@ namespace Astralum.WorldComponents
       Scribe_Collections.Look(ref BlackHoles, "BlackHoles", LookMode.Deep);
       Scribe_Collections.Look(ref Nebulae, "Nebulae", LookMode.Deep);
       Scribe_Collections.Look(ref Pulsars, "Pulsars", LookMode.Deep);
+      Scribe_Collections.Look(ref Comets, "Comets", LookMode.Deep);
+      Scribe_Values.Look(ref CometsGenerated, "CometsGenerated", false);
 
       if (Scribe.mode != LoadSaveMode.PostLoadInit)
         return;
@@ -165,6 +242,7 @@ namespace Astralum.WorldComponents
       BlackHoles ??= [];
       Nebulae ??= [];
       Pulsars ??= [];
+      Comets ??= [];
 
       RebuildPhysicalSystem();
     }

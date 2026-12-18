@@ -1,8 +1,11 @@
 ﻿using System.Collections.Generic;
 using Astralum.Astronomy;
+using Astralum.Astronomy.Comets;
 using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.Physics.Systems;
 using Astralum.Settings;
 using Astralum.UI.Hover;
+using Astralum.UI.Information;
 using Astralum.WorldComponents;
 using RimWorld.Planet;
 using UnityEngine;
@@ -102,7 +105,26 @@ namespace Astralum.UI.Catalogue
 
       Text.Font = GameFont.Small;
 
-      Rect listRect = new(0f, 38f, inRect.width, inRect.height - 158f);
+      float listTop = 38f;
+
+      PhysicalStellarSystem system = LocalStarDataUtil.Data?.PhysicalSystem;
+
+      if (system != null)
+      {
+        string configuration = CelestialOrbitalInfoUtil.ConfigurationFor(system);
+
+        if (system.StarCount > 1)
+          configuration += $" · {CelestialOrbitalInfoUtil.OrbitTypeFor(system.Planet.OrbitType)}";
+
+        GUI.color = Color.gray;
+        Widgets.Label(new Rect(0f, 32f, inRect.width, 24f), configuration);
+        GUI.color = Color.white;
+
+        listTop += 24f;
+      }
+
+      Rect listRect = new(0f, listTop, inRect.width, inRect.height - listTop - 120f);
+
       DrawObjectList(listRect);
 
       Rect editRect = new(0f, inRect.height - 112f, inRect.width, 112f);
@@ -240,6 +262,31 @@ namespace Astralum.UI.Catalogue
 
       if (entry.HasPlayerName)
         label += $"  ({entry.GeneratedName})";
+
+      if (entry.Object is SavedLocalStar)
+      {
+        PhysicalStellarSystem system = LocalStarDataUtil.Data?.PhysicalSystem;
+
+        if (system != null)
+        {
+          bool isHost = StellarHierarchyUtil.ContainsStar(system.Planet.Host, entry.Id);
+
+          string designation = isHost
+            ? "Astra_UI_CelestialCatalogue_HostStar".Translate()
+            : "Astra_UI_CelestialCatalogue_CompanionStar".Translate();
+
+          label += $" · {designation}";
+        }
+      }
+      
+      if (entry.Object is SavedComet comet && CelestialSpatialUtil.TryGetCometObservation(comet.Id, out var observed))
+      {
+        string designation = observed.Activity > 0d
+          ? "Astra_Comets_Active".Translate()
+          : "Astra_Comets_Dormant".Translate();
+
+        label += $" · {designation}";
+      }
 
       return label;
     }

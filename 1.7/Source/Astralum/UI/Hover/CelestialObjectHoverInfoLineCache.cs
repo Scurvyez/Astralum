@@ -2,8 +2,12 @@
 using Astralum.API;
 using Astralum.Astronomy;
 using Astralum.Astronomy.BlackHoles;
+using Astralum.Astronomy.Comets;
 using Astralum.Astronomy.Constellations;
 using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.Nebulae;
+using Astralum.Astronomy.Physics;
+using Astralum.Astronomy.Physics.Orbits;
 using Astralum.Astronomy.Pulsars;
 using UnityEngine;
 using Verse;
@@ -50,6 +54,9 @@ namespace Astralum.UI.Hover
         CelestialObjectType.BlackHole => BuildBlackHoleLines(obj),
         CelestialObjectType.Pulsar => BuildPulsarLines(obj),
         CelestialObjectType.ConstellationStar => BuildConstellationStarLines(obj),
+        CelestialObjectType.Constellation => BuildConstellationLines(obj),
+        CelestialObjectType.Nebulae => BuildNebulaLines(obj),
+        CelestialObjectType.Comet => BuildCometLines(obj),
         _ => []
       };
     }
@@ -131,17 +138,18 @@ namespace Astralum.UI.Hover
       SavedBlackHole saved = BlackHoleDataUtil.GetById(obj.ID);
       string displayName = saved?.DisplayName ?? obj.Name;
 
-      return
+      List<CelestialObjectHoverInfoLine> lines =
       [
-        new CelestialObjectHoverInfoLine(displayName.NullOrEmpty()
-          ? "Astra_Blackholes_Unknown".Translate()
+        HoverLine.Title(displayName.NullOrEmpty()
+          ? "Astra_Blackholes_Unknown".Translate().ToString()
           : displayName),
 
-        new CelestialObjectHoverInfoLine("Astra_Blackholes_Type".Translate()),
-        new CelestialObjectHoverInfoLine("Astra_Objects_Region".Translate() + $" {obj.Hemisphere}"),
-        new CelestialObjectHoverInfoLine("Astra_Objects_RightAscension".Translate() + $" {obj.RightAscension}"),
-        new CelestialObjectHoverInfoLine("Astra_Objects_Declination".Translate() + $" {obj.Declination}")
+        HoverLine.Subtitle("Astra_Hover_BlackHoleSubtitle".Translate())
       ];
+
+      AddCelestialCoordinates(lines, obj);
+
+      return lines;
     }
 
     private static List<CelestialObjectHoverInfoLine> BuildPulsarLines(
@@ -150,17 +158,48 @@ namespace Astralum.UI.Hover
       SavedPulsar saved = PulsarDataUtil.GetById(obj.ID);
       string displayName = saved?.DisplayName ?? obj.Name;
 
-      return
+      List<CelestialObjectHoverInfoLine> lines =
       [
-        new CelestialObjectHoverInfoLine(displayName.NullOrEmpty()
-          ? "Astra_Pulsar_Unknown".Translate()
+        HoverLine.Title(displayName.NullOrEmpty()
+          ? "Astra_Pulsar_Unknown".Translate().ToString()
           : displayName),
 
-        new CelestialObjectHoverInfoLine("Astra_Pulsars_Type".Translate()),
-        new CelestialObjectHoverInfoLine("Astra_Objects_Region".Translate() + $" {obj.Hemisphere}"),
-        new CelestialObjectHoverInfoLine("Astra_Objects_RightAscension".Translate() + $" {obj.RightAscension}"),
-        new CelestialObjectHoverInfoLine("Astra_Objects_Declination".Translate() + $" {obj.Declination}")
+        HoverLine.Subtitle("Astra_Hover_PulsarSubtitle".Translate())
       ];
+
+      AddCelestialCoordinates(lines, obj);
+
+      return lines;
+    }
+    
+    private static List<CelestialObjectHoverInfoLine> BuildConstellationLines(
+      CelestialObjectInteractionRegistry.HoverCelestialObject obj)
+    {
+      SavedConstellation saved = ConstellationDataUtil.GetById(obj.ID);
+      string displayName = saved?.DisplayName ?? obj.Name;
+
+      List<CelestialObjectHoverInfoLine> lines =
+      [
+        HoverLine.Title(displayName.NullOrEmpty()
+          ? "Astra_Hover_UnknownConstellation".Translate().ToString()
+          : displayName),
+
+        HoverLine.Subtitle("Astra_Hover_ConstellationSubtitle".Translate())
+      ];
+
+      if (saved != null)
+      {
+        lines.AddRange(
+        [
+          HoverLine.Section("Astra_Hover_ConstellationCharacteristics".Translate()),
+
+          HoverLine.Property("Astra_Hover_ConstituentStars".Translate(), saved.stars.Count.ToString())
+        ]);
+      }
+
+      AddCelestialCoordinates(lines, obj);
+
+      return lines;
     }
 
     private static List<CelestialObjectHoverInfoLine> BuildConstellationStarLines(
@@ -168,26 +207,150 @@ namespace Astralum.UI.Hover
     {
       SavedConstellationStar saved = ConstellationDataUtil.GetStarById(obj.ID);
       SavedConstellation constellation = ConstellationDataUtil.GetConstellationForStar(obj.ID);
+
       string displayName = saved?.DisplayName ?? obj.Name;
       string constellationDisplayName = constellation?.DisplayName ?? obj.ConstellationName;
+      SpectralClass? spectralClass = saved?.spectralClass ?? obj.SpectralClass;
+      string spectralClassName = spectralClass?.ToString() ?? "Astra_Hover_UnknownValue".Translate().ToString();
 
-      return
+      Color starColor = spectralClass.HasValue
+        ? CelestialColorGetter.TryGetStarColorFor(spectralClass.Value)
+        : Color.white;
+
+      Color titleColor = Color.Lerp(starColor, Color.white, 0.35f);
+
+      List<CelestialObjectHoverInfoLine> lines =
       [
-        new CelestialObjectHoverInfoLine(displayName.NullOrEmpty()
-          ? "Astra_Stars_Unknown".Translate()
-          : displayName),
+        HoverLine.Title(displayName.NullOrEmpty()
+          ? "Astra_Stars_Unknown".Translate().ToString()
+          : displayName, titleColor),
 
-        new CelestialObjectHoverInfoLine("Astra_Stars_Class".Translate() + $": {obj.SpectralClass}"),
-        new CelestialObjectHoverInfoLine("Astra_Stars_Constellation".Translate() + $": {constellationDisplayName}"),
-        new CelestialObjectHoverInfoLine("Astra_Stars_Region".Translate() + $": {obj.Hemisphere}"),
-        new CelestialObjectHoverInfoLine("Astra_Objects_RightAscension".Translate() + $" {obj.RightAscension}"),
-        new CelestialObjectHoverInfoLine("Astra_Objects_Declination".Translate() + $" {obj.Declination}")
+        HoverLine.Subtitle("Astra_Hover_ConstellationStarSubtitle".Translate(spectralClassName))
       ];
+
+      lines.AddRange(
+      [
+        HoverLine.Section("Astra_Hover_StellarCharacteristics".Translate()),
+
+        HoverLine.Property("Astra_Stars_Class".Translate(), spectralClassName),
+        HoverLine.Property("Astra_Stars_Constellation".Translate(), constellationDisplayName.NullOrEmpty() 
+          ? "Astra_Hover_UnknownValue".Translate().ToString()
+          : constellationDisplayName)
+      ]);
+
+      if (spectralClass.HasValue)
+      {
+        lines.AddRange(
+        [
+          HoverLine.Section("Astra_Hover_VisualCharacteristics".Translate()),
+
+          HoverLine.Property("Astra_Hover_StellarColor".Translate(), 
+            LocalStarGenerationUtil.FormatChromaticity(starColor), starColor)
+        ]);
+      }
+
+      AddCelestialCoordinates(lines, obj);
+
+      return lines;
+    }
+    
+    private static List<CelestialObjectHoverInfoLine> BuildNebulaLines(
+      CelestialObjectInteractionRegistry.HoverCelestialObject obj)
+    {
+      SavedNebula saved = NebulaDataUtil.GetById(obj.ID);
+      string displayName = saved?.DisplayName ?? obj.Name;
+
+      Color titleColor = saved != null
+        ? Color.Lerp(saved.colorA, Color.white, 0.35f)
+        : Color.white;
+
+      List<CelestialObjectHoverInfoLine> lines =
+      [
+        HoverLine.Title(displayName.NullOrEmpty()
+          ? "Astra_Hover_UnknownNebula".Translate().ToString()
+          : displayName, titleColor),
+
+        HoverLine.Subtitle("Astra_Hover_NebulaSubtitle".Translate())
+      ];
+
+      if (saved != null)
+      {
+        lines.AddRange(
+        [
+          HoverLine.Section("Astra_Hover_VisualCharacteristics".Translate()),
+
+          HoverLine.Property("Astra_Hover_NebulaColorA".Translate(),
+            LocalStarGenerationUtil.FormatChromaticity(saved.colorA), saved.colorA),
+          HoverLine.Property("Astra_Hover_NebulaColorB".Translate(),
+            LocalStarGenerationUtil.FormatChromaticity(saved.colorB), saved.colorB),
+          HoverLine.Property("Astra_Hover_NebulaColorC".Translate(), 
+            LocalStarGenerationUtil.FormatChromaticity(saved.colorC), saved.colorC),
+          HoverLine.Property("Astra_Hover_NebulaColorD".Translate(), 
+            LocalStarGenerationUtil.FormatChromaticity(saved.colorD), saved.colorD)
+        ]);
+      }
+
+      AddCelestialCoordinates(lines, obj);
+
+      return lines;
+    }
+    
+    private static List<CelestialObjectHoverInfoLine> BuildCometLines(
+      CelestialObjectInteractionRegistry.HoverCelestialObject obj)
+    {
+      SavedComet comet = CometDataUtil.GetById(obj.ID);
+      string displayName = comet?.DisplayName ?? obj.Name;
+
+      if (displayName.NullOrEmpty())
+        displayName = "Astra_Comets_Unknown".Translate();
+
+      List<HoverLine> lines =
+      [
+        HoverLine.Title(displayName, new Color(0.78f, 0.92f, 0.88f)),
+
+        HoverLine.Subtitle("Astra_Comets_Type".Translate())
+      ];
+
+      if (comet?.orbitalElements == null)
+        return lines;
+
+      KeplerianOrbitalElements orbit = comet.orbitalElements.Restore();
+
+      lines.AddRange(
+      [
+        HoverLine.Section("Astra_Comets_PhysicalCharacteristics".Translate()),
+
+        HoverLine.Property("Astra_Comets_NucleusRadius".Translate(), $"{comet.nucleusRadiusKm:F2} km"),
+        HoverLine.Property("Astra_Comets_ActivityCoefficient".Translate(), $"{comet.activityCoefficient:F2}"),
+
+        HoverLine.Section("Astra_Comets_OrbitalCharacteristics".Translate()),
+
+        HoverLine.Property("Astra_Info_SemiMajorAxis".Translate(), $"{orbit.SemiMajorAxisAU:G5} AU"),
+        HoverLine.Property("Astra_Info_Eccentricity".Translate(), $"{orbit.Eccentricity:F4}"),
+        HoverLine.Property("Astra_Info_PeriapsisDistance".Translate(), $"{orbit.PeriapsisDistanceAU:G5} AU"),
+        HoverLine.Property("Astra_Info_ApoapsisDistance".Translate(), $"{orbit.ApoapsisDistanceAU:G5} AU"),
+        HoverLine.Property("Astra_Comets_Inclination".Translate(), $"{AstronomicalUnits.RadiansToDegrees(orbit.InclinationRadians):F2}°")
+      ]);
+
+      return lines;
     }
 
     private static string CacheKeyFor(CelestialObjectInteractionRegistry.HoverCelestialObject obj)
     {
       return $"{obj.Type}:{obj.ID}";
+    }
+    
+    private static void AddCelestialCoordinates(List<CelestialObjectHoverInfoLine> lines,
+      CelestialObjectInteractionRegistry.HoverCelestialObject obj)
+    {
+      lines.AddRange(
+      [
+        HoverLine.Section("Astra_Hover_CelestialCoordinates".Translate()),
+
+        HoverLine.Property("Astra_Hover_Region".Translate(), obj.Hemisphere),
+        HoverLine.Property("Astra_Hover_RightAscension".Translate(), obj.RightAscension),
+        HoverLine.Property("Astra_Hover_Declination".Translate(), obj.Declination)
+      ]);
     }
   }
 }

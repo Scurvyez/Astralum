@@ -81,6 +81,13 @@ namespace Astralum.Settings
     public bool _renderPulsars = true;
     
     #endregion
+    
+    #region Comet settings
+
+    public static bool RenderComets => _instance._renderComets;
+    public bool _renderComets = true;
+
+    #endregion
 
     #region Shooting star settings
     
@@ -143,6 +150,8 @@ namespace Astralum.Settings
       Scribe_Values.Look(ref _renderDustlanes, "_renderDustlanes", true);
       Scribe_Values.Look(ref _renderBlackholes, "_renderBlackholes", true);
       Scribe_Values.Look(ref _renderConstellations, "_renderConstellations", true);
+      Scribe_Values.Look(ref _renderComets, "_renderComets", true);
+      Scribe_Values.Look(ref _renderShootingStars, "_renderShootingStars", true);
       Scribe_Values.Look(ref _renderPulsars, "_renderPulsars", true);
       Scribe_Values.Look(ref _overrideVanillaSun, "_overrideVanillaSun", true);
       Scribe_Values.Look(ref _useLocalStarLighting, "_useLocalStarLighting", true);

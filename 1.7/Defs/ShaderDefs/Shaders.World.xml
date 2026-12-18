@@ -109,14 +109,33 @@
       <renderQueue>1020</renderQueue>
     </shaderProgram>
   </ShaderDef>
-  
+
+  <ShaderDef>
+    <defName>Astra_Comet01</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Astra_Comet01.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Astra_Comet01.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>One</blendDstFactor>
+      <transparent>true</transparent>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <renderQueue>1024</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
   <ShaderDef>
     <defName>Astra_ShootingStar01</defName>
     <shaderProgram>
-      <vertexShaderFileName>Skybox.vert.glsl</vertexShaderFileName>
+      <vertexShaderFileName>Astra_ShootingStar01.vert.glsl</vertexShaderFileName>
       <fragmentShaderFileName>Astra_ShootingStar01.frag.glsl</fragmentShaderFileName>
       <useTexture>false</useTexture>
-      <blendMode>Additive</blendMode>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>One</blendDstFactor>
       <transparent>true</transparent>
       <depthTest>false</depthTest>
       <depthWrite>false</depthWrite>

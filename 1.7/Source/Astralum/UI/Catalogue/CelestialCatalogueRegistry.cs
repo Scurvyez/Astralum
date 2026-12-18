@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Astralum.Astronomy;
 using Astralum.Astronomy.BlackHoles;
+using Astralum.Astronomy.Comets;
 using Astralum.Astronomy.Constellations;
 using Astralum.Astronomy.LocalStars;
 using Astralum.Astronomy.Nebulae;
@@ -24,6 +25,8 @@ namespace Astralum.UI.Catalogue
       }
       
       AddConstellations(entries);
+      AddEntries(entries, CometDataUtil.Data?.Comets,
+        "Astra_UI_CelestialNamingCometsCategory".Translate());
       AddEntries(entries, NebulaDataUtil.Data?.Nebulae,
         "Astra_UI_CelestialNamingNebulaeCategory".Translate());
       AddEntries(entries, BlackHoleDataUtil.Data?.BlackHoles, 

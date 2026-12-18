@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Astralum.API;
 using Astralum.Astronomy;
+using Astralum.Astronomy.Comets;
 using Astralum.Settings;
 using Astralum.UI.Hover;
 using RimWorld.Planet;
@@ -96,6 +97,18 @@ namespace Astralum.WorldComponents
           offset = observerHit - spatial.ObserverPosition;
           renderSize = spatial.RenderSize;
         }
+        else if (obj.Type == CelestialObjectType.Comet)
+        {
+          if (!CelestialSpatialUtil.TryGetCometObservation(obj.ID, out var comet))
+            continue;
+
+          if (!CometRenderUtil.IsVisible(comet))
+            continue;
+
+          Vector3 observerPosition = comet.ObserverDirection.ToVector3() * CelestialObjectDataUtil.SkyDistance;
+          offset = observerHit - observerPosition;
+          renderSize = CometRenderUtil.RenderSizeFor(comet);
+        }
         else
         {
           offset = inertialHit - obj.LocalSkyPos;
@@ -117,9 +130,12 @@ namespace Astralum.WorldComponents
       return type switch
       {
         CelestialObjectType.LocalStar => AstraSettings.OverrideVanillaSun && CelestialDisplaySettings.ShowLocalStarInfo,
-        CelestialObjectType.BlackHole => CelestialDisplaySettings.DrawBlackHoleInfo,
-        CelestialObjectType.Pulsar => CelestialDisplaySettings.DrawPulsarInfo,
-        CelestialObjectType.ConstellationStar => CelestialDisplaySettings.DrawConstellationLines,
+        CelestialObjectType.BlackHole => AstraSettings.RenderBlackholes && CelestialDisplaySettings.DrawBlackHoleInfo,
+        CelestialObjectType.Pulsar => AstraSettings.RenderPulsars && CelestialDisplaySettings.DrawPulsarInfo,
+        CelestialObjectType.ConstellationStar or CelestialObjectType.Constellation =>
+          AstraSettings.RenderConstellations && CelestialDisplaySettings.DrawConstellationLines,
+        CelestialObjectType.Nebulae => AstraSettings.RenderNebulae && CelestialDisplaySettings.DrawNebulaInfo,
+        CelestialObjectType.Comet => AstraSettings.RenderComets && CelestialDisplaySettings.ShowCometInfo,
         _ => false
       };
     }
@@ -132,6 +148,9 @@ namespace Astralum.WorldComponents
         CelestialObjectType.BlackHole => 0.2f,
         CelestialObjectType.Pulsar => 0.35f,
         CelestialObjectType.ConstellationStar => 0.35f,
+        CelestialObjectType.Constellation => 0.1f,
+        CelestialObjectType.Nebulae => 0.05f,
+        CelestialObjectType.Comet => 0.65f,
         _ => 0.25f
       };
     }
@@ -144,6 +163,9 @@ namespace Astralum.WorldComponents
         CelestialObjectType.BlackHole => 0.25f,
         CelestialObjectType.Pulsar => 0.3f,
         CelestialObjectType.ConstellationStar => 0.3f,
+        CelestialObjectType.Constellation => 0.3f,
+        CelestialObjectType.Nebulae => 0.4f,
+        CelestialObjectType.Comet => 0.08f,
         _ => 0.2f
       };
     }
@@ -152,11 +174,36 @@ namespace Astralum.WorldComponents
     {
       _tooltipLines.Clear();
 
+      CelestialObjectInteractionRegistry.HoverCelestialObject? closestConstellation = null;
+      CelestialObjectInteractionRegistry.HoverCelestialObject? closestNebula = null;
+
       for (int i = 0; i < _hoveredObjects.Count; i++)
       {
         CelestialObjectInteractionRegistry.HoverCelestialObject obj = _hoveredObjects[i].HoverObject;
 
-        AddHoverLines(obj, _tooltipLines);
+        switch (obj.Type)
+        {
+          case CelestialObjectType.Constellation:
+            closestConstellation ??= obj;
+            break;
+          
+          case CelestialObjectType.Nebulae:
+            closestNebula ??= obj;
+            break;
+          
+          default:
+            AddHoverLines(obj, _tooltipLines);
+            break;
+        }
+      }
+
+      if (_tooltipLines.Count == 0)
+      {
+        if (closestConstellation.HasValue)
+          AddHoverLines(closestConstellation.Value, _tooltipLines);
+
+        if (_tooltipLines.Count == 0 && closestNebula.HasValue)
+          AddHoverLines(closestNebula.Value, _tooltipLines);
       }
 
       CelestialObjectHoverRenderer.Draw(_tooltipLines, Event.current.mousePosition);
@@ -176,7 +223,15 @@ namespace Astralum.WorldComponents
       lines.AddRange(objectLines);
 
       if (obj.Type == CelestialObjectType.LocalStar)
-        CelestialObjectHoverDynamicInfoUtil.AddLocalStarLines(obj.ID, lines);
+      {
+        CelestialObjectHoverDynamicInfoUtil.AddLocalStarLines(
+          obj.ID, lines);
+      }
+      else if (obj.Type == CelestialObjectType.Comet)
+      {
+        CelestialObjectHoverDynamicInfoUtil.AddCometLines(
+          obj.ID, lines);
+      }
     }
     
     private void ClearHoverState()

@@ -43,6 +43,11 @@
     /// <summary>
     /// A supermassive or stellar-mass gravitational singularity.
     /// </summary>
-    BlackHole
+    BlackHole,
+    
+    /// <summary>
+    /// A comet orbiting a gravitational host within the local physical stellar system.
+    /// </summary>
+    Comet
   }
 }

@@ -7,6 +7,8 @@ namespace Astralum.Astronomy.ShootingStars
 {
   public static class ShootingStarManager
   {
+    private const float SecondsPerTick = 1f / GenTicks.TicksPerRealSecond;
+    
     private static readonly List<ShootingStar> Active = [];
 
     public static IReadOnlyList<ShootingStar> ActiveStars => Active;
@@ -15,22 +17,22 @@ namespace Astralum.Astronomy.ShootingStars
     public static void Tick(ModExt_ShootingStars ext)
     {
       bool changed = false;
-      
+
       for (int i = Active.Count - 1; i >= 0; i--)
       {
-        Active[i].age += Time.deltaTime;
+        Active[i].age += SecondsPerTick;
         changed = true;
-        
+
         if (Active[i].Expired)
           Active.RemoveAt(i);
       }
-      
-      if (Rand.MTBEventOccurs(ext.mTBIntervalSeconds, 1f, Time.deltaTime))
+
+      if (Rand.MTBEventOccurs(ext.mTBIntervalSeconds, 1f, SecondsPerTick))
       {
         SpawnRandom(ext);
         changed = true;
       }
-      
+
       if (changed)
         Dirty = true;
     }
