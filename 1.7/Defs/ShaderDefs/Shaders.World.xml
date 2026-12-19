@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
+  <!-- nebulae -->
   <ShaderDef>
     <defName>Astra_Nebulae01</defName>
     <shaderProgram>
@@ -15,7 +16,8 @@
       <renderQueue>1002</renderQueue>
     </shaderProgram>
   </ShaderDef>
-  
+
+  <!-- background stars -->
   <ShaderDef>
     <defName>Astra_BackgroundStar01</defName>
     <shaderProgram>
@@ -30,6 +32,8 @@
     </shaderProgram>
   </ShaderDef>
 
+
+  <!-- constellations -->
   <ShaderDef>
     <defName>Astra_Constellation01</defName>
     <shaderProgram>
@@ -44,6 +48,7 @@
     </shaderProgram>
   </ShaderDef>
 
+  <!-- constellation stars -->
   <ShaderDef>
     <defName>Astra_ConstellationStar01</defName>
     <shaderProgram>
@@ -58,6 +63,7 @@
     </shaderProgram>
   </ShaderDef>
 
+  <!-- black holes -->
   <ShaderDef>
     <defName>Astra_BlackHole01</defName>
     <shaderProgram>
@@ -79,6 +85,7 @@
     </shaderProgram>
   </ShaderDef>
 
+  <!-- pulsars -->
   <ShaderDef>
     <defName>Astra_Pulsar01</defName>
     <shaderProgram>
@@ -93,6 +100,25 @@
     </shaderProgram>
   </ShaderDef>
 
+  <!-- stellar trajectories -->
+  <ShaderDef>
+    <defName>Astra_StellarTrajectory01</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Skybox.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Astra_StellarTrajectory01.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <transparent>true</transparent>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <renderQueue>1015</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  
+  <!-- local stars -->
   <ShaderDef>
     <defName>Astra_LocalStar01</defName>
     <shaderProgram>
@@ -110,6 +136,7 @@
     </shaderProgram>
   </ShaderDef>
 
+  <!-- comets -->
   <ShaderDef>
     <defName>Astra_Comet01</defName>
     <shaderProgram>
@@ -123,10 +150,11 @@
       <depthTest>false</depthTest>
       <depthWrite>false</depthWrite>
       <cullMode>None</cullMode>
-      <renderQueue>1024</renderQueue>
+      <renderQueue>1023</renderQueue>
     </shaderProgram>
   </ShaderDef>
 
+  <!-- shooting stars -->
   <ShaderDef>
     <defName>Astra_ShootingStar01</defName>
     <shaderProgram>
@@ -140,10 +168,11 @@
       <depthTest>false</depthTest>
       <depthWrite>false</depthWrite>
       <cullMode>None</cullMode>
-      <renderQueue>1025</renderQueue>
+      <renderQueue>1024</renderQueue>
     </shaderProgram>
   </ShaderDef>
 
+  <!-- sky coordinate grid -->
   <ShaderDef>
     <defName>Astra_SkyCoordinateGrid01</defName>
     <shaderProgram>
@@ -159,23 +188,7 @@
     </shaderProgram>
   </ShaderDef>
 
-  <ShaderDef>
-    <defName>Astra_StellarTrajectory01</defName>
-    <shaderProgram>
-      <vertexShaderFileName>Skybox.vert.glsl</vertexShaderFileName>
-      <fragmentShaderFileName>Astra_StellarTrajectory01.frag.glsl</fragmentShaderFileName>
-      <useTexture>false</useTexture>
-      <blendMode>Custom</blendMode>
-      <blendSrcFactor>One</blendSrcFactor>
-      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
-      <transparent>true</transparent>
-      <depthTest>false</depthTest>
-      <depthWrite>false</depthWrite>
-      <cullMode>None</cullMode>
-      <renderQueue>1015</renderQueue>
-    </shaderProgram>
-  </ShaderDef>
-
+  <!-- aurora -->
   <ShaderDef>
     <defName>Astra_Aurora01</defName>
     <shaderProgram>

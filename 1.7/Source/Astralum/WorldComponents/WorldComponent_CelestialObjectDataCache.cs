@@ -2,7 +2,8 @@
 using System.Collections.Generic;
 using Astralum.Astronomy.BlackHoles;
 using Astralum.Astronomy.Comets;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.LocalStars.Data;
+using Astralum.Astronomy.LocalStars.Generation;
 using Astralum.Astronomy.Nebulae;
 using Astralum.Astronomy.Physics.Observation;
 using Astralum.Astronomy.Physics.Persistence;

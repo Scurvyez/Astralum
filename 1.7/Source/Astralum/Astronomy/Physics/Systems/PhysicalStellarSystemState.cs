@@ -1,5 +1,7 @@
-﻿using Astralum.Astronomy.Physics.Observer;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Astralum.Astronomy.Physics.Observer;
+using Astralum.Astronomy.Physics.Systems.Hierarchy;
+using Astralum.Astronomy.Physics.Systems.Planetary;
 
 namespace Astralum.Astronomy.Physics.Systems
 {

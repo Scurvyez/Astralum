@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- CELESTIAL HOVER TOOLTIP -->
+  <Astra_Hover_StellarCharacteristics>Stellar characteristics</Astra_Hover_StellarCharacteristics>
+  <Astra_Hover_StellarActivity>Stellar activity</Astra_Hover_StellarActivity>
+  <Astra_Hover_ChemicalComposition>Chemical composition</Astra_Hover_ChemicalComposition>
+  <Astra_Hover_VisualCharacteristics>Visual characteristics</Astra_Hover_VisualCharacteristics>
+  <Astra_Hover_CelestialCoordinates>Celestial coordinates</Astra_Hover_CelestialCoordinates>
+  <Astra_Hover_Region>Region</Astra_Hover_Region>
+  <Astra_Hover_RightAscension>Right ascension</Astra_Hover_RightAscension>
+  <Astra_Hover_Declination>Declination</Astra_Hover_Declination>
+  <Astra_Hover_LocalStarSubtitle>Local star · Spectral class {0}</Astra_Hover_LocalStarSubtitle>
+  <Astra_Hover_StellarSystemName>System: {0}</Astra_Hover_StellarSystemName>
+  <Astra_Hover_PhotosphereColor>Photosphere color</Astra_Hover_PhotosphereColor>
+  <Astra_Hover_CoronaColor>Corona color</Astra_Hover_CoronaColor>
+  <Astra_Hover_UnknownValue>Unknown</Astra_Hover_UnknownValue>
+  <Astra_Hover_BlackHoleSubtitle>Black hole</Astra_Hover_BlackHoleSubtitle>
+  <Astra_Hover_PulsarSubtitle>Pulsar · Rotating neutron star</Astra_Hover_PulsarSubtitle>
+  <Astra_Hover_ConstellationStarSubtitle>Constellation star · Spectral class {0}</Astra_Hover_ConstellationStarSubtitle>
+  <Astra_Hover_ConstellationSubtitle>Constellation</Astra_Hover_ConstellationSubtitle>
+  <Astra_Hover_NebulaSubtitle>Nebula</Astra_Hover_NebulaSubtitle>
+  <Astra_Hover_UnknownConstellation>Unknown constellation</Astra_Hover_UnknownConstellation>
+  <Astra_Hover_UnknownNebula>Unknown nebula</Astra_Hover_UnknownNebula>
+  <Astra_Hover_ConstellationCharacteristics>Constellation characteristics</Astra_Hover_ConstellationCharacteristics>
+  <Astra_Hover_ConstituentStars>Constituent stars</Astra_Hover_ConstituentStars>
+  <Astra_Hover_StellarColor>Stellar color</Astra_Hover_StellarColor>
+  <Astra_Hover_NebulaColorA>Palette color A</Astra_Hover_NebulaColorA>
+  <Astra_Hover_NebulaColorB>Palette color B</Astra_Hover_NebulaColorB>
+  <Astra_Hover_NebulaColorC>Palette color C</Astra_Hover_NebulaColorC>
+  <Astra_Hover_NebulaColorD>Palette color D</Astra_Hover_NebulaColorD>
+
+  <!-- DYNAMIC STELLAR OBSERVATIONS -->
+  <Astra_Hover_CurrentObservation>Current observation</Astra_Hover_CurrentObservation>
+  <Astra_Hover_Distance>Distance</Astra_Hover_Distance>
+  <Astra_Hover_RelativeSpeed>Relative speed</Astra_Hover_RelativeSpeed>
+  <Astra_Hover_RadialVelocity>Radial velocity</Astra_Hover_RadialVelocity>
+  <Astra_Hover_AngularDiameter>Physical angular diameter</Astra_Hover_AngularDiameter>
+  <Astra_Hover_RenderedAngularDiameter>Rendered angular diameter</Astra_Hover_RenderedAngularDiameter>
+  <Astra_Hover_LightTravelTime>Light travel time</Astra_Hover_LightTravelTime>
+  <Astra_Hover_RadialMotion>Radial motion</Astra_Hover_RadialMotion>
+  <Astra_Hover_RadialMotionStable>Nearly constant distance</Astra_Hover_RadialMotionStable>
+  <Astra_Hover_RadialMotionApproaching>Approaching</Astra_Hover_RadialMotionApproaching>
+  <Astra_Hover_RadialMotionReceding>Receding</Astra_Hover_RadialMotionReceding>
+
+</LanguageData>

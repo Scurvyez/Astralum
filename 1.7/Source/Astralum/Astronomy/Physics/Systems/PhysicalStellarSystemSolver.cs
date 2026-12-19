@@ -1,4 +1,7 @@
-﻿namespace Astralum.Astronomy.Physics.Systems
+﻿using Astralum.Astronomy.Physics.Systems.Hierarchy;
+using Astralum.Astronomy.Physics.Systems.Planetary;
+
+namespace Astralum.Astronomy.Physics.Systems
 {
   /// <summary>
   /// Evaluates a complete synchronized physical snapshot of a stellar system and its planet.

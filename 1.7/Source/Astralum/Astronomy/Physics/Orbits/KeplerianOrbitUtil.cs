@@ -1,5 +1,5 @@
-﻿using Astralum.Astronomy.Physics.Time;
-using System;
+﻿using System;
+using Astralum.Astronomy.Physics.Time;
 
 namespace Astralum.Astronomy.Physics.Orbits
 {

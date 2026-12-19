@@ -1,21 +1,22 @@
 ﻿using System.Collections.Generic;
-using Astralum.API;
-using Astralum.Astronomy;
+using Astralum.API.Coordinates;
+using Astralum.API.Objects;
+using Astralum.Astronomy.CelestialObjects;
 using Astralum.Astronomy.Comets;
 using Astralum.Settings;
+using Astralum.UI;
 using Astralum.UI.Hover;
+using Astralum.UI.Information;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
-
-using HoverLine = Astralum.UI.Hover.CelestialObjectHoverInfoLine;
 
 namespace Astralum.WorldComponents
 {
   public class WorldComponent_CelestialObjectHover : WorldComponent
   {
     private readonly List<HoveredCelestialObject> _hoveredObjects = [];
-    private readonly List<CelestialObjectHoverInfoLine> _tooltipLines = new(32);
+    private readonly List<CelestialInfoLine> _tooltipLines = new(32);
     
     public WorldComponent_CelestialObjectHover(World world) : base(world)
     {
@@ -210,26 +211,26 @@ namespace Astralum.WorldComponents
     }
     
     private static void AddHoverLines(CelestialObjectInteractionRegistry.HoverCelestialObject obj,
-      List<CelestialObjectHoverInfoLine> lines)
+      List<CelestialInfoLine> lines)
     {
-      List<CelestialObjectHoverInfoLine> objectLines = CelestialObjectHoverInfoLineCache.GetLines(obj);
+      List<CelestialInfoLine> objectLines = CelestialInfoLineCache.GetLines(obj);
 
       if (objectLines.NullOrEmpty())
         return;
 
       if (lines.Count > 0)
-        lines.Add(HoverLine.Separator());
+        lines.Add(CelestialInfoLine.Separator());
 
       lines.AddRange(objectLines);
 
       if (obj.Type == CelestialObjectType.LocalStar)
       {
-        CelestialObjectHoverDynamicInfoUtil.AddLocalStarLines(
+        CelestialDynamicInfoUtil.AddLocalStarLines(
           obj.ID, lines);
       }
       else if (obj.Type == CelestialObjectType.Comet)
       {
-        CelestialObjectHoverDynamicInfoUtil.AddCometLines(
+        CelestialDynamicInfoUtil.AddCometLines(
           obj.ID, lines);
       }
     }

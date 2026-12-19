@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.CelestialObjects;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.WorldComponents;
 using UnityEngine;
 using Verse;

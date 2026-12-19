@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections;
-using Astralum.API;
-using Astralum.Astronomy.LocalStars;
+using Astralum.API.Coordinates;
+using Astralum.Astronomy.CelestialObjects;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Astronomy.Physics;
 using Astralum.Astronomy.Physics.Observation;
+using Astralum.Astronomy.StellarTrajectories.Cache;
 using Astralum.Astronomy.StellarTrajectories.Geometry;
+using Astralum.Astronomy.StellarTrajectories.Sampling;
 using Astralum.Materials;
 using Astralum.Settings;
 using RimWorld.Planet;

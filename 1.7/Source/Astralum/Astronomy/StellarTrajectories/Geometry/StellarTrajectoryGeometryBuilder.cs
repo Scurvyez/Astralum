@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Astralum.Astronomy.Physics;
+using Astralum.Astronomy.StellarTrajectories.Sampling;
 using UnityEngine;
 
 namespace Astralum.Astronomy.StellarTrajectories.Geometry

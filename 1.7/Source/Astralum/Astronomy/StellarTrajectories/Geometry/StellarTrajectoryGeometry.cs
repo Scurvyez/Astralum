@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using Astralum.Astronomy.StellarTrajectories.Sampling;
 
 namespace Astralum.Astronomy.StellarTrajectories.Geometry
 {

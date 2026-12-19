@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Astralum.Astronomy.CelestialObjects;
 using Astralum.WorldComponents;
 using UnityEngine;
 using Verse;
@@ -27,7 +28,7 @@ namespace Astralum.Astronomy.Nebulae
           nebula.colorD = palette.colorD;
           nebula.colorStopB = colorStopB;
           nebula.colorStopC = colorStopC;
-          nebula.colorBandSharpness = Rand.Range(0.25f, 8f);
+          nebula.colorBandSharpness = Rand.Range(0.05f, 8f);
           
           nebula.seedOffset = new Vector4(
             Rand.Range(-1000f, 1000f),
@@ -36,7 +37,7 @@ namespace Astralum.Astronomy.Nebulae
             Rand.Range(-1000f, 1000f));
           
           nebula.seed = Rand.Value * 1000f;
-          nebula.intensity = Rand.Range(1f, 3f);
+          nebula.intensity = Rand.Range(1.25f, 3f);
           nebula.alpha = Rand.Range(0.7f, 1f);
           nebula.noiseScale = Rand.Range(3.25f, 7.5f);
           nebula.noiseStrength = Rand.Range(0.8f, 1.35f);

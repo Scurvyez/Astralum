@@ -1,6 +1,7 @@
 ﻿using System.Collections;
-using Astralum.API;
-using Astralum.Astronomy.LocalStars;
+using Astralum.API.Coordinates;
+using Astralum.Astronomy.CelestialObjects;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Debugging;
 using Astralum.DefOfs;
 using Astralum.Materials;

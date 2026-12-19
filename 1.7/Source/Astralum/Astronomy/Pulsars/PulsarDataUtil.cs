@@ -1,4 +1,5 @@
-﻿using Astralum.WorldComponents;
+﻿using Astralum.Astronomy.CelestialObjects;
+using Astralum.WorldComponents;
 using UnityEngine;
 using Verse;
 

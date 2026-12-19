@@ -1,6 +1,7 @@
 ﻿using System.Collections;
-using Astralum.API;
+using Astralum.API.Coordinates;
 using Astralum.DefOfs;
+using Astralum.Settings;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;

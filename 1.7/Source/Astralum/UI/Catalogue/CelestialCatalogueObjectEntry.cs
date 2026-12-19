@@ -1,4 +1,4 @@
-﻿using Astralum.Astronomy;
+﻿using Astralum.Astronomy.CelestialObjects;
 using Verse;
 
 namespace Astralum.UI.Catalogue

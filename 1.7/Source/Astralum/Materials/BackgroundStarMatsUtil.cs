@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
-using Astralum.API;
-using Astralum.Astronomy.LocalStars;
+using Astralum.API.Illumination;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.DefOfs;
 using UnityEngine;
 using Verse;

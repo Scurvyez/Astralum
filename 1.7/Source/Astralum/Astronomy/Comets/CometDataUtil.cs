@@ -1,4 +1,5 @@
-﻿using Astralum.WorldComponents;
+﻿using Astralum.Astronomy.CelestialObjects;
+using Astralum.WorldComponents;
 using Verse;
 
 namespace Astralum.Astronomy.Comets

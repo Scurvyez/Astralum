@@ -1,4 +1,5 @@
-﻿using Astralum.Astronomy.Physics.Persistence;
+﻿using Astralum.Astronomy.CelestialObjects;
+using Astralum.Astronomy.Physics.Persistence;
 using Verse;
 
 namespace Astralum.Astronomy.Comets

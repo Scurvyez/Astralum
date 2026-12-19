@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- LOCAL STAR INFORMATION (including some graphics info) -->
+  <Astra_Stars_Class>Class</Astra_Stars_Class>
+  <Astra_Stars_Age>Age</Astra_Stars_Age>
+  <Astra_Stars_Temperature>Temperature</Astra_Stars_Temperature>
+  <Astra_Stars_Rotation>Rotation</Astra_Stars_Rotation>
+  <Astra_Stars_Magnetic_Field>Magnetic Field</Astra_Stars_Magnetic_Field>
+  <Astra_Stars_Radius>Radius</Astra_Stars_Radius>
+  <Astra_Stars_Mass>Mass</Astra_Stars_Mass>
+  <Astra_Stars_Luminosity>Luminosity</Astra_Stars_Luminosity>
+  <Astra_Stars_Metallicity>Metallicity</Astra_Stars_Metallicity>
+  <Astra_Stars_Composition>Composition</Astra_Stars_Composition>
+  <Astra_Stars_Chromaticity>Chromaticity</Astra_Stars_Chromaticity>
+  <Astra_Stars_Corona_Glow>Corona Glow</Astra_Stars_Corona_Glow>
+  <Astra_Stars_Constellation>Constellation</Astra_Stars_Constellation>
+  <Astra_Stars_Region>Region</Astra_Stars_Region>
+  <Astra_Stars_Years>years</Astra_Stars_Years>
+  <Astra_Stars_RedChannel>R</Astra_Stars_RedChannel>
+  <Astra_Stars_GreenChannel>G</Astra_Stars_GreenChannel>
+  <Astra_Stars_BlueChannel>B</Astra_Stars_BlueChannel>
+  <Astra_Stars_Corona_Intensity>Corona Intensity</Astra_Stars_Corona_Intensity>
+  <Astra_Stars_CoronaIntensity_Intense>intense</Astra_Stars_CoronaIntensity_Intense>
+  <Astra_Stars_CoronaIntensity_Active>active</Astra_Stars_CoronaIntensity_Active>
+  <Astra_Stars_CoronaIntensity_Stable>stable</Astra_Stars_CoronaIntensity_Stable>
+  <Astra_Stars_CoronaIntensity_Weak>weak</Astra_Stars_CoronaIntensity_Weak>
+  <Astra_Stars_RotationsPerDay_One>rotations/day</Astra_Stars_RotationsPerDay_One>
+  <Astra_Stars_RotationsPerDay_Two>day rotation period</Astra_Stars_RotationsPerDay_Two>
+  <Astra_Stars_Variability>Variability</Astra_Stars_Variability>
+  <Astra_Stars_Variability_None>None</Astra_Stars_Variability_None>
+
+</LanguageData>

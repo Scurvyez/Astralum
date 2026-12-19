@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- GAME CONDITIONS -->
+  <Astra_GameCon_Eclipse_Total>A total stellar eclipse is visible from this colony.</Astra_GameCon_Eclipse_Total>
+  <Astra_GameCon_Eclipse>A stellar eclipse is visible from this colony.</Astra_GameCon_Eclipse>
+  <Astra_GameCon_Eclipse_Ended>The stellar eclipse is no longer visible from this colony.</Astra_GameCon_Eclipse_Ended>
+  <Astra_GameCon_Eclipse_PhotosphereObscured>Maximum photosphere coverage: {0}</Astra_GameCon_Eclipse_PhotosphereObscured>
+  <Astra_GameCon_Eclipse_StarsEclipsed>Stars eclipsed: {0}</Astra_GameCon_Eclipse_StarsEclipsed>
+
+</LanguageData>

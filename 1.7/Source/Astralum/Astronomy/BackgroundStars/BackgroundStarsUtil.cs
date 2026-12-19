@@ -1,6 +1,5 @@
-﻿using Astralum.API;
-using Astralum.Astronomy.LocalStars;
-using Astralum.WorldComponents;
+﻿using Astralum.API.Coordinates;
+using Astralum.Astronomy.LocalStars.Data;
 using UnityEngine;
 using Verse;
 

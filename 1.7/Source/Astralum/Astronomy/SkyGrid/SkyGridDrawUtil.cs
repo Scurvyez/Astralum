@@ -1,6 +1,7 @@
-﻿using UnityEngine;
+﻿using Astralum.API.Coordinates;
+using Astralum.Astronomy.CelestialObjects;
+using UnityEngine;
 using Verse;
-using Astralum.API;
 
 namespace Astralum.Astronomy.SkyGrid
 {

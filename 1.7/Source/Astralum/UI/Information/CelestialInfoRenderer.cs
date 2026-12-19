@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using Astralum.UI.Hover;
 using UnityEngine;
 using Verse;
 
@@ -21,7 +20,7 @@ namespace Astralum.UI.Information
     private static readonly Color ValueColor = new(0.93f, 0.93f, 0.93f);
     private static readonly Color DividerColor = new(0.65f, 0.65f, 0.65f, 0.25f);
 
-    public static void Draw(Rect rect, IReadOnlyList<CelestialObjectHoverInfoLine> lines)
+    public static void Draw(Rect rect, IReadOnlyList<CelestialInfoLine> lines)
     {
       if (lines.Count == 0)
         return;
@@ -42,7 +41,7 @@ namespace Astralum.UI.Information
 
         for (int i = 0; i < lines.Count; i++)
         {
-          CelestialObjectHoverInfoLine line = lines[i];
+          CelestialInfoLine line = lines[i];
 
           float lineHeight = MeasureLineHeight(line, rect.width, labelWidth);
           Rect lineRect = new(rect.x, y, rect.width, lineHeight);
@@ -61,7 +60,7 @@ namespace Astralum.UI.Information
       }
     }
 
-    public static float MeasureWidth(IReadOnlyList<CelestialObjectHoverInfoLine> lines)
+    public static float MeasureWidth(IReadOnlyList<CelestialInfoLine> lines)
     {
       GameFont previousFont = Text.Font;
 
@@ -73,14 +72,14 @@ namespace Astralum.UI.Information
 
         for (int i = 0; i < lines.Count; i++)
         {
-          CelestialObjectHoverInfoLine line = lines[i];
+          CelestialInfoLine line = lines[i];
 
-          if (line.Type == CelestialObjectHoverInfoLineType.Separator)
+          if (line.Type == CelestialInfoLineType.Separator)
             continue;
 
           Text.Font = FontFor(line.Type);
 
-          if (line.Type == CelestialObjectHoverInfoLineType.Property)
+          if (line.Type == CelestialInfoLineType.Property)
           {
             propertyLabelWidth = Mathf.Max(propertyLabelWidth, Text.CalcSize(line.Label).x);
 
@@ -101,7 +100,7 @@ namespace Astralum.UI.Information
       }
     }
 
-    private static float MeasureLabelWidth(IReadOnlyList<CelestialObjectHoverInfoLine> lines, float contentWidth)
+    private static float MeasureLabelWidth(IReadOnlyList<CelestialInfoLine> lines, float contentWidth)
     {
       Text.Font = GameFont.Small;
 
@@ -109,7 +108,7 @@ namespace Astralum.UI.Information
 
       for (int i = 0; i < lines.Count; i++)
       {
-        if (lines[i].Type != CelestialObjectHoverInfoLineType.Property)
+        if (lines[i].Type != CelestialInfoLineType.Property)
           continue;
 
         width = Mathf.Max(width, Text.CalcSize(lines[i].Label).x);
@@ -118,7 +117,7 @@ namespace Astralum.UI.Information
       return Mathf.Min(width, contentWidth * 0.45f);
     }
 
-    public static float MeasureHeight(IReadOnlyList<CelestialObjectHoverInfoLine> lines, float contentWidth)
+    public static float MeasureHeight(IReadOnlyList<CelestialInfoLine> lines, float contentWidth)
     {
       GameFont previousFont = Text.Font;
       TextAnchor previousAnchor = Text.Anchor;
@@ -147,19 +146,19 @@ namespace Astralum.UI.Information
       }
     }
 
-    private static float MeasureLineHeight(CelestialObjectHoverInfoLine line, float width, float labelWidth)
+    private static float MeasureLineHeight(CelestialInfoLine line, float width, float labelWidth)
     {
       Text.Font = FontFor(line.Type);
 
       switch (line.Type)
       {
-        case CelestialObjectHoverInfoLineType.Separator:
+        case CelestialInfoLineType.Separator:
           return SeparatorHeight;
         
-        case CelestialObjectHoverInfoLineType.Section:
+        case CelestialInfoLineType.Section:
           return SectionSpacing + Text.CalcHeight(DisplayLabelFor(line), width) + 5f;
         
-        case CelestialObjectHoverInfoLineType.Property:
+        case CelestialInfoLineType.Property:
         {
           float valueWidth = width - labelWidth - PropertyGap - SwatchWidthFor(line);
           float labelHeight = Text.CalcHeight(line.Label, labelWidth);
@@ -174,32 +173,32 @@ namespace Astralum.UI.Information
       }
     }
 
-    private static void DrawLine(Rect rect, CelestialObjectHoverInfoLine line, float labelWidth)
+    private static void DrawLine(Rect rect, CelestialInfoLine line, float labelWidth)
     {
       Text.Font = FontFor(line.Type);
       Text.Anchor = TextAnchor.UpperLeft;
 
       switch (line.Type)
       {
-        case CelestialObjectHoverInfoLineType.Title:
+        case CelestialInfoLineType.Title:
           GUI.color = line.AccentColor ?? TitleColor;
           Widgets.Label(rect, line.Label);
           break;
 
-        case CelestialObjectHoverInfoLineType.Subtitle:
+        case CelestialInfoLineType.Subtitle:
           GUI.color = line.AccentColor ?? LabelColor;
           Widgets.Label(rect, line.Label);
           break;
 
-        case CelestialObjectHoverInfoLineType.Section:
+        case CelestialInfoLineType.Section:
           DrawSection(rect, line);
           break;
 
-        case CelestialObjectHoverInfoLineType.Property:
+        case CelestialInfoLineType.Property:
           DrawProperty(rect, line, labelWidth);
           break;
 
-        case CelestialObjectHoverInfoLineType.Separator:
+        case CelestialInfoLineType.Separator:
           DrawDivider(rect.x, rect.center.y, rect.width);
           break;
 
@@ -212,7 +211,7 @@ namespace Astralum.UI.Information
       Text.Anchor = TextAnchor.UpperLeft;
     }
 
-    private static void DrawSection(Rect rect, CelestialObjectHoverInfoLine line)
+    private static void DrawSection(Rect rect, CelestialInfoLine line)
     {
       Rect headingRect = new(rect.x, rect.y + SectionSpacing, rect.width, rect.height - SectionSpacing - 5f);
 
@@ -222,7 +221,7 @@ namespace Astralum.UI.Information
       DrawDivider(rect.x, rect.yMax - 3f, rect.width);
     }
 
-    private static void DrawProperty(Rect rect, CelestialObjectHoverInfoLine line, float labelWidth)
+    private static void DrawProperty(Rect rect, CelestialInfoLine line, float labelWidth)
     {
       Rect labelRect = new(rect.x, rect.y, labelWidth, rect.height);
 
@@ -239,7 +238,7 @@ namespace Astralum.UI.Information
       DrawSwatch(rect, line);
     }
 
-    private static void DrawText(Rect rect, CelestialObjectHoverInfoLine line)
+    private static void DrawText(Rect rect, CelestialInfoLine line)
     {
       Rect textRect = rect;
       textRect.width -= SwatchWidthFor(line);
@@ -250,7 +249,7 @@ namespace Astralum.UI.Information
       DrawSwatch(rect, line);
     }
 
-    private static void DrawSwatch(Rect rect, CelestialObjectHoverInfoLine line)
+    private static void DrawSwatch(Rect rect, CelestialInfoLine line)
     {
       if (!line.SwatchColor.HasValue)
         return;
@@ -272,27 +271,27 @@ namespace Astralum.UI.Information
       Widgets.DrawBoxSolid(new Rect(x, y, width, 1f), DividerColor);
     }
 
-    private static GameFont FontFor(CelestialObjectHoverInfoLineType type)
+    private static GameFont FontFor(CelestialInfoLineType type)
     {
       return type switch
       {
-        CelestialObjectHoverInfoLineType.Title => GameFont.Medium,
-        CelestialObjectHoverInfoLineType.Section => GameFont.Tiny,
-        CelestialObjectHoverInfoLineType.Subtitle => GameFont.Tiny,
+        CelestialInfoLineType.Title => GameFont.Medium,
+        CelestialInfoLineType.Section => GameFont.Tiny,
+        CelestialInfoLineType.Subtitle => GameFont.Tiny,
         _ => GameFont.Small
       };
     }
 
-    private static float SwatchWidthFor(CelestialObjectHoverInfoLine line)
+    private static float SwatchWidthFor(CelestialInfoLine line)
     {
       return line.SwatchColor.HasValue 
         ? SwatchSize + SwatchGap
         : 0f;
     }
 
-    private static string DisplayLabelFor(CelestialObjectHoverInfoLine line)
+    private static string DisplayLabelFor(CelestialInfoLine line)
     {
-      return line.Type == CelestialObjectHoverInfoLineType.Section
+      return line.Type == CelestialInfoLineType.Section
         ? line.Label.ToUpperInvariant()
         : line.Label;
     }

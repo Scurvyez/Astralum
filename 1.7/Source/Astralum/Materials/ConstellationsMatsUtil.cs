@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
-using Astralum.Astronomy.Constellations;
+using Astralum.Astronomy.Constellations.Data;
+using Astralum.Astronomy.Constellations.Masks;
 using Astralum.DefOfs;
 using UnityEngine;
 using Verse;

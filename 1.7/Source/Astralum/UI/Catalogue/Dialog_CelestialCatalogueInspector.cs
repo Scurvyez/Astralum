@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Astronomy.Physics.Systems;
-using Astralum.Debugging;
-using Astralum.UI.Hover;
 using Astralum.UI.Information;
 using UnityEngine;
 using Verse;
@@ -31,7 +29,7 @@ namespace Astralum.UI.Catalogue
     private Rect _catalogueRect;
     private Vector2 _scrollPos;
 
-    private readonly List<CelestialObjectHoverInfoLine> _lines = new(48);
+    private readonly List<CelestialInfoLine> _lines = new(48);
 
     public override Vector2 InitialSize => new(WindowWidth, WindowHeight);
 
@@ -77,8 +75,6 @@ namespace Astralum.UI.Catalogue
     public override void PostClose()
     {
       base.PostClose();
-
-      AstraLog.Message("Inspector PostClose invoked.");
 
       CelestialCatalogueInspectorUtil.NotifyClosed(this);
     }
@@ -127,9 +123,9 @@ namespace Astralum.UI.Catalogue
 
       if (_selectedTab == InspectorTab.Star)
       {
-        _lines.AddRange(CelestialObjectHoverInfoLineCache.GetLocalStarLines(_starId));
+        _lines.AddRange(CelestialInfoLineCache.GetLocalStarLines(_starId));
 
-        CelestialObjectHoverDynamicInfoUtil.AddLocalStarLines(_starId, _lines);
+        CelestialDynamicInfoUtil.AddLocalStarLines(_starId, _lines);
 
         return;
       }
@@ -143,20 +139,20 @@ namespace Astralum.UI.Catalogue
 
       _lines.AddRange(
       [
-        CelestialObjectHoverInfoLine.Title(star.DisplayName, titleColor),
-        CelestialObjectHoverInfoLine.Subtitle("Astra_Hover_LocalStarSubtitle".Translate(star.spectralClass.ToString()))
+        CelestialInfoLine.Title(star.DisplayName, titleColor),
+        CelestialInfoLine.Subtitle("Astra_Hover_LocalStarSubtitle".Translate(star.spectralClass.ToString()))
       ]);
 
       if (!star.systemName.NullOrEmpty())
       {
-        _lines.Add(CelestialObjectHoverInfoLine.Subtitle("Astra_Hover_StellarSystemName".Translate(star.systemName)));
+        _lines.Add(CelestialInfoLine.Subtitle("Astra_Hover_StellarSystemName".Translate(star.systemName)));
       }
 
       PhysicalStellarSystem system = LocalStarDataUtil.Data?.PhysicalSystem;
 
       if (system == null)
       {
-        _lines.Add(CelestialObjectHoverInfoLine.Property("Astra_Info_StellarSystem".Translate(), "Astra_Info_Unavailable".Translate()));
+        _lines.Add(CelestialInfoLine.Property("Astra_Info_StellarSystem".Translate(), "Astra_Info_Unavailable".Translate()));
 
         return;
       }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- PLAY SETTINGS (bottom right icons during play mode) -->
+  <Astra_DisableSkyGridToggleLabel>Disable Astralum sky coordinate grid.</Astra_DisableSkyGridToggleLabel>
+  <Astra_EnableSkyGridToggleLabel>Enable Astralum sky coordinate grid.</Astra_EnableSkyGridToggleLabel>
+  <Astra_DisableConstellationLinesToggleLabel>Disable Astralum constellation lines.</Astra_DisableConstellationLinesToggleLabel>
+  <Astra_EnableConstellationLinesToggleLabel>Enable Astralum constellation lines.</Astra_EnableConstellationLinesToggleLabel>
+  <Astra_DisableBlackHoleInfoToggleLabel>Disable Astralum black hole hover info.</Astra_DisableBlackHoleInfoToggleLabel>
+  <Astra_EnableBlackHoleInfoToggleLabel>Enable Astralum black hole hover info.</Astra_EnableBlackHoleInfoToggleLabel>
+  <Astra_DisablePulsarInfoToggleLabel>Disable Astralum pulsar hover info.</Astra_DisablePulsarInfoToggleLabel>
+  <Astra_EnablePulsarInfoToggleLabel>Enable Astralum pulsar hover info.</Astra_EnablePulsarInfoToggleLabel>
+  <Astra_DisableLocalStarInfoToggleLabel>Hide Astralum local star info window.</Astra_DisableLocalStarInfoToggleLabel>
+  <Astra_EnableLocalStarInfoToggleLabel>Show Astralum local star info window.</Astra_EnableLocalStarInfoToggleLabel>
+  <Astra_DisableCelestialNamingWindowToggleLabel>Hide Astralum celestial naming window.</Astra_DisableCelestialNamingWindowToggleLabel>
+  <Astra_EnableCelestialNamingWindowToggleLabel>Show Astralum celestial naming window.</Astra_EnableCelestialNamingWindowToggleLabel>
+  <Astra_EnableLocalStarTrajectoriesToggleLabel>Show Astralum stellar trajectories</Astra_EnableLocalStarTrajectoriesToggleLabel>
+  <Astra_DisableLocalStarTrajectoriesToggleLabel>Hide Astralum stellar trajectories</Astra_DisableLocalStarTrajectoriesToggleLabel>
+  <Astra_EnableNebulaInfoToggleLabel>Show Astralum nebula information</Astra_EnableNebulaInfoToggleLabel>
+  <Astra_DisableNebulaInfoToggleLabel>Hide Astralum nebula information</Astra_DisableNebulaInfoToggleLabel>
+  <Astra_EnableCometInfoToggleLabel>Show Astralum comet information</Astra_EnableCometInfoToggleLabel>
+  <Astra_DisableCometInfoToggleLabel>Hide Astralum comet information</Astra_DisableCometInfoToggleLabel>
+
+  <!-- SIDEREAL CAMERA TRACKING -->
+  <Astra_EnableSiderealCameraToggleLabel>Enable sidereal camera tracking.\n\nKeeps the camera oriented relative to the surrounding stars as time advances. Disables north-up camera locking.</Astra_EnableSiderealCameraToggleLabel>
+  <Astra_DisableSiderealCameraToggleLabel>Disable sidereal camera tracking and return to normal planet-relative camera movement.</Astra_DisableSiderealCameraToggleLabel>
+
+</LanguageData>

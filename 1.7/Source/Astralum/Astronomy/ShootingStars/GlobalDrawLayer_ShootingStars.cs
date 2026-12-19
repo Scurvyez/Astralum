@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using Astralum.Astronomy.CelestialObjects;
 using Astralum.DefOfs;
 using Astralum.Settings;
 using RimWorld.Planet;

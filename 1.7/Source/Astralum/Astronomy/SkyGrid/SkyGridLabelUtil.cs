@@ -1,6 +1,6 @@
-﻿
-using System.Collections.Generic;
-using Astralum.API;
+﻿using System.Collections.Generic;
+using Astralum.API.Coordinates;
+using Astralum.Astronomy.CelestialObjects;
 using UnityEngine;
 using Verse;
 

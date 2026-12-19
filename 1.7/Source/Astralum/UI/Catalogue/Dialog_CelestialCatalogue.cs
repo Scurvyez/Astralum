@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
-using Astralum.Astronomy;
+using Astralum.Astronomy.CelestialObjects;
 using Astralum.Astronomy.Comets;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Astronomy.Physics.Systems;
+using Astralum.Astronomy.Physics.Systems.Hierarchy;
 using Astralum.Settings;
-using Astralum.UI.Hover;
 using Astralum.UI.Information;
 using Astralum.WorldComponents;
 using RimWorld.Planet;
@@ -333,7 +333,7 @@ namespace Astralum.UI.Catalogue
       {
         PlayerNamedCelestialObjectUtil.TrySetPlayerName(obj, _nameBuffer);
 
-        CelestialObjectHoverInfoLineCache.Clear();
+        CelestialInfoLineCache.Clear();
         _nameBuffer = obj.DisplayName;
       }
 
@@ -342,7 +342,7 @@ namespace Astralum.UI.Catalogue
       {
         PlayerNamedCelestialObjectUtil.ClearPlayerName(obj);
 
-        CelestialObjectHoverInfoLineCache.Clear();
+        CelestialInfoLineCache.Clear();
         _nameBuffer = obj.GeneratedName;
       }
 

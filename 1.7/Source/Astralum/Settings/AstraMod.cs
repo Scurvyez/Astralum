@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Astralum.Debugging;
-using Astralum.UI;
+using Astralum.UI.CameraControls;
 using UnityEngine;
 using Verse;
 

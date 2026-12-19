@@ -1,4 +1,4 @@
-﻿using Astralum.Astronomy.LocalStars;
+﻿using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Debugging;
 using Astralum.Settings;
 using UnityEngine;

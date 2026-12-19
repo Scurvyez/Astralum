@@ -1,4 +1,4 @@
-﻿using Astralum.API;
+﻿using Astralum.API.Illumination;
 using Astralum.Settings;
 using RimWorld;
 using UnityEngine;

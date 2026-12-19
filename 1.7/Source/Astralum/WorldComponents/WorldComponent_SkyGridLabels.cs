@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
-using Astralum.API;
-using Astralum.Astronomy;
+using Astralum.API.Coordinates;
 using Astralum.Astronomy.SkyGrid;
+using Astralum.Settings;
+using Astralum.UI;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;

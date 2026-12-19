@@ -1,9 +1,10 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Astralum.API;
+using Astralum.API.Objects;
 using Astralum.Astronomy.Physics.Systems;
 using Astralum.DefOfs;
 using Astralum.Settings;
+using Astralum.UI.Hover;
 using Astralum.WorldComponents;
 using RimWorld.Planet;
 using UnityEngine;

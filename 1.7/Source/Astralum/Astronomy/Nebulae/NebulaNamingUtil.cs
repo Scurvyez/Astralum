@@ -1,8 +1,7 @@
 ﻿using System.Collections.Generic;
-using Astralum.API;
-using Astralum.Astronomy.LocalStars;
+using Astralum.API.Coordinates;
+using Astralum.Astronomy.LocalStars.Generation;
 using Astralum.DefOfs;
-using Astralum.WorldComponents;
 using RimWorld;
 using UnityEngine;
 using Verse;

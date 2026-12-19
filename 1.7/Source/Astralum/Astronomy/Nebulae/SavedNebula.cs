@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Astralum.Astronomy.CelestialObjects;
+using UnityEngine;
 using Verse;
 
 namespace Astralum.Astronomy.Nebulae

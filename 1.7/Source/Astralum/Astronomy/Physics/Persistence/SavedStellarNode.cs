@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Astralum.Astronomy.Physics.Systems;
+using Astralum.Astronomy.Physics.Systems.Hierarchy;
 using Verse;
 
 namespace Astralum.Astronomy.Physics.Persistence

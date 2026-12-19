@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- TELESCOPE JOB REPORTING -->
+  <Astra_TelescopeReport_Constellation>observing {0} through a telescope.</Astra_TelescopeReport_Constellation>
+  <Astra_TelescopeReport_ConstellationHemisphere>observing {0} in the {1} through a telescope.</Astra_TelescopeReport_ConstellationHemisphere>
+  <Astra_TelescopeReport_ConstellationCoords>charting {0} at {1}, {2} through a telescope.</Astra_TelescopeReport_ConstellationCoords>
+  <Astra_TelescopeReport_ConstellationStar>observing {1} in {0} through a telescope.</Astra_TelescopeReport_ConstellationStar>
+  <Astra_TelescopeReport_TracesStar>tracing {1} across {0} through a telescope.</Astra_TelescopeReport_TracesStar>
+  <Astra_TelescopeReport_StarClass>observing {1}, a class {2} star in {0}, through a telescope.</Astra_TelescopeReport_StarClass>
+  <Astra_TelescopeReport_StarHemisphere>tracking {1} in {0}, high in the {2}.</Astra_TelescopeReport_StarHemisphere>
+  <Astra_TelescopeReport_ConstellationTwoStars>observing {1} and {2} in {0} through a telescope.</Astra_TelescopeReport_ConstellationTwoStars>
+  <Astra_TelescopeReport_TwoStarClasses>comparing {1}, a class {2} star, and {3}, a class {4} star, within {0}.</Astra_TelescopeReport_TwoStarClasses>
+
+</LanguageData>

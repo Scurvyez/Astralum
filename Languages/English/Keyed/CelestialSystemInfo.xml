@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Celestial inspector tabs -->
+  <Astra_Info_TabStar>Star</Astra_Info_TabStar>
+  <Astra_Info_TabSystem>System</Astra_Info_TabSystem>
+  <Astra_Info_TabOrbits>Orbits</Astra_Info_TabOrbits>
+
+  <!-- Stellar system -->
+  <Astra_Info_StellarSystem>Stellar system</Astra_Info_StellarSystem>
+  <Astra_Info_SystemConfiguration>Configuration</Astra_Info_SystemConfiguration>
+  <Astra_Info_StellarCount>Stellar count</Astra_Info_StellarCount>
+  <Astra_Info_TotalStellarMass>Combined stellar mass</Astra_Info_TotalStellarMass>
+  <Astra_Info_StellarMembers>Stellar members</Astra_Info_StellarMembers>
+  <Astra_Info_SelectedStar>(selected)</Astra_Info_SelectedStar>
+  <Astra_Info_SystemSingle>Single star</Astra_Info_SystemSingle>
+  <Astra_Info_SystemBinary>Binary system</Astra_Info_SystemBinary>
+  <Astra_Info_SystemTriple>Hierarchical triple</Astra_Info_SystemTriple>
+  <Astra_Info_SystemMultiple>Multiple star system</Astra_Info_SystemMultiple>
+
+  <!-- Planetary arrangement -->
+  <Astra_Info_PlanetaryArrangement>Planetary arrangement</Astra_Info_PlanetaryArrangement>
+  <Astra_Info_PlanetaryOrbitType>Planetary orbit type</Astra_Info_PlanetaryOrbitType>
+  <Astra_Info_PlanetaryHost>Planetary host</Astra_Info_PlanetaryHost>
+  <Astra_Info_HostMass>Host mass</Astra_Info_HostMass>
+  <Astra_Info_OrbitCircumstellar>Circumstellar</Astra_Info_OrbitCircumstellar>
+  <Astra_Info_OrbitCircumbinary>Circumbinary</Astra_Info_OrbitCircumbinary>
+  <Astra_Info_OrbitCircummultiple>Circummultiple</Astra_Info_OrbitCircummultiple>
+
+  <!-- Orbital information -->
+  <Astra_Info_BinaryOrbit>Binary orbit</Astra_Info_BinaryOrbit>
+  <Astra_Info_InnerBinaryOrbit>Inner binary orbit</Astra_Info_InnerBinaryOrbit>
+  <Astra_Info_OuterBinaryOrbit>Outer binary orbit</Astra_Info_OuterBinaryOrbit>
+  <Astra_Info_PlanetaryOrbit>Planetary orbit</Astra_Info_PlanetaryOrbit>
+  <Astra_Info_OrbitalComponents>Orbital components</Astra_Info_OrbitalComponents>
+  <Astra_Info_OrbitalPeriod>Orbital period</Astra_Info_OrbitalPeriod>
+  <Astra_Info_SemiMajorAxis>Semi-major axis</Astra_Info_SemiMajorAxis>
+  <Astra_Info_RelativeSemiMajorAxis>Relative semi-major axis</Astra_Info_RelativeSemiMajorAxis>
+  <Astra_Info_ComponentSemiMajorAxis>{0} semi-major axis</Astra_Info_ComponentSemiMajorAxis>
+  <Astra_Info_Eccentricity>Eccentricity</Astra_Info_Eccentricity>
+  <Astra_Info_OrbitalInclination>Inclination</Astra_Info_OrbitalInclination>
+  <Astra_Info_AscendingNode>Longitude of ascending node</Astra_Info_AscendingNode>
+  <Astra_Info_ArgumentOfPeriapsis>Argument of periapsis</Astra_Info_ArgumentOfPeriapsis>
+  <Astra_Info_MeanAnomalyAtEpoch>Mean anomaly at epoch</Astra_Info_MeanAnomalyAtEpoch>
+  <Astra_Info_PeriapsisDistance>Periapsis distance</Astra_Info_PeriapsisDistance>
+  <Astra_Info_ApoapsisDistance>Apoapsis distance</Astra_Info_ApoapsisDistance>
+  <Astra_Info_PeriapsisSeparation>Periapsis separation</Astra_Info_PeriapsisSeparation>
+  <Astra_Info_ApoapsisSeparation>Apoapsis separation</Astra_Info_ApoapsisSeparation>
+
+  <!-- Informational messages -->
+  <Astra_Info_NoBinaryOrbits>This system contains no stellar binary orbits.</Astra_Info_NoBinaryOrbits>
+  <Astra_Info_Unavailable>Unavailable</Astra_Info_Unavailable>
+
+</LanguageData>

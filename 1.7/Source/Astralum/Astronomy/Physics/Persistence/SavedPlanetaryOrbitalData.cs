@@ -1,5 +1,6 @@
 ﻿using System;
-using Astralum.Astronomy.Physics.Systems;
+using Astralum.Astronomy.Physics.Systems.Hierarchy;
+using Astralum.Astronomy.Physics.Systems.Planetary;
 using Verse;
 
 namespace Astralum.Astronomy.Physics.Persistence

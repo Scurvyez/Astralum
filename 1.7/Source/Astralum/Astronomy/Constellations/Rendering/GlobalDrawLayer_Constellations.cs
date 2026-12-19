@@ -1,0 +1,139 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using Astralum.API.Coordinates;
+using Astralum.API.Objects;
+using Astralum.Astronomy.CelestialObjects;
+using Astralum.Astronomy.Constellations.Data;
+using Astralum.Astronomy.Constellations.Masks;
+using Astralum.Materials;
+using Astralum.Settings;
+using Astralum.UI.Hover;
+using Astralum.WorldComponents;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Astralum.Astronomy.Constellations.Rendering
+{
+  public class GlobalDrawLayer_Constellations : WorldDrawLayerBase
+  {
+    private bool _calculatedForDrawConstellationLines;
+
+    protected override int RenderLayer => WorldCameraManager.WorldSkyboxLayer;
+    protected override Quaternion Rotation => CelestialTransformUtil.GetCurrentObserverRotation();
+
+    public override bool ShouldRegenerate =>
+      base.ShouldRegenerate || CelestialDisplaySettings.DrawConstellationLines != _calculatedForDrawConstellationLines;
+
+    public override IEnumerable Regenerate()
+    {
+      foreach (object item in base.Regenerate())
+      {
+        yield return item;
+      }
+      
+      try
+      {
+        if (!AstraSettings.RenderConstellations)
+          yield break;
+        
+        ConstellationGenerationUtil.EnsureGenerated();
+        WorldComponent_ConstellationDataCache data = ConstellationDataUtil.Data;
+        
+        if (data?.Constellations.NullOrEmpty() != false)
+        {
+          yield break;
+        }
+        
+        if (!CelestialDisplaySettings.DrawConstellationLines)
+        {
+          yield break;
+        }
+        
+        PrintSavedConstellationLines(data.Constellations);
+      }
+      finally
+      {
+        _calculatedForDrawConstellationLines = CelestialDisplaySettings.DrawConstellationLines;
+        FinalizeMesh(MeshParts.All);
+      }
+    }
+    
+    private void PrintSavedConstellationLines(List<SavedConstellation> constellations)
+    {
+      for (int i = 0; i < constellations.Count; i++)
+      {
+        PrintSavedConstellationLines(constellations[i]);
+      }
+    }
+    
+    private void PrintSavedConstellationLines(SavedConstellation constellation)
+    {
+      Texture2D mask = ConstellationMaskUtil.GetMaskByName(constellation.maskName);
+      
+      if (mask == null)
+        return;
+      
+      Material material = ConstellationsMatsUtil.For(mask);
+      
+      if (material == null)
+        return;
+
+      RegisterConstellationForInteraction(constellation);
+      LayerSubMesh subMesh = GetSubMesh(material);
+      PrintConstellationQuad(constellation.centerDir, constellation.RenderSize, constellation.Rotation, subMesh);
+    }
+    
+    private static void PrintConstellationQuad(Vector3 centerDir, float size, float rotationDegrees, 
+      LayerSubMesh subMesh)
+    {
+      Vector3 center = centerDir.normalized * CelestialObjectDataUtil.SkyDistance;
+      
+      ConstellationGenerationUtil.GetConstellationBasis(centerDir, rotationDegrees,
+        out Vector3 tangentA, out Vector3 tangentB);
+      
+      float halfSize = size * 0.5f;
+      
+      Vector3 v0 = center - tangentA * halfSize - tangentB * halfSize;
+      Vector3 v1 = center - tangentA * halfSize + tangentB * halfSize;
+      Vector3 v2 = center + tangentA * halfSize + tangentB * halfSize;
+      Vector3 v3 = center + tangentA * halfSize - tangentB * halfSize;
+      
+      int baseIndex = subMesh.verts.Count;
+      
+      subMesh.verts.Add(v0);
+      subMesh.verts.Add(v1);
+      subMesh.verts.Add(v2);
+      subMesh.verts.Add(v3);
+      
+      subMesh.uvs.Add(new Vector2(0f, 0f));
+      subMesh.uvs.Add(new Vector2(0f, 1f));
+      subMesh.uvs.Add(new Vector2(1f, 1f));
+      subMesh.uvs.Add(new Vector2(1f, 0f));
+      
+      subMesh.tris.Add(baseIndex + 0);
+      subMesh.tris.Add(baseIndex + 1);
+      subMesh.tris.Add(baseIndex + 2);
+      
+      subMesh.tris.Add(baseIndex + 0);
+      subMesh.tris.Add(baseIndex + 2);
+      subMesh.tris.Add(baseIndex + 3);
+    }
+    
+    private static void RegisterConstellationForInteraction(SavedConstellation constellation)
+    {
+      Vector3 dir = constellation.LocalSkyPosition;
+      SkyCoord coord = SkyCoordUtil.DirectionToSkyCoord(dir);
+
+      CelestialObjectInteractionRegistry.Register(
+        CelestialObjectType.Constellation,
+        constellation.Id,
+        constellation.DisplayName,
+        constellation.LocalSkyPosition,
+        constellation.RenderSize,
+        SkyCoordUtil.SkyHemisphere(dir),
+        SkyCoordUtil.FormatRightAscension(coord.RightAscensionHours),
+        SkyCoordUtil.FormatDeclination(coord.DeclinationDegrees));
+    }
+  }
+}

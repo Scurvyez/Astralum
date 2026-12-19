@@ -1,25 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <!-- background stars -->
-  <GlobalWorldDrawLayerDef>
-    <defName>Astra_BackgroundStars</defName>
-    <worldDrawLayer>Astralum.Astronomy.BackgroundStars.GlobalDrawLayer_BackgroundStars</worldDrawLayer>
-    <modExtensions>
-      <li Class="Astralum.Astronomy.BackgroundStars.ModExt_BackgroundStars">
-        <starCount>5000~250000</starCount>
-        <starSizeRange>0.085~0.85</starSizeRange>
-        <galacticPlaneBounds>-0.42~0.42</galacticPlaneBounds>
-      </li>
-    </modExtensions>
-  </GlobalWorldDrawLayerDef>
-  
-  <!-- local stars -->
-  <GlobalWorldDrawLayerDef>
-    <defName>Astra_LocalStars</defName>
-    <worldDrawLayer>Astralum.Astronomy.LocalStars.GlobalDrawLayer_LocalStars</worldDrawLayer>
-  </GlobalWorldDrawLayerDef>
-
   <!-- nebulae -->
   <GlobalWorldDrawLayerDef>
     <defName>Astra_Nebulae</defName>
@@ -211,12 +192,25 @@
     </modExtensions>
   </GlobalWorldDrawLayerDef>
 
+  <!-- background stars -->
+  <GlobalWorldDrawLayerDef>
+    <defName>Astra_BackgroundStars</defName>
+    <worldDrawLayer>Astralum.Astronomy.BackgroundStars.GlobalDrawLayer_BackgroundStars</worldDrawLayer>
+    <modExtensions>
+      <li Class="Astralum.Astronomy.BackgroundStars.ModExt_BackgroundStars">
+        <starCount>5000~250000</starCount>
+        <starSizeRange>0.085~0.85</starSizeRange>
+        <galacticPlaneBounds>-0.42~0.42</galacticPlaneBounds>
+      </li>
+    </modExtensions>
+  </GlobalWorldDrawLayerDef>
+
   <!-- constellations -->
   <GlobalWorldDrawLayerDef>
     <defName>Astra_Constellations</defName>
-    <worldDrawLayer>Astralum.Astronomy.Constellations.GlobalDrawLayer_Constellations</worldDrawLayer>
+    <worldDrawLayer>Astralum.Astronomy.Constellations.Rendering.GlobalDrawLayer_Constellations</worldDrawLayer>
     <modExtensions>
-      <li Class="Astralum.Astronomy.Constellations.ModExt_Constellations">
+      <li Class="Astralum.Astronomy.Constellations.Rendering.ModExt_Constellations">
         <constellationCountMin>11</constellationCountMin>
         <constellationCountMax>15</constellationCountMax>
         <maxPlacementAttempts>80</maxPlacementAttempts>
@@ -231,13 +225,52 @@
   <!-- constellation stars -->
   <GlobalWorldDrawLayerDef>
     <defName>Astra_ConstellationStars</defName>
-    <worldDrawLayer>Astralum.Astronomy.Constellations.GlobalDrawLayer_ConstellationStars</worldDrawLayer>
+    <worldDrawLayer>Astralum.Astronomy.Constellations.Rendering.GlobalDrawLayer_ConstellationStars</worldDrawLayer>
     <modExtensions>
-      <li Class="Astralum.Astronomy.Constellations.ModExt_ConstellationStars">
+      <li Class="Astralum.Astronomy.Constellations.Rendering.ModExt_ConstellationStars">
         <baseStarSize>0.25</baseStarSize>
         <brightStarSize>0.85</brightStarSize>
       </li>
     </modExtensions>
+  </GlobalWorldDrawLayerDef>
+
+  <!-- black holes -->
+  <GlobalWorldDrawLayerDef>
+    <defName>Astra_BlackHoles</defName>
+    <worldDrawLayer>Astralum.Astronomy.BlackHoles.GlobalDrawLayer_BlackHoles</worldDrawLayer>
+    <modExtensions>
+      <li Class="Astralum.Astronomy.BlackHoles.ModExt_BlackHoles">
+        <galacticPlaneBounds>-0.75~0.75</galacticPlaneBounds>
+        <blackHoleChance>0.02</blackHoleChance>
+        <blackHoleSize>0.05~0.7</blackHoleSize>
+        <blackHoleCount>1~3</blackHoleCount>
+      </li>
+    </modExtensions>
+  </GlobalWorldDrawLayerDef>
+
+  <!-- pulsars -->
+  <GlobalWorldDrawLayerDef>
+    <defName>Astra_Pulsars</defName>
+    <worldDrawLayer>Astralum.Astronomy.Pulsars.GlobalDrawLayer_Pulsars</worldDrawLayer>
+    <modExtensions>
+      <li Class="Astralum.Astronomy.Pulsars.ModExt_Pulsars">
+        <pulsarChance>0.02</pulsarChance>
+        <pulsarSize>0.1~0.45</pulsarSize>
+        <pulsarCount>1~3</pulsarCount>
+      </li>
+    </modExtensions>
+  </GlobalWorldDrawLayerDef>
+
+  <!-- stellar trajectories -->
+  <GlobalWorldDrawLayerDef>
+    <defName>Astra_StellarTrajectories</defName>
+    <worldDrawLayer>Astralum.Astronomy.StellarTrajectories.GlobalDrawLayer_StellarTrajectories</worldDrawLayer>
+  </GlobalWorldDrawLayerDef>
+
+  <!-- local stars -->
+  <GlobalWorldDrawLayerDef>
+    <defName>Astra_LocalStars</defName>
+    <worldDrawLayer>Astralum.Astronomy.LocalStars.Rendering.GlobalDrawLayer_LocalStars</worldDrawLayer>
   </GlobalWorldDrawLayerDef>
 
   <!-- comets -->
@@ -267,40 +300,7 @@
     <defName>Astra_SkyCoordinateGrid</defName>
     <worldDrawLayer>Astralum.Astronomy.SkyGrid.GlobalDrawLayer_SkyCoordinateGrid</worldDrawLayer>
   </GlobalWorldDrawLayerDef>
-
-  <!-- stellar trajectories -->
-  <GlobalWorldDrawLayerDef>
-    <defName>Astra_StellarTrajectories</defName>
-    <worldDrawLayer>Astralum.Astronomy.StellarTrajectories.GlobalDrawLayer_StellarTrajectories</worldDrawLayer>
-  </GlobalWorldDrawLayerDef>
-
-  <!-- pulsars -->
-  <GlobalWorldDrawLayerDef>
-    <defName>Astra_Pulsars</defName>
-    <worldDrawLayer>Astralum.Astronomy.Pulsars.GlobalDrawLayer_Pulsars</worldDrawLayer>
-    <modExtensions>
-      <li Class="Astralum.Astronomy.Pulsars.ModExt_Pulsars">
-        <pulsarChance>0.02</pulsarChance>
-        <pulsarSize>0.1~0.45</pulsarSize>
-        <pulsarCount>1~3</pulsarCount>
-      </li>
-    </modExtensions>
-  </GlobalWorldDrawLayerDef>
-
-  <!-- black holes -->
-  <GlobalWorldDrawLayerDef>
-    <defName>Astra_BlackHoles</defName>
-    <worldDrawLayer>Astralum.Astronomy.BlackHoles.GlobalDrawLayer_BlackHoles</worldDrawLayer>
-    <modExtensions>
-      <li Class="Astralum.Astronomy.BlackHoles.ModExt_BlackHoles">
-        <galacticPlaneBounds>-0.75~0.75</galacticPlaneBounds>
-        <blackHoleChance>0.02</blackHoleChance>
-        <blackHoleSize>0.05~0.7</blackHoleSize>
-        <blackHoleCount>1~3</blackHoleCount>
-      </li>
-    </modExtensions>
-  </GlobalWorldDrawLayerDef>
-
+  
   <!-- auroras -->
   <GlobalWorldDrawLayerDef>
     <defName>Astra_Auroras</defName>

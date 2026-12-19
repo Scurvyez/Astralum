@@ -1,4 +1,5 @@
-﻿using Astralum.API;
+﻿using Astralum.API.Illumination;
+using Astralum.API.Objects;
 using Astralum.DefOfs;
 using Astralum.Settings;
 using RimWorld;

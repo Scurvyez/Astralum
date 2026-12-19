@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Astronomy.Physics.Systems;
 
 namespace Astralum.Astronomy.Physics.Observation

@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Astronomy.Physics.Systems;
 using Astralum.UI.Information;
 using Astralum.WorldComponents;

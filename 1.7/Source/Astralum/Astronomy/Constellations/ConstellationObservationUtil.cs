@@ -1,4 +1,5 @@
-﻿using Astralum.API;
+﻿using Astralum.API.Coordinates;
+using Astralum.Astronomy.Constellations.Data;
 using Astralum.WorldComponents;
 using UnityEngine;
 using Verse;

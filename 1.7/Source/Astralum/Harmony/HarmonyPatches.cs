@@ -2,18 +2,18 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using Astralum.Astronomy;
 using Astralum.Astronomy.ShootingStars;
 using Astralum.DefOfs;
 using Astralum.Materials;
 using Astralum.Settings;
 using Astralum.UI;
+using Astralum.UI.CameraControls;
 using Astralum.UI.Catalogue;
 using Astralum.UI.Hover;
+using Astralum.UI.Information;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
-using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.Profile;
@@ -189,7 +189,7 @@ namespace Astralum.Harmony
       {
         defaultLabel = "Astra_UI_CelestialCatalogueLabel".Translate(),
         defaultDesc = "Astra_UI_CelestialCatalogueDesc".Translate(),
-        icon = UIMatsUtil.CelestialCatalogueCommandIcon,
+        icon = UITextures.CelestialCatalogueCommandIcon,
         action = () =>
         {
           var window = Find.WindowStack.WindowOfType<Dialog_CelestialCatalogue>();
@@ -266,7 +266,7 @@ namespace Astralum.Harmony
 
       // clear transient celestial data
       CelestialObjectInteractionRegistry.Clear();
-      CelestialObjectHoverInfoLineCache.Clear();
+      CelestialInfoLineCache.Clear();
       ShootingStarManager.Clear();
 
       // destroy world-specific materials

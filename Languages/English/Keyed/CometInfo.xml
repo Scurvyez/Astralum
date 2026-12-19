@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- COMET INFORMATION -->
+  <Astra_Comets_PhysicalCharacteristics>Physical characteristics</Astra_Comets_PhysicalCharacteristics>
+  <Astra_Comets_NucleusRadius>Nucleus radius</Astra_Comets_NucleusRadius>
+  <Astra_Comets_ActivityCoefficient>Activity coefficient</Astra_Comets_ActivityCoefficient>
+  <Astra_Comets_OrbitalCharacteristics>Orbital characteristics</Astra_Comets_OrbitalCharacteristics>
+  <Astra_Comets_OrbitalHost>Orbital host</Astra_Comets_OrbitalHost>
+  <Astra_Comets_Inclination>Inclination</Astra_Comets_Inclination>
+  <Astra_Comets_OrbitalMotion>Orbital motion</Astra_Comets_OrbitalMotion>
+  <Astra_Comets_Inbound>Inbound</Astra_Comets_Inbound>
+  <Astra_Comets_Outbound>Outbound</Astra_Comets_Outbound>
+  <Astra_Comets_NextPeriapsis>Next periapsis</Astra_Comets_NextPeriapsis>
+  <Astra_Comets_Activity>Activity</Astra_Comets_Activity>
+  <Astra_Comets_Dormant>Dormant</Astra_Comets_Dormant>
+  <Astra_Comets_WeaklyActive>Weakly active</Astra_Comets_WeaklyActive>
+  <Astra_Comets_Active>Active</Astra_Comets_Active>
+  <Astra_Comets_HighlyActive>Highly active</Astra_Comets_HighlyActive>
+  <Astra_Comets_HostDistance>Distance from host</Astra_Comets_HostDistance>
+  <Astra_Comets_DominantStar>Dominant illuminating star</Astra_Comets_DominantStar>
+  <Astra_Comets_GameYears>game years</Astra_Comets_GameYears>
+  <Astra_Comets_GameDays>game days</Astra_Comets_GameDays>
+
+</LanguageData>

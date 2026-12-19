@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- MOD SETTINGS -->
+  <Astra_Settings_CelestialRendering>Celestial Rendering</Astra_Settings_CelestialRendering>
+  <Astra_Settings_LocalStars>Local Stars</Astra_Settings_LocalStars>
+  <Astra_Settings_LocalMapLighting>Local Map Lighting</Astra_Settings_LocalMapLighting>
+  <Astra_Settings_Camera>Camera</Astra_Settings_Camera>
+  <Astra_Settings_SkyboxColor>Skybox Background Color</Astra_Settings_SkyboxColor>
+  <Astra_GameRestartRequired>Requires a game restart.</Astra_GameRestartRequired>
+  <Astra_Deterministic>(Deterministic based on the world seed.)</Astra_Deterministic>
+
+  <!-- MOD SETTINGS (celestial rendering) -->
+  <Astra_RenderBackgroundsStars>Render Overhauled Background Stars</Astra_RenderBackgroundsStars>
+  <Astra_RenderBackgroundsStarsDesc>Renders many, many, MANY more procedurally generated background stars in the world view, replacing the vanilla background stars.</Astra_RenderBackgroundsStarsDesc>
+  <Astra_RenderNebulae>Render Nebulae</Astra_RenderNebulae>
+  <Astra_RenderNebulaeDesc>Renders procedurally generated nebulae throughout the world view.</Astra_RenderNebulaeDesc>
+  <Astra_RenderConstellations>Render Constellations</Astra_RenderConstellations>
+  <Astra_RenderConstellationsDesc>Renders procedurally generated constellations and their stars in the world view, including their associated interactions.</Astra_RenderConstellationsDesc>
+  <Astra_RenderBlackholes>Render Black Holes</Astra_RenderBlackholes>
+  <Astra_RenderBlackholesDesc>Renders procedurally generated black holes in the world view. Black holes are extremely rare, though multiple may occasionally exist at once.</Astra_RenderBlackholesDesc>
+  <Astra_RenderPulsars>Render Pulsars</Astra_RenderPulsars>
+  <Astra_RenderPulsarsDesc>Renders procedurally generated pulsars in the world view. Pulsars are extremely rare.</Astra_RenderPulsarsDesc>
+  <Astra_RenderComets>Render Comets</Astra_RenderComets>
+  <Astra_RenderCometsDesc>Renders procedurally generated comets in the world view. Comets per-system can range from none to several.</Astra_RenderCometsDesc>
+  <Astra_RenderShootingStars>Render Shooting Stars</Astra_RenderShootingStars>
+  <Astra_RenderShootingStarsDesc>Renders intermittent shooting stars across the world view.</Astra_RenderShootingStarsDesc>
+  <Astra_RenderWorldAuroras>Render World Auroras</Astra_RenderWorldAuroras>
+  <Astra_RenderWorldAurorasDesc>Renders auroras above the planet's polar regions in the world view while an aurora is active</Astra_RenderWorldAurorasDesc>
+
+  <!-- MOD SETTINGS (local stars) -->
+  <Astra_OverrideVanillaSun>Override Vanilla Sun</Astra_OverrideVanillaSun>
+  <Astra_OverrideVanillaSunDesc>Replaces the vanilla sun with up to three procedurally generated local stars system using realistic, randomized stellar properties. Systems may contain main-sequence stars of any spectral class: O, B, A, F, G, K, or M.</Astra_OverrideVanillaSunDesc>
+  <Astra_StellarVisualScale>Stellar Visual Scale</Astra_StellarVisualScale>
+  <Astra_StellarVisualScaleDesc>Adjusts the apparent size of local stars in the sky. This setting is purely visual and does not affect physical stellar properties, orbital motion, or planetary illumination. Changes take effect immediately.</Astra_StellarVisualScaleDesc>
+
+  <!-- MOD SETTINGS (local map lighting) -->
+  <Astra_AllowLocalStarLighting>Allow Local Star Lighting</Astra_AllowLocalStarLighting>
+  <Astra_AllowLocalStarLightingDesc>Allows local maps to use the combined light colors of the planet's host star or stars.\n\nDisabling this setting also disables local starlight map glow calculations.\n\nChanges take effect within 2,000 ticks.</Astra_AllowLocalStarLightingDesc>
+  <Astra_AllowLocalStarLightForMapGlow>Allow Local Starlight For Map Glow</Astra_AllowLocalStarLightForMapGlow>
+  <Astra_AllowLocalStarLightForMapGlowDesc>Allows the intensity of local starlight to affect map glow—the actual light level experienced by map cells, such as "Brightly Lit (100%)."\n\nChanges take effect within 2,000 ticks.</Astra_AllowLocalStarLightForMapGlowDesc>
+
+  <!-- MOD SETTINGS (camera) -->
+  <Astra_CameraPanEasing>Camera Focus Easing</Astra_CameraPanEasing>
+  <Astra_CameraPanEasingDesc>Controls the easing curve used when the world-view camera focuses on a celestial object.</Astra_CameraPanEasingDesc>
+  <Astra_CameraPanAnimationDuration>Camera Pan Animation Duration</Astra_CameraPanAnimationDuration>
+  <Astra_CameraPanAnimationDurationDesc>Controls how long it takes for the camera to pan from one celestial object to another.</Astra_CameraPanAnimationDurationDesc>
+  <Astra_CameraPanEasing_Linear>Linear</Astra_CameraPanEasing_Linear>
+  <Astra_CameraPanEasing_Sine>Sine</Astra_CameraPanEasing_Sine>
+  <Astra_CameraPanEasing_Quadratic>Quadratic</Astra_CameraPanEasing_Quadratic>
+  <Astra_CameraPanEasing_Cubic>Cubic</Astra_CameraPanEasing_Cubic>
+  <Astra_CameraPanEasing_Quartic>Quartic</Astra_CameraPanEasing_Quartic>
+
+  <!-- MOD SETTINGS (skybox coloring) -->
+  <Astra_SkyboxColorPreset_00>Vanilla</Astra_SkyboxColorPreset_00>
+  <Astra_SkyboxColorPreset_01>Deep Space</Astra_SkyboxColorPreset_01>
+  <Astra_SkyboxColorPreset_02>Charcoal</Astra_SkyboxColorPreset_02>
+  <Astra_SkyboxColorPreset_03>Midnight Violet</Astra_SkyboxColorPreset_03>
+  <Astra_SkyboxColorPreset_04>Neutral</Astra_SkyboxColorPreset_04>
+  <Astra_SkyboxColorPreset_05>Pure Black</Astra_SkyboxColorPreset_05>
+
+</LanguageData>

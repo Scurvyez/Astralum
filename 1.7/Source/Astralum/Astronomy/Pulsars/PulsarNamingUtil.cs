@@ -1,5 +1,4 @@
-﻿using Astralum.API;
-using Astralum.WorldComponents;
+﻿using Astralum.API.Coordinates;
 using UnityEngine;
 using Verse;
 

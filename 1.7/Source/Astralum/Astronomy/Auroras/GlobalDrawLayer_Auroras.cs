@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using Astralum.Materials;
 using Astralum.Settings;
-using Astralum.WorldComponents;
+using Astralum.UI;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;

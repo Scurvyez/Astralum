@@ -17,7 +17,7 @@ namespace Astralum.UI.Hover
     private const float MouseOffsetY = 16f;
     private const float ScreenMargin = 8f;
 
-    public static void Draw(IReadOnlyList<CelestialObjectHoverInfoLine> lines, Vector2 mousePosition)
+    public static void Draw(IReadOnlyList<CelestialInfoLine> lines, Vector2 mousePosition)
     {
       if (lines.Count == 0)
         return;

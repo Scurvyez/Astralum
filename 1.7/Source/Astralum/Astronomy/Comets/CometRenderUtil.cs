@@ -1,4 +1,5 @@
-﻿using Astralum.Astronomy.Physics;
+﻿using System;
+using Astralum.Astronomy.CelestialObjects;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -32,10 +33,6 @@ namespace Astralum.Astronomy.Comets
       float brightness = Mathf.Clamp01((float)comet.ApparentBrightness);
       float activity = Mathf.Clamp01((float)comet.Activity);
 
-      // TODO: dev values, REPLACE
-      /*float brightness = 0.65f;
-      float activity = 0.85f;*/
-      
       if (!IsVisible(comet))
         return;
 
@@ -51,7 +48,7 @@ namespace Astralum.Astronomy.Comets
         comet.PhysicalState.ElapsedPhysicalYears / comet.PhysicalState.System.PlanetaryPeriodYears;
 
       double cycles = elapsedPlanetaryYears * VisualCyclesPerPlanetaryYear + SampleVisual(seed, 7u);
-      float phase = (float)(cycles - System.Math.Floor(cycles));
+      float phase = (float)(cycles - Math.Floor(cycles));
 
       Vector3 direction = comet.ObserverDirection.ToVector3().normalized;
 

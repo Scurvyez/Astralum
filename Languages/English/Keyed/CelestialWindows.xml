@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- UI / GUI -->
+  <Astra_UI_CelestialOverview>Celestial Overview</Astra_UI_CelestialOverview>
+  <Astra_UI_CelestialOverview_SpectralClasses>Spectral classes</Astra_UI_CelestialOverview_SpectralClasses>
+  <Astra_UI_CelestialOverview_PlanetaryPeriod>Planetary orbital period</Astra_UI_CelestialOverview_PlanetaryPeriod>
+  <Astra_UI_CelestialOverview_Population>Celestial population</Astra_UI_CelestialOverview_Population>
+  <Astra_UI_CelestialOverview_CometCount>{0} / {1} active</Astra_UI_CelestialOverview_CometCount>
+  <Astra_UI_CelestialCatalogueLabel>Celestial Catalogue</Astra_UI_CelestialCatalogueLabel>
+  <Astra_UI_CelestialCatalogueDesc>Opens a catalogue of all celestial objects in the observable universe.\n\nObjects can be renamed. Selecting an object will gently rotate the view to bring it into focus.</Astra_UI_CelestialCatalogueDesc>
+  <Astra_UI_CelestialCatalogue_HostStar>Host star</Astra_UI_CelestialCatalogue_HostStar>
+  <Astra_UI_CelestialCatalogue_CompanionStar>Companion star</Astra_UI_CelestialCatalogue_CompanionStar>
+  <Astra_UI_CelestialNames_Category>Celestial Catalog for:</Astra_UI_CelestialNames_Category>
+  <Astra_UI_CelestialNames_SelectionText>Select a celestial object to rename.</Astra_UI_CelestialNames_SelectionText>
+  <Astra_UI_CelestialNames_GeneratedName>Generated name:</Astra_UI_CelestialNames_GeneratedName>
+  <Astra_UI_CelestialNames_Apply>Apply</Astra_UI_CelestialNames_Apply>
+  <Astra_UI_CelestialNames_Clear>Clear</Astra_UI_CelestialNames_Clear>
+  <Astra_UI_CelestialNames_View>View</Astra_UI_CelestialNames_View>
+  <Astra_UI_CelestialNamingLocalStarsCategory>Local Stars</Astra_UI_CelestialNamingLocalStarsCategory>
+  <Astra_UI_CelestialNamingBlackHolesCategory>Black Holes</Astra_UI_CelestialNamingBlackHolesCategory>
+  <Astra_UI_CelestialNamingPulsarsCategory>Pulsars</Astra_UI_CelestialNamingPulsarsCategory>
+  <Astra_UI_CelestialNamingNebulaeCategory>Nebulae</Astra_UI_CelestialNamingNebulaeCategory>
+  <Astra_UI_CelestialNamingCometsCategory>Comets</Astra_UI_CelestialNamingCometsCategory>
+  <Astra_UI_CelestialNamingConstellationsCategory>Constellations</Astra_UI_CelestialNamingConstellationsCategory>
+  <Astra_UI_CelestialNamingConstellationStarsCategory>Constellation Stars</Astra_UI_CelestialNamingConstellationStarsCategory>
+  <Astra_UI_CelestialInspector_Title>Celestial inspector</Astra_UI_CelestialInspector_Title>
+  <Astra_UI_CelestialInspector_Inspect>Inspect</Astra_UI_CelestialInspector_Inspect>
+
+</LanguageData>

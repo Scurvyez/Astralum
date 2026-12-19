@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
-using Astralum.Astronomy;
 using Astralum.Astronomy.BlackHoles;
+using Astralum.Astronomy.CelestialObjects;
 using Astralum.Astronomy.Comets;
-using Astralum.Astronomy.Constellations;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.Constellations.Data;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Astronomy.Nebulae;
 using Astralum.Astronomy.Pulsars;
 using Astralum.Settings;

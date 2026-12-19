@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.LocalStars.Data;
 using Astralum.Astronomy.Physics.Observer;
 using Astralum.Astronomy.Physics.Orbits;
 using Astralum.Astronomy.Physics.Systems;
+using Astralum.Astronomy.Physics.Systems.Hierarchy;
+using Astralum.Astronomy.Physics.Systems.Planetary;
 using Astralum.Astronomy.Physics.Time;
 using Verse;
 

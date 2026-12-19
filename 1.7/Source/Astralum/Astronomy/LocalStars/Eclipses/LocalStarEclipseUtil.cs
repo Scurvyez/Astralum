@@ -1,4 +1,5 @@
 ﻿using System;
+using Astralum.Astronomy.LocalStars.Rendering;
 using Astralum.Astronomy.Physics;
 using Astralum.Astronomy.Physics.Observation;
 

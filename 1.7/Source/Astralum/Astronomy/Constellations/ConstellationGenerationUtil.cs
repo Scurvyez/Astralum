@@ -1,6 +1,11 @@
 ﻿using System.Collections.Generic;
 using Astralum.Astronomy.BackgroundStars;
-using Astralum.Astronomy.LocalStars;
+using Astralum.Astronomy.CelestialObjects;
+using Astralum.Astronomy.Constellations.Data;
+using Astralum.Astronomy.Constellations.Masks;
+using Astralum.Astronomy.Constellations.Rendering;
+using Astralum.Astronomy.LocalStars.Data;
+using Astralum.Astronomy.LocalStars.Generation;
 using Astralum.Debugging;
 using Astralum.DefOfs;
 using Astralum.WorldComponents;

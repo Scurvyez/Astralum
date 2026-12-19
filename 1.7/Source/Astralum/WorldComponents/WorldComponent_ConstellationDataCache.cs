@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using Astralum.Astronomy.Constellations;
+using Astralum.Astronomy.Constellations.Data;
 using RimWorld.Planet;
 using Verse;
 

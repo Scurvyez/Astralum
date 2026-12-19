@@ -1,4 +1,4 @@
-﻿using Astralum.Astronomy;
+﻿using Astralum.Settings;
 using RimWorld.Planet;
 
 namespace Astralum.WorldComponents
